@@ -401,7 +401,7 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
       {/* GAVETA LATERAL DIREITA: CÉREBRO IA DO PDF (CONCURSA AI)      */}
       {/* ============================================================ */}
       {showAiSidebar && (
-        <aside className="w-96 bg-[var(--notion-surface)] border-l border-[var(--notion-border)] flex flex-col justify-between p-4 shrink-0 z-20 transition-all animate-in slide-in-from-right-4 duration-200">
+        <aside className="fixed inset-y-0 right-0 w-full sm:w-96 md:relative md:w-96 bg-[var(--notion-surface)] border-l border-[var(--notion-border)] flex flex-col justify-between p-4 shrink-0 z-40 transition-all shadow-2xl md:shadow-none animate-in slide-in-from-right-4 duration-200">
           
           {/* Topo com Seletor de 3 Abas Inteligentes */}
           <div className="space-y-3">

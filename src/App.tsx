@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { PillarType, UserProfile } from './types';
-import { api } from './api/client';
+import React, { useEffect } from 'react';
+import { PillarType } from './types';
+import { useStudyStore } from './store/useStudyStore';
 import { DesktopTitlebar } from './components/DesktopTitlebar';
 import { NotionSidebar } from './components/NotionSidebar';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -13,43 +13,23 @@ import { DashboardHub } from './features/dashboard/DashboardHub';
 import { RedacaoHub } from './features/redacao/RedacaoHub';
 
 export const App: React.FC = () => {
-  const [currentPillar, setCurrentPillar] = useState<PillarType>('workspace');
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [isDark, setIsDark] = useState<boolean>(true);
-
-  const fetchUser = () => {
-    api.getUser().then((u) => {
-      setUser(u);
-      if (u.theme) {
-        setIsDark(u.theme === 'dark');
-        if (u.theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      }
-    });
-  };
+  const { 
+    user, 
+    currentPillar, 
+    isDark, 
+    fetchUser, 
+    setCurrentPillar, 
+    toggleTheme 
+  } = useStudyStore();
 
   useEffect(() => {
     fetchUser();
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = !isDark ? 'dark' : 'light';
-    setIsDark(!isDark);
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    api.updateUser({ theme: newTheme });
-  };
-
   return (
     <div className={`flex flex-col h-full w-full overflow-hidden ${isDark ? 'dark' : ''} bg-[var(--notion-bg)] text-[var(--notion-text)]`}>
       
-      {/* 0. Barra de Título Frameless Desktop Fiel ao Mockup 1 */}
+      {/* 0. Barra de Título Frameless Desktop */}
       <DesktopTitlebar
         title="Meu Workspace - Ciclo Diário de Estudos"
         subtitle="Segunda-feira, 23 de Setembro"
@@ -113,10 +93,13 @@ export const App: React.FC = () => {
           )}
         </main>
 
-        {/* 2. Barra de Navegação Inferior Mobile */}
+        {/* 2. Barra de Navegação Inferior Mobile com Drawer Completo */}
         <MobileBottomNav
           currentPillar={currentPillar}
           onSelectPillar={setCurrentPillar}
+          user={user}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
         />
 
       </div>

@@ -559,9 +559,12 @@ class LocalV2Database {
 
   save() {
     try {
-      fs.writeFileSync(DB_FILE, JSON.stringify(this.state, null, 2), 'utf8');
+      const serialized = JSON.stringify(this.state, null, 2);
+      const tmpFile = `${DB_FILE}.tmp`;
+      fs.writeFileSync(tmpFile, serialized, 'utf8');
+      fs.renameSync(tmpFile, DB_FILE);
     } catch (e) {
-      console.error('[V2 Database] Erro ao persistir dados:', e.message);
+      console.error('[V2 Database] Erro ao persistir dados atomicamente:', e.message);
     }
   }
 
