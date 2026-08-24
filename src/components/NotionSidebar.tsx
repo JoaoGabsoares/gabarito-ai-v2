@@ -36,14 +36,36 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
     { id: 'estrategia' as PillarType, label: 'ESTRATÉGIA', icon: Crosshair },
   ];
 
-  const materias = [
-    'Direito Tributário',
-    'Legislação Aduaneira',
-    'Língua Portuguesa',
-    'Direito Constitucional',
-    'Contabilidade Geral',
-    'Fluência em Dados'
-  ];
+  const getMateriasForCareer = () => {
+    if (user?.career_id === 'marinha_rm2') {
+      return [
+        'Língua Portuguesa (DEnsM)',
+        'Estatuto dos Militares (Lei 6.880)',
+        'Regulamento Disciplinar (RDM)',
+        'LESTA & Tradições Navais',
+        'História Naval & Riachuelo',
+        'Liderança Moral & Naval'
+      ];
+    }
+    if (user?.career_id === 'ses_rj') {
+      return [
+        'Legislação do SUS (Leis 8080/8142)',
+        'Língua Portuguesa (IBDO)',
+        'Atenção Básica (PNAB)',
+        'Conhecimentos Específicos'
+      ];
+    }
+    return [
+      'Direito Tributário',
+      'Legislação Aduaneira',
+      'Língua Portuguesa',
+      'Direito Constitucional',
+      'Contabilidade Geral',
+      'Fluência em Dados'
+    ];
+  };
+
+  const materias = getMateriasForCareer();
 
   return (
     <aside className="w-64 bg-[var(--notion-surface)] border-r border-[var(--notion-border)] flex flex-col justify-between p-4 shrink-0 select-none z-20 transition-colors">
@@ -58,8 +80,8 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
             <div className="text-sm font-black tracking-tight text-[var(--notion-text)]">
               GABARITO AI
             </div>
-            <div className="text-[11px] text-[var(--notion-text-muted)] truncate">
-              {user?.target_exam ? 'Receita Federal (ATRFB)' : 'Área Fiscal & Controle'}
+            <div className="text-[11px] text-[var(--notion-text-muted)] truncate max-w-[140px]">
+              {user?.target_exam || 'Receita Federal'}
             </div>
           </div>
         </div>

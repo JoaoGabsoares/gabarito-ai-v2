@@ -30,13 +30,22 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', v2: true, timestamp: new Date().toISOString() });
 });
 
-// 2. User
+// 2. User & Carreiras
 app.get('/api/user', (req, res) => {
   res.json(db.getUser());
 });
 
 app.put('/api/user', (req, res) => {
   res.json(db.updateUser(req.body));
+});
+
+app.get('/api/user/careers', (req, res) => {
+  res.json({ careers: db.getCareers() });
+});
+
+app.post('/api/user/career', (req, res) => {
+  const { careerId } = req.body;
+  res.json(db.setCareer(careerId));
 });
 
 // ============================================================
@@ -118,15 +127,19 @@ Responda no formato limpo Notion Workspace:
 
     for (const modelName of candidateModels) {
       try {
-        const response = await aiClient.models.generateContent({
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Timeout de requisição Gemini')), 4000)
+        );
+        const apiCall = aiClient.models.generateContent({
           model: modelName,
           contents: prompt
         });
+        const response = await Promise.race([apiCall, timeoutPromise]);
         if (response && response.text) {
           return res.json({ explanation: response.text, online: true, model: modelName });
         }
       } catch (err) {
-        console.warn(`[V2 AI Router] Modelo ${modelName} falhou, tentando fallback...`, err.message);
+        console.warn(`[V2 AI Router] Modelo ${modelName} falhou (${err.message}), tentando fallback...`);
       }
     }
   }
@@ -169,6 +182,11 @@ app.get('/api/estrategia/modelos', (req, res) => {
 app.post('/api/estrategia/selecionar-modelo', (req, res) => {
   const { modelId } = req.body;
   res.json(db.selectCycleModel(modelId));
+});
+
+app.post('/api/estrategia/gerar-ciclo', (req, res) => {
+  const { dailyHours, careerId } = req.body;
+  res.json(db.generateCustomCycle(dailyHours, careerId));
 });
 
 app.post('/api/estrategia/ciclo/definir-bloco-ativo', (req, res) => {

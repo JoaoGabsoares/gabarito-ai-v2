@@ -266,6 +266,53 @@ async function runFullQASuite() {
     assert.strictEqual(meirelles.current_block_index, 2, 'Deve ter ativado o Bloco 3');
   });
 
+  await asyncTest('5.5. Multi-Concurso: Alternância para Marinha do Brasil (RM2 / SMV)', async () => {
+    const res = await fetch(`${BASE_URL}/api/user/career`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ careerId: 'marinha_rm2' })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.strictEqual(data.user.career_id, 'marinha_rm2');
+    const meirelles = data.cycle.models.find(m => m.id === 'meirelles');
+    const hasMilitar = meirelles.blocks.some(b => b.subject.includes('Militar') || b.subject.includes('Estatuto'));
+    assert.ok(hasMilitar, 'Grade da Marinha deve incluir Formação Militar-Naval / Estatuto dos Militares');
+
+    // Retornar para Receita Federal
+    await fetch(`${BASE_URL}/api/user/career`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ careerId: 'atrfb' })
+    });
+  });
+
+  await asyncTest('5.6. Gerador de Ciclos de Estudo: Dimensionamento de 3h e 4h por dia', async () => {
+    // 1. Gerar Ciclo de 3 Horas (180 min)
+    const res3h = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dailyHours: 3, careerId: 'atrfb' })
+    });
+    assert.strictEqual(res3h.status, 200);
+    const data3h = await res3h.json();
+    assert.strictEqual(data3h.daily_hours, 3);
+    assert.strictEqual(data3h.daily_goal_minutes, 180);
+    assert.strictEqual(data3h.blocks[0].duration_minutes, 90);
+
+    // 2. Gerar Ciclo de 4 Horas (240 min)
+    const res4h = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dailyHours: 4, careerId: 'atrfb' })
+    });
+    assert.strictEqual(res4h.status, 200);
+    const data4h = await res4h.json();
+    assert.strictEqual(data4h.daily_hours, 4);
+    assert.strictEqual(data4h.daily_goal_minutes, 240);
+    assert.strictEqual(data4h.blocks[0].duration_minutes, 80);
+  });
+
   // ==============================================================
   // MÓDULO 6: VERIFICAÇÃO DE MANIFESTO E DESKTOP SHELL
   // ==============================================================
@@ -279,6 +326,16 @@ async function runFullQASuite() {
     
     const mainContent = fs.readFileSync(mainPath, 'utf8');
     assert.ok(mainContent.includes('BrowserWindow'), 'main.cjs deve instanciar BrowserWindow');
+  });
+
+  test('6.2. Existência do Atalho Executável Desktop e Script de Inicialização', () => {
+    const desktopFile = '/home/joao/Área de trabalho/Gabarito_AI.desktop';
+    const scriptFile = path.join(__dirname, '..', 'iniciar_desktop.sh');
+    assert.ok(fs.existsSync(desktopFile), 'Gabarito_AI.desktop deve existir na Área de trabalho');
+    assert.ok(fs.existsSync(scriptFile), 'iniciar_desktop.sh deve existir no diretório do projeto');
+    
+    const deskContent = fs.readFileSync(desktopFile, 'utf8');
+    assert.ok(deskContent.includes('Exec='), 'Atalho deve conter comando Exec');
   });
 
   console.log('\n╔═══════════════════════════════════════════════════════════════════╗');

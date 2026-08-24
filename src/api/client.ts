@@ -23,6 +23,18 @@ export const api = {
     });
     return res.json();
   },
+  getCareers: async (): Promise<{ careers: any[] }> => {
+    const res = await fetch(`${BASE}/user/careers`);
+    return res.json();
+  },
+  setCareer: async (careerId: string): Promise<{ user: UserProfile; cycle: CycleModelsResponse }> => {
+    const res = await fetch(`${BASE}/user/career`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ careerId })
+    });
+    return res.json();
+  },
 
   // Pilar 1: Estudo
   getMaterials: async (): Promise<{ materials: MaterialItem[] }> => {
@@ -93,6 +105,14 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ modelId })
+    });
+    return res.json();
+  },
+  generateCycle: async (dailyHours: number, careerId?: string): Promise<{ daily_hours: number; daily_goal_minutes: number; career: any; blocks: any[]; cycle: CycleModelsResponse }> => {
+    const res = await fetch(`${BASE}/estrategia/gerar-ciclo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dailyHours, careerId })
     });
     return res.json();
   },

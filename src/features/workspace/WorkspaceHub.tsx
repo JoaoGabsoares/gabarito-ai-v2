@@ -6,7 +6,8 @@ import {
   TrendingUp, 
   ArrowRight,
   BookOpen,
-  Play
+  Play,
+  Sliders
 } from 'lucide-react';
 import { UserProfile, PillarType, CycleModelsResponse } from '../../types';
 import { api } from '../../api/client';
@@ -19,9 +20,9 @@ interface WorkspaceHubProps {
 export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) => {
   const [cycleData, setCycleData] = useState<CycleModelsResponse | null>(null);
   const [tasks, setTasks] = useState([
-    { id: 't1', label: 'Leitura da Aula 01 de Direito Tributário (CTN / CF88)', status: 'Pronto', completed: false },
-    { id: 't2', label: 'Bateria de 15 Questões Inéditas FGV (Receita Federal)', status: 'Pendente', completed: false },
-    { id: 't3', label: 'Revisão Ativa das Pegadinhas no Caderno de Erros', status: 'Pendente', completed: false }
+    { id: 't1', label: 'Leitura Teórica Ativa do PDF no Leitor Imersivo', status: 'Pronto', completed: false },
+    { id: 't2', label: 'Bateria de Questões Comentadas da Banca', status: 'Pendente', completed: false },
+    { id: 't3', label: 'Registro Cirúrgico de Pegadinhas no Caderno de Erros', status: 'Pendente', completed: false }
   ]);
 
   useEffect(() => {
@@ -48,16 +49,22 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
         {/* ============================================================ */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-black tracking-tight text-[var(--notion-text)] uppercase tracking-wider font-mono">
-              Ciclo de Estudos • {activeModel?.shortName || 'Alexandre Meirelles'}
-            </h2>
+            <div className="space-y-0.5">
+              <div className="text-[10px] font-mono text-[var(--notion-text-muted)] font-bold uppercase tracking-wider">
+                {user?.target_exam || 'Receita Federal (ATRFB)'}
+              </div>
+              <h2 className="text-sm font-black tracking-tight text-[var(--notion-text)] uppercase tracking-wider font-mono">
+                Ciclo Diário • {activeModel?.shortName || 'Alexandre Meirelles'}
+              </h2>
+            </div>
+
             <button
               type="button"
               onClick={() => onNavigate('estrategia')}
               className="text-xs font-mono font-bold text-[var(--notion-accent)] hover:underline flex items-center gap-1 transition-colors cursor-pointer"
             >
-              <span>Grade do Edital</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Configurar {cycleData?.daily_hours || 3}h/dia</span>
+              <Sliders className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -83,7 +90,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
                       </span>
                     </div>
                     <div className="text-[11px] text-[var(--notion-text-secondary)] truncate">
-                      {b.focus} • {b.duration_minutes} min
+                      {b.focus} • {b.duration_minutes} min ({b.theory_minutes || 50}m PDF + {b.questions_count || 15}q)
                     </div>
                   </div>
 
@@ -121,15 +128,15 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
           {/* Seção Meu Progresso */}
           <div className="space-y-3">
             <h2 className="text-sm font-black tracking-tight text-[var(--notion-text)] uppercase tracking-wider font-mono">
-              Meu Progresso Real
+              Metas do Concurso
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
               
-              {/* Card Circular Donut: Aprovação ATRFB */}
+              {/* Card Circular Donut: Aprovação */}
               <div className="p-4 rounded-2xl bg-[var(--notion-surface)] border border-[var(--notion-border)] flex flex-col items-center justify-center text-center space-y-2 shadow-xs">
                 <div className="text-[11px] font-bold text-[var(--notion-text-secondary)]">
-                  Edital ATRFB
+                  Carga Selecionada
                 </div>
                 
                 {/* Donut SVG */}
@@ -153,7 +160,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
                     />
                   </svg>
                   <div className="absolute inset-0 flex items-center justify-center font-mono font-bold text-xs text-[var(--notion-text)]">
-                    Fase 1
+                    {cycleData?.daily_hours || 3}h/dia
                   </div>
                 </div>
               </div>
@@ -161,7 +168,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
               {/* Card Meta Diária */}
               <div className="p-4 rounded-2xl bg-[var(--notion-surface)] border border-[var(--notion-border)] flex flex-col justify-between space-y-2 shadow-xs">
                 <div className="text-[11px] font-bold text-[var(--notion-text-secondary)]">
-                  Meta Diária
+                  Meta em Minutos
                 </div>
                 
                 <div className="space-y-1">
@@ -182,7 +189,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
                 Produtividade Acumulada
               </div>
               <div className="text-xs font-bold text-[var(--notion-text)]">
-                {user?.total_xp || 0} XP • {user?.streak_days || 1} dia consecutivo de estudo
+                {user?.total_xp || 0} XP • {user?.streak_days || 1} dia consecutivo
               </div>
             </div>
 
@@ -191,7 +198,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
           {/* Seção Tarefas do Ciclo */}
           <div className="space-y-3">
             <h2 className="text-sm font-black tracking-tight text-[var(--notion-text)] uppercase tracking-wider font-mono">
-              Tarefas do Edital
+              Checklist Diário ({activeBlock?.subject || 'Matéria'})
             </h2>
 
             <div className="space-y-2">

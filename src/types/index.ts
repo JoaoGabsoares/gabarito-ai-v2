@@ -8,11 +8,28 @@ export type PillarType =
   | 'flashcards' 
   | 'configuracoes';
 
+export interface CareerSubject {
+  id: string;
+  name: string;
+  weight: string;
+  color: string;
+}
+
+export interface CareerItem {
+  id: string;
+  name: string;
+  shortName: string;
+  role: string;
+  banca: string;
+  subjects: CareerSubject[];
+}
+
 export interface UserProfile {
   name: string;
   career_id: string;
   target_exam: string;
   daily_goal_minutes: number;
+  daily_hours_preset?: number;
   streak_days: number;
   total_xp: number;
   theme: 'dark' | 'light';
@@ -79,6 +96,9 @@ export interface CycleBlock {
   duration_minutes: number;
   focus: string;
   color: string;
+  theory_minutes?: number;
+  questions_count?: number;
+  review_minutes?: number;
 }
 
 export interface FourStepStage {
@@ -98,7 +118,6 @@ export interface CycleModelItem {
   focus: string;
   blocks: CycleBlock[];
   stages?: FourStepStage[];
-  phases?: Array<{ phase: number; name: string; active: boolean; subjects: string[] }>;
   current_block_index: number;
   total_completed_blocks: number;
   current_stage?: number;
@@ -115,6 +134,8 @@ export interface ScheduledReviewItem {
 
 export interface CycleModelsResponse {
   active_model_id: string;
+  active_career_id?: string;
+  daily_hours?: number;
   models: CycleModelItem[];
   scheduled_reviews: ScheduledReviewItem[];
 }

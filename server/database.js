@@ -12,6 +12,87 @@ if (!fs.existsSync(DATA_DIR)) {
 
 const DB_FILE = path.join(DATA_DIR, 'v2_store.json');
 
+// Catálogo Oficial de Concursos
+export const CAREERS_CATALOG = {
+  atrfb: {
+    id: 'atrfb',
+    name: '🏛️ Receita Federal do Brasil (ATRFB)',
+    shortName: 'Receita Federal',
+    role: 'Analista-Tributário da Receita Federal',
+    banca: 'FGV',
+    subjects: [
+      { id: 'sub_trib', name: 'Direito Tributário', weight: 'Peso 2.5 • FGV', color: '#3b82f6' },
+      { id: 'sub_adu', name: 'Legislação Aduaneira', weight: 'Peso 3.0 • FGV', color: '#f59e0b' },
+      { id: 'sub_port', name: 'Língua Portuguesa', weight: '15 questões • FGV', color: '#6366f1' },
+      { id: 'sub_const', name: 'Direito Constitucional', weight: '14 questões • FGV', color: '#10b981' },
+      { id: 'sub_cont', name: 'Contabilidade Geral', weight: '15 questões • FGV', color: '#8b5cf6' },
+      { id: 'sub_dados', name: 'Fluência em Dados', weight: '15 questões • FGV', color: '#06b6d4' }
+    ]
+  },
+  marinha_rm2: {
+    id: 'marinha_rm2',
+    name: '⚓ Marinha do Brasil (Praças RM2 / SMV)',
+    shortName: 'Marinha RM2',
+    role: 'Cabo / Sargento Temporário (SMV)',
+    banca: 'DEnsM',
+    subjects: [
+      { id: 'rm2_port', name: 'Língua Portuguesa (DEnsM)', weight: '25 questões (50% da prova)', color: '#3b82f6' },
+      { id: 'rm2_estatuto', name: 'Estatuto dos Militares (Lei 6.880/80)', weight: 'Hierarquia, Ética e Prerrogativas', color: '#f59e0b' },
+      { id: 'rm2_rdm', name: 'Regulamento Disciplinar (RDM)', weight: 'Faltas Leves, Médias e Graves', color: '#ef4444' },
+      { id: 'rm2_lesta', name: 'LESTA e Tradições Navais', weight: 'Lei 9.537/97 e Cerimonial de Bordo', color: '#10b981' },
+      { id: 'rm2_hist', name: 'História Naval & Riachuelo', weight: 'Epopeia Naval e Vultos Históricos', color: '#8b5cf6' },
+      { id: 'rm2_lid', name: 'Doutrina de Liderança Naval', weight: 'Chefia, Estilos e Fatores Morais', color: '#06b6d4' }
+    ]
+  },
+  ses_rj: {
+    id: 'ses_rj',
+    name: '🏥 SES-RJ / Saúde Pública',
+    shortName: 'SES-RJ Saúde',
+    role: 'Técnico de Enfermagem & Assist. Administrativo',
+    banca: 'IBDO',
+    subjects: [
+      { id: 'ses_sus', name: 'Legislação do SUS (Leis 8080/8142)', weight: '15 questões • IBDO', color: '#10b981' },
+      { id: 'ses_port', name: 'Língua Portuguesa', weight: '15 questões • IBDO', color: '#3b82f6' },
+      { id: 'ses_pnab', name: 'Atenção Básica e Humanização (PNAB)', weight: 'Políticas Públicas de Saúde', color: '#f59e0b' },
+      { id: 'ses_espec', name: 'Conhecimentos Específicos', weight: '20 questões • IBDO', color: '#8b5cf6' }
+    ]
+  },
+  tribunais: {
+    id: 'tribunais',
+    name: '⚖️ Carreiras Administrativas & Tribunais',
+    shortName: 'Tribunais Federais',
+    role: 'Técnico / Analista Judiciário',
+    banca: 'FGV / FCC',
+    subjects: [
+      { id: 'trib_adm', name: 'Direito Administrativo & Licitações (14.133)', weight: 'Atos e Contratos', color: '#3b82f6' },
+      { id: 'trib_const', name: 'Direito Constitucional', weight: 'Poder Judiciário e Funções', color: '#10b981' },
+      { id: 'trib_port', name: 'Língua Portuguesa', weight: 'Sintaxe e Interpretação', color: '#6366f1' },
+      { id: 'trib_pub', name: 'Administração Geral e Pública', weight: 'Gestão de Processos e LAI', color: '#f59e0b' }
+    ]
+  }
+};
+
+// Gerador de Blocos para o Modelo Meirelles baseado em Horas e Carreira
+export function generateBlocksForCareer(careerId = 'atrfb', dailyHours = 3) {
+  const career = CAREERS_CATALOG[careerId] || CAREERS_CATALOG.atrfb;
+  const totalMinutes = dailyHours * 60;
+
+  // Se for 3h (180 min): divide em blocos de 60 a 90 min com divisão Teoria (50m) + Questões (30m) + Erros (10m)
+  // Se for 4h (240 min): divide em blocos de 60 a 80 min
+  const blockMinutes = dailyHours === 4 ? 80 : (dailyHours === 3 ? 90 : Math.round(totalMinutes / 3));
+
+  return career.subjects.map((sub, idx) => ({
+    id: `b_${career.id}_${idx + 1}`,
+    subject: sub.name,
+    duration_minutes: blockMinutes,
+    focus: sub.weight,
+    color: sub.color,
+    theory_minutes: Math.round(blockMinutes * 0.55),
+    questions_count: blockMinutes >= 80 ? 20 : 15,
+    review_minutes: Math.round(blockMinutes * 0.15)
+  }));
+}
+
 export const CYCLE_MODELS = {
   meirelles: {
     id: 'meirelles',
@@ -21,14 +102,7 @@ export const CYCLE_MODELS = {
     description: 'Rotação contínua em blocos ponderados por peso e dificuldade. Sem travas a dias da semana.',
     bestFor: 'Qualquer fase de preparação',
     focus: 'Flexibilidade total e prática intercalada (interleaving)',
-    blocks: [
-      { id: 'b1', subject: 'Direito Tributário', duration_minutes: 90, focus: 'Peso 2.5 • CTN e CF/88', color: '#3b82f6' },
-      { id: 'b2', subject: 'Legislação Aduaneira', duration_minutes: 90, focus: 'Peso 3.0 • Regulamento Aduaneiro', color: '#f59e0b' },
-      { id: 'b3', subject: 'Língua Portuguesa', duration_minutes: 60, focus: 'Interpretação e Gramática FGV', color: '#6366f1' },
-      { id: 'b4', subject: 'Direito Constitucional', duration_minutes: 60, focus: 'Controle e Direitos Fundamentais', color: '#10b981' },
-      { id: 'b5', subject: 'Contabilidade Geral', duration_minutes: 75, focus: 'Balanço Patrimonial e DRE', color: '#8b5cf6' },
-      { id: 'b6', subject: 'Fluência em Dados', duration_minutes: 60, focus: 'SQL, Python e Big Data Fiscal', color: '#06b6d4' }
-    ]
+    blocks: generateBlocksForCareer('atrfb', 3)
   },
   ebbinghaus: {
     id: 'ebbinghaus',
@@ -38,12 +112,7 @@ export const CYCLE_MODELS = {
     description: 'Avança no conteúdo novo com disparos automáticos de revisões ativas de 24h, 7d e 30d.',
     bestFor: 'Matérias densas e decoreba de lei seca',
     focus: 'Interrupção sistemática da curva de esquecimento',
-    blocks: [
-      { id: 'eb1', subject: 'Direito Tributário', duration_minutes: 75, focus: 'Revisão D+1/D+7 + Teoria Nova', color: '#3b82f6' },
-      { id: 'eb2', subject: 'Legislação Aduaneira', duration_minutes: 75, focus: 'Revisão D+7/D+30 + Regulamento', color: '#f59e0b' },
-      { id: 'eb3', subject: 'Direito Constitucional', duration_minutes: 60, focus: 'Revisão D+1 + Jurisprudência STF', color: '#10b981' },
-      { id: 'eb4', subject: 'Língua Portuguesa', duration_minutes: 60, focus: 'Revisão D+30 + Questões FGV', color: '#6366f1' }
-    ]
+    blocks: generateBlocksForCareer('atrfb', 3).slice(0, 4)
   },
   diogo_moreira: {
     id: 'diogo_moreira',
@@ -54,10 +123,10 @@ export const CYCLE_MODELS = {
     bestFor: 'Quem estuda por apostilas extensas em PDF',
     focus: 'Manter contato permanente com aulas antigas sem reestudar teoria',
     blocks: [
-      { id: 'dm1', subject: 'Direito Tributário', duration_minutes: 60, focus: 'Avanço Teórico: Aula Atual', color: '#3b82f6' },
-      { id: 'dm2', subject: 'Grupo A (Revisão)', duration_minutes: 45, focus: 'Bateria Questões: Aulas 01 e 02', color: '#6366f1' },
-      { id: 'dm3', subject: 'Legislação Aduaneira', duration_minutes: 60, focus: 'Avanço Teórico: Aula Atual', color: '#f59e0b' },
-      { id: 'dm4', subject: 'Grupo B (Revisão)', duration_minutes: 45, focus: 'Bateria Questões: Aulas 03 e 04', color: '#8b5cf6' }
+      { id: 'dm1', subject: 'Direito Tributário', duration_minutes: 60, focus: 'Avanço Teórico: Aula Atual', color: '#3b82f6', theory_minutes: 40, questions_count: 10, review_minutes: 10 },
+      { id: 'dm2', subject: 'Grupo A (Revisão)', duration_minutes: 45, focus: 'Bateria Questões: Aulas 01 e 02', color: '#6366f1', theory_minutes: 0, questions_count: 20, review_minutes: 10 },
+      { id: 'dm3', subject: 'Legislação Aduaneira', duration_minutes: 60, focus: 'Avanço Teórico: Aula Atual', color: '#f59e0b', theory_minutes: 40, questions_count: 10, review_minutes: 10 },
+      { id: 'dm4', subject: 'Grupo B (Revisão)', duration_minutes: 45, focus: 'Bateria Questões: Aulas 03 e 04', color: '#8b5cf6', theory_minutes: 0, questions_count: 20, review_minutes: 10 }
     ]
   },
   sessao_4_etapas: {
@@ -66,7 +135,7 @@ export const CYCLE_MODELS = {
     shortName: 'Sessão 4 Etapas',
     badge: 'Máximo Rendimento Diário',
     description: '1. Aquecimento Flashcards (15m) → 2. Teoria Ativa PDF (50m) → 3. Prática Questões (40m) → 4. Metacognição (15m).',
-    bestFor: 'Sessões diárias completas de 2h',
+    bestFor: 'Sessões diárias completas de 2h a 3h',
     focus: 'Recuperação ativa e aprendizado orientado ao erro',
     stages: [
       { stage: 1, name: 'Aquecimento Flashcards', duration: 15, desc: 'Revisão ativa rápida dos tópicos anteriores' },
@@ -74,11 +143,7 @@ export const CYCLE_MODELS = {
       { stage: 3, name: 'Prática de Questões', duration: 40, desc: 'Resolução de questões com justificativa mental' },
       { stage: 4, name: 'Metacognição no Caderno', duration: 15, desc: 'Registro cirúrgico de pegadinhas' }
     ],
-    blocks: [
-      { id: 's4_1', subject: 'Direito Tributário', duration_minutes: 120, focus: '4 Etapas Completas', color: '#3b82f6' },
-      { id: 's4_2', subject: 'Contabilidade Geral', duration_minutes: 120, focus: '4 Etapas Completas', color: '#8b5cf6' },
-      { id: 's4_3', subject: 'Língua Portuguesa', duration_minutes: 120, focus: '4 Etapas Completas', color: '#6366f1' }
-    ]
+    blocks: generateBlocksForCareer('atrfb', 3).slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }))
   },
   maturacao: {
     id: 'maturacao',
@@ -94,11 +159,7 @@ export const CYCLE_MODELS = {
       { phase: 2, name: 'Fase 2: Inserção Progressiva', active: false, subjects: ['Legislação Aduaneira', 'Fluência em Dados', 'Direito Previdenciário'] },
       { phase: 3, name: 'Fase 3: Pós-Edital', active: false, subjects: ['Simulados Cronometrados', 'Lei Seca Intensa', 'Reta Final FGV'] }
     ],
-    blocks: [
-      { id: 'mat1', subject: 'Direito Tributário', duration_minutes: 90, focus: 'Fase 1: Teoria Tronco Básico', color: '#3b82f6' },
-      { id: 'mat2', subject: 'Direito Constitucional', duration_minutes: 75, focus: 'Fase 1: Teoria Tronco Básico', color: '#10b981' },
-      { id: 'mat3', subject: 'Língua Portuguesa', duration_minutes: 60, focus: 'Fase 1: Teoria Tronco Básico', color: '#6366f1' }
-    ]
+    blocks: generateBlocksForCareer('atrfb', 3).slice(0, 3)
   }
 };
 
@@ -108,6 +169,7 @@ const DEFAULT_STATE = {
     career_id: 'atrfb',
     target_exam: 'Analista Tributário da Receita Federal (ATRFB)',
     daily_goal_minutes: 180,
+    daily_hours_preset: 3,
     streak_days: 1,
     total_xp: 0,
     theme: 'dark'
@@ -176,8 +238,10 @@ class LocalV2Database {
           } else if (entry.isFile() && entry.name.endsWith('.pdf')) {
             const stats = fs.statSync(full);
             let displaySubject = subjectName;
-            if (entry.name.toLowerCase().includes('portugues')) displaySubject = 'Língua Portuguesa';
-            if (entry.name.toLowerCase().includes('tributario') || entry.name.toLowerCase().includes('simplificada')) displaySubject = 'Direito Tributário';
+            const lowerName = entry.name.toLowerCase();
+            if (lowerName.includes('portugues')) displaySubject = 'Língua Portuguesa';
+            if (lowerName.includes('tributario') || lowerName.includes('simplificada')) displaySubject = 'Direito Tributário';
+            if (lowerName.includes('militar') || lowerName.includes('marinha')) displaySubject = 'Formação Militar-Naval';
 
             foundMaterials.push({
               id: idCounter++,
@@ -199,14 +263,13 @@ class LocalV2Database {
         if (foundMaterials.length > 0) {
           this.state.materials = foundMaterials;
           this.save();
-          console.log(`[V2 Database] Acervo de ${foundMaterials.length} PDFs reais indexado com sucesso.`);
         }
       } catch (err) {
         console.warn('[V2 Database] Erro ao escanear PDFs:', err.message);
       }
     }
 
-    // 2. Seed de Questões Oficiais da Banca FGV
+    // 2. Seed de Questões Oficiais
     if (this.state.questions.length === 0) {
       this.state.questions = [
         {
@@ -228,28 +291,73 @@ class LocalV2Database {
         },
         {
           id: 2,
-          subject: 'Direito Constitucional',
-          topic: 'Controle Concentrado de Constitucionalidade',
-          banca: 'FGV',
+          subject: 'Formação Militar-Naval',
+          topic: 'Estatuto dos Militares (Lei 6.880/80)',
+          banca: 'DEnsM',
           year: 2024,
-          statement: 'No âmbito do Supremo Tribunal Federal, a Ação Direta de Inconstitucionalidade (ADI):',
+          statement: 'De acordo com o Estatuto dos Militares (Lei nº 6.880/1980), a hierarquia e a disciplina são a base institucional das Forças Armadas. A precedência entre praças da Marinha de mesma graduação é assegurada:',
           options: [
-            'Pode ser proposta por qualquer cidadão no pleno gozo de seus direitos políticos.',
-            'Produz decisão com eficácia erga omnes e efeito vinculante relativamente aos demais órgãos do Poder Judiciário e à administração pública.',
-            'Admite a intervenção de terceiros sob a forma de litisconsórcio passivo necessário.',
-            'Não admite modulação temporal de efeitos sob nenhum fundamento.',
-            'Pode ter como objeto ato normativo já expressamente revogado antes da propositura.'
+            'Pelo critério exclusivo de idade, prevalecendo o mais idoso.',
+            'Pela antiguidade no posto ou na graduação, salvo nos casos de precedência funcional estabelecida em lei.',
+            'Pela data de ingresso no Serviço Militar Inicial.',
+            'Pela ordem alfabética de registro na caderneta de matrícula.',
+            'Pela indicação discricionária do Comandante do Distrito Naval.'
           ],
           correct_answer: 'B',
-          explanation: 'Conforme art. 102, § 2º da CF/88, as decisões definitivas de mérito em ADI possuem eficácia contra todos (erga omnes) e efeito vinculante.'
+          explanation: 'Art. 17 da Lei 6.880/1980: A antiguidade em cada posto ou graduação é regulada pela data da promoção ou nomeação, salvo nos casos de precedência funcional.'
         }
       ];
       this.save();
     }
   }
 
-  // User
+  // User & Carreiras
   getUser() { return this.state.user; }
+  getCareers() { return Object.values(CAREERS_CATALOG); }
+  
+  setCareer(careerId) {
+    const career = CAREERS_CATALOG[careerId];
+    if (career) {
+      this.state.user.career_id = career.id;
+      this.state.user.target_exam = career.name;
+      // Atualizar blocos dos modelos para a nova carreira
+      CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3);
+      CYCLE_MODELS.ebbinghaus.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 4);
+      CYCLE_MODELS.sessao_4_etapas.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }));
+      CYCLE_MODELS.maturacao.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 3);
+      
+      // Resetar ponteiro de bloco ativo para 0
+      Object.keys(this.state.cycle_models_state).forEach(k => {
+        this.state.cycle_models_state[k].current_block_index = 0;
+      });
+      this.save();
+    }
+    return { user: this.state.user, cycle: this.getCycleModels() };
+  }
+
+  generateCustomCycle(dailyHours = 3, careerId = null) {
+    const targetCareer = careerId || this.state.user.career_id || 'atrfb';
+    const hours = Math.max(1, Math.min(8, parseInt(dailyHours, 10) || 3));
+    
+    this.state.user.daily_hours_preset = hours;
+    this.state.user.daily_goal_minutes = hours * 60;
+
+    const newBlocks = generateBlocksForCareer(targetCareer, hours);
+    CYCLE_MODELS.meirelles.blocks = newBlocks;
+    CYCLE_MODELS.ebbinghaus.blocks = newBlocks.slice(0, 4);
+    CYCLE_MODELS.sessao_4_etapas.blocks = newBlocks.slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }));
+    CYCLE_MODELS.maturacao.blocks = newBlocks.slice(0, 3);
+
+    this.save();
+    return {
+      daily_hours: hours,
+      daily_goal_minutes: hours * 60,
+      career: CAREERS_CATALOG[targetCareer],
+      blocks: newBlocks,
+      cycle: this.getCycleModels()
+    };
+  }
+
   updateUser(updates) { this.state.user = { ...this.state.user, ...updates }; this.save(); return this.state.user; }
 
   // Materiais & Grifos
@@ -334,8 +442,16 @@ class LocalV2Database {
   // OS 5 MODELOS DE CICLOS DE ESTUDO & TROCA INTERATIVA
   // -------------------------------------------------------------
   getCycleModels() {
+    const userCareer = this.state.user.career_id || 'atrfb';
+    const hours = this.state.user.daily_hours_preset || 3;
+
+    // Assegurar blocos alinhados com a carreira ativa
+    CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(userCareer, hours);
+
     return {
       active_model_id: this.state.active_cycle_model_id,
+      active_career_id: userCareer,
+      daily_hours: hours,
       models: Object.values(CYCLE_MODELS).map(m => {
         const modelState = this.state.cycle_models_state[m.id] || { current_block_index: 0, total_completed_blocks: 0 };
         return {
