@@ -167,7 +167,7 @@ export const EstrategiaHub: React.FC<{ user: UserProfile | null; onRefreshUser: 
               onClick={() => handleApplyHours(3)}
               className={`px-4 py-2 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer border ${
                 selectedHours === 3
-                  ? 'bg-[var(--notion-primary)] text-white dark:text-zinc-900 border-[var(--notion-primary)] shadow-xs'
+                  ? 'bg-[var(--notion-accent)] text-white border-[var(--notion-accent)] shadow-xs'
                   : 'bg-[var(--notion-card)] border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)]'
               }`}
             >
@@ -178,7 +178,7 @@ export const EstrategiaHub: React.FC<{ user: UserProfile | null; onRefreshUser: 
               onClick={() => handleApplyHours(4)}
               className={`px-4 py-2 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer border ${
                 selectedHours === 4
-                  ? 'bg-[var(--notion-primary)] text-white dark:text-zinc-900 border-[var(--notion-primary)] shadow-xs'
+                  ? 'bg-[var(--notion-accent)] text-white border-[var(--notion-accent)] shadow-xs'
                   : 'bg-[var(--notion-card)] border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)]'
               }`}
             >
@@ -222,12 +222,12 @@ export const EstrategiaHub: React.FC<{ user: UserProfile | null; onRefreshUser: 
                 onClick={() => handleSelectModel(m.id)}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-[var(--notion-primary)] text-white dark:text-zinc-900 border-[var(--notion-primary)] shadow-xs'
+                    ? 'bg-[var(--notion-accent)] text-white border-[var(--notion-accent)] shadow-xs'
                     : 'bg-[var(--notion-surface)] border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] hover:border-[var(--notion-text-muted)]'
                 }`}
               >
                 <span>{m.shortName}</span>
-                <span className="text-[9px] font-mono opacity-70">({m.badge})</span>
+                <span className="text-[9px] font-mono opacity-80">({m.badge})</span>
               </button>
             );
           })}
@@ -251,7 +251,7 @@ export const EstrategiaHub: React.FC<{ user: UserProfile | null; onRefreshUser: 
         <button
           type="button"
           onClick={handleAdvanceBlock}
-          className="px-5 py-2.5 rounded-xl bg-[var(--notion-primary)] text-white dark:text-zinc-900 text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2 shrink-0"
+          className="px-5 py-2.5 rounded-xl bg-[var(--notion-accent)] hover:bg-[var(--notion-accent)]/90 text-white text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2 shrink-0"
         >
           <CheckCircle2 className="w-4 h-4" />
           <span>Concluir Bloco (+20 XP)</span>

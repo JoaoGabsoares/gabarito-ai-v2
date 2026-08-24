@@ -5,7 +5,7 @@
     "target_exam": "🏛️ Receita Federal do Brasil (ATRFB)",
     "daily_goal_minutes": 240,
     "streak_days": 1,
-    "total_xp": 75,
+    "total_xp": 110,
     "theme": "dark",
     "daily_hours_preset": 4
   },
@@ -13,7 +13,7 @@
   "cycle_models_state": {
     "meirelles": {
       "current_block_index": 0,
-      "total_completed_blocks": 2
+      "total_completed_blocks": 3
     },
     "ebbinghaus": {
       "current_block_index": 0,
@@ -128,6 +128,13 @@
       "chosen_option": "E",
       "is_correct": false,
       "answered_at": "2026-08-24T13:28:23.161Z"
+    },
+    {
+      "id": "1787584225612",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:10:25.612Z"
     }
   ],
   "error_notebook": [

@@ -98,7 +98,7 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
                     <button
                       type="button"
                       onClick={() => onNavigate('estudo')}
-                      className="px-3.5 py-1.5 rounded-xl bg-[var(--notion-primary)] text-white dark:text-zinc-900 text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center gap-1.5 shrink-0"
+                      className="px-3.5 py-1.5 rounded-xl bg-[var(--notion-accent)] hover:bg-[var(--notion-accent)]/90 text-white text-xs font-bold transition-all cursor-pointer shadow-xs flex items-center gap-1.5 shrink-0"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Abrir PDF</span>

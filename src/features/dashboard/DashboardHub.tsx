@@ -41,9 +41,9 @@ export const DashboardHub: React.FC<DashboardHubProps> = ({ user, onNavigate }) 
   ];
 
   const getHeatmapColor = (count: number) => {
-    if (count >= 5) return 'bg-[var(--notion-accent)] text-white';
-    if (count >= 3) return 'bg-[var(--notion-accent)]/60 text-white';
-    if (count >= 1) return 'bg-[var(--notion-accent)]/25 text-[var(--notion-text)]';
+    if (count >= 5) return 'bg-[var(--notion-accent)] text-white font-bold';
+    if (count >= 3) return 'bg-[var(--notion-accent)]/80 text-white font-bold';
+    if (count >= 1) return 'bg-[var(--notion-accent)]/20 text-[var(--notion-text)] font-semibold';
     return 'bg-[var(--notion-card)] text-[var(--notion-text-muted)]';
   };
 
