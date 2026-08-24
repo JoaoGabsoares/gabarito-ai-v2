@@ -423,7 +423,140 @@ async function runFullQASuite() {
     assert.strictEqual(res.status, 200);
     const data = await res.json();
     assert.ok(data.feedback, 'Deve retornar feedback da redação');
-    assert.ok(data.feedback.includes('Avaliação') || data.feedback.includes('Nota'), 'Feedback deve ser estruturado');
+    assert.ok(data.feedback.includes('Avaliação') || data.feedback.includes('Nota') || data.feedback.includes('Padrão Ouro'), 'Feedback deve ser estruturado');
+  });
+
+  await asyncTest('7.3. Consulta de Redações Padrão Ouro (Gold Standards) por Concurso', async () => {
+    const res = await fetch(`${BASE_URL}/api/user/redacao/gold-standards?careerId=atrfb`);
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.gold_standards, 'Deve retornar lista de redações padrão ouro');
+    assert.ok(data.gold_standards.length >= 3, 'Deve conter pelo menos 3 redações nota 10/10 no catálogo');
+    const first = data.gold_standards[0];
+    assert.ok(first.essay_text.length > 200, 'Redação modelo deve ter texto completo');
+    assert.ok(first.structure_breakdown.length > 0, 'Deve ter estrutura parágrafo a parágrafo');
+    assert.ok(first.legal_citations.length > 0, 'Deve ter fundamentação legal');
+  });
+
+  await asyncTest('7.4. Cadastro de Nova Redação Padrão Ouro no Acervo Local', async () => {
+    const res = await fetch(`${BASE_URL}/api/user/redacao/gold-standards`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        career_id: 'atrfb',
+        title: 'Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)',
+        area: 'Direito Tributário',
+        banca: 'FGV',
+        score: '100/100 (Nota Máxima)',
+        author_type: 'Espelho Oficial FGV / 1º Lugar Concurso',
+        essay_text: 'A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.',
+        legal_citations: ['CTN art. 135, III', 'Súmula 430 STJ', 'Súmula 435 STJ']
+      })
+    });
+    assert.strictEqual(res.status, 201);
+    const data = await res.json();
+    assert.strictEqual(data.success, true);
+    assert.ok(data.essay.id, 'Deve gerar ID único para a nova redação modelo');
+  });
+
+  await asyncTest('7.5. Avaliação Comparativa de Redação com Benchmark de IA (Padrão Ouro)', async () => {
+    const res = await fetch(`${BASE_URL}/api/estudo/avaliar-redacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        themeTitle: 'Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback',
+        themeArea: 'Legislação Aduaneira',
+        essayText: 'O regime de admissão temporária permite que produtos estrangeiros fiquem no Brasil por um tempo sem pagar todos os impostos. Já o drawback serve para exportação.',
+        careerId: 'atrfb'
+      })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.feedback, 'Deve retornar feedback');
+    assert.ok(data.gold_standard, 'Deve retornar benchmark da redação padrão ouro vinculada');
+    assert.ok(data.gold_standard.title, 'Deve conter título do modelo de referência');
+  });
+
+  // ==============================================================
+  // MÓDULO 8: INGESTÃO INTELIGENTE DE PDFS & CÉREBRO IA (CONCURSA AI)
+  // ==============================================================
+  console.log('\n--- 🧠 MÓDULO 8: CÉREBRO IA DO PDF & CONCURSA AI RAG ---');
+
+  let uploadedMaterialId = null;
+
+  await asyncTest('8.1. Upload e Ingestão Semântica de PDF com Matriz de IA', async () => {
+    // Cria buffer de PDF simulado válido
+    const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >> endobj
+4 0 obj << /Length 75 >> stream
+BT /F1 12 Tf 100 700 Td (Direito Tributario: Artigo 150 da CF e Principio da Anterioridade) Tj ET
+endstream endobj
+xref
+0 5
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000214 00000 n 
+trailer << /Size 5 /Root 1 0 R >>
+startxref
+339
+%%EOF`;
+
+    const blob = new Blob([pdfContent], { type: 'application/pdf' });
+    const formData = new FormData();
+    formData.append('pdf', blob, 'direito_tributario_aula01.pdf');
+    formData.append('subject', 'Direito Tributário');
+
+    const res = await fetch(`${BASE_URL}/api/estudo/upload-pdf`, {
+      method: 'POST',
+      body: formData
+    });
+
+    assert.strictEqual(res.status, 201);
+    const data = await res.json();
+    assert.strictEqual(data.success, true);
+    assert.ok(data.material, 'Deve retornar material criado');
+    assert.ok(data.ai_knowledge, 'Deve conter matriz de conhecimento');
+    assert.ok(data.ai_knowledge.topics.length > 0, 'Deve mapear tópicos');
+    uploadedMaterialId = data.material.id;
+  });
+
+  await asyncTest('8.2. Consulta de Matriz de Conhecimento e Chunks RAG', async () => {
+    assert.ok(uploadedMaterialId, 'ID de material deve existir');
+    const res = await fetch(`${BASE_URL}/api/estudo/materials/${uploadedMaterialId}/knowledge`);
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.strictEqual(data.material_id, uploadedMaterialId);
+    assert.ok(data.ai_knowledge, 'Deve ter ai_knowledge estruturado');
+    assert.ok(data.chunks_count >= 1, 'Deve ter chunks fatiados para RAG');
+  });
+
+  await asyncTest('8.3. Chat Contextual com o PDF (RAG)', async () => {
+    assert.ok(uploadedMaterialId, 'ID de material deve existir');
+    const res = await fetch(`${BASE_URL}/api/estudo/materials/${uploadedMaterialId}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'O que diz o princípio da anterioridade?' })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.reply, 'Deve conter resposta do Mentor IA');
+    assert.ok(data.citations, 'Deve conter citações de páginas encontradas');
+  });
+
+  await asyncTest('8.4. Verificação de Flashcards e Questões Geradas no SQLite', async () => {
+    const resFc = await fetch(`${BASE_URL}/api/revisao/flashcards`);
+    assert.strictEqual(resFc.status, 200);
+    const dataFc = await resFc.json();
+    assert.ok(dataFc.flashcards.length > 0, 'Deve ter flashcards persistidos');
+
+    const resQ = await fetch(`${BASE_URL}/api/treino/questions`);
+    assert.strictEqual(resQ.status, 200);
+    const dataQ = await resQ.json();
+    assert.ok(dataQ.questions.length > 0, 'Deve ter questões disponíveis no banco');
   });
 
   console.log('\n╔═══════════════════════════════════════════════════════════════════╗');
@@ -432,6 +565,6 @@ async function runFullQASuite() {
 }
 
 runFullQASuite().catch(err => {
-  console.error('\n❌ Falha crítica na bateria de testes:', err);
+  console.error('\n❌ ERRO FATAL DURANTE A EXECUÇÃO DA SUÍTE:', err);
   process.exit(1);
 });

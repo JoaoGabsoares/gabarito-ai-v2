@@ -4,7 +4,10 @@ import {
   MaterialHighlight, 
   QuestionItem, 
   ErrorItem, 
-  CycleModelsResponse 
+  CycleModelsResponse,
+  UploadPdfResponse,
+  ChatPdfResponse,
+  GoldStandardEssay
 } from '../types';
 
 const BASE = '/api';
@@ -36,9 +39,32 @@ export const api = {
     return res.json();
   },
 
-  // Pilar 1: Estudo
+  // Pilar 1: Estudo & PDFs com Cérebro IA (ConcursaAI)
   getMaterials: async (): Promise<{ materials: MaterialItem[] }> => {
     const res = await fetch(`${BASE}/estudo/materials`);
+    return res.json();
+  },
+  uploadPdf: async (file: File, subject?: string): Promise<UploadPdfResponse> => {
+    const formData = new FormData();
+    formData.append('pdf', file);
+    if (subject) formData.append('subject', subject);
+
+    const res = await fetch(`${BASE}/estudo/upload-pdf`, {
+      method: 'POST',
+      body: formData
+    });
+    return res.json();
+  },
+  getMaterialKnowledge: async (materialId: number): Promise<any> => {
+    const res = await fetch(`${BASE}/estudo/materials/${materialId}/knowledge`);
+    return res.json();
+  },
+  chatWithPdf: async (materialId: number, message: string): Promise<ChatPdfResponse> => {
+    const res = await fetch(`${BASE}/estudo/materials/${materialId}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message })
+    });
     return res.json();
   },
   updateProgress: async (id: number, page: number): Promise<{ success: boolean; material: MaterialItem }> => {
@@ -89,9 +115,14 @@ export const api = {
     return res.json();
   },
 
-  // Pilar 3: Revisão
+  // Pilar 3: Revisão & Flashcards Anki
   getErrors: async (): Promise<{ errors: ErrorItem[] }> => {
     const res = await fetch(`${BASE}/revisao/erros`);
+    return res.json();
+  },
+  getFlashcards: async (subject?: string): Promise<{ flashcards: any[] }> => {
+    const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+    const res = await fetch(`${BASE}/revisao/flashcards${query}`);
     return res.json();
   },
 
@@ -153,18 +184,34 @@ export const api = {
     return res.json();
   },
 
-  // Redação & Peça Discursiva
+  // Redação & Peça Discursiva (com Benchmark Padrão Ouro)
   getRedacaoInfo: async (careerId?: string): Promise<{ career_id: string; career_name: string; banca: string; redacao: any }> => {
     const query = careerId ? `?careerId=${encodeURIComponent(careerId)}` : '';
     const res = await fetch(`${BASE}/user/redacao${query}`);
     return res.json();
   },
-  evaluateRedacao: async (data: { themeTitle: string; themeArea?: string; essayText: string; careerId?: string }): Promise<{ feedback: string; online: boolean; model: string }> => {
+  getGoldStandards: async (careerId?: string, themeId?: string): Promise<{ gold_standards: GoldStandardEssay[] }> => {
+    const params = new URLSearchParams();
+    if (careerId) params.append('careerId', careerId);
+    if (themeId) params.append('themeId', themeId);
+    const query = params.toString() ? `?${params.toString()}` : '';
+    const res = await fetch(`${BASE}/user/redacao/gold-standards${query}`);
+    return res.json();
+  },
+  addGoldStandard: async (data: Partial<GoldStandardEssay>): Promise<{ success: boolean; essay: GoldStandardEssay }> => {
+    const res = await fetch(`${BASE}/user/redacao/gold-standards`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
+  },
+  evaluateRedacao: async (data: { themeTitle: string; themeArea?: string; essayText: string; careerId?: string; goldEssayId?: string }): Promise<any> => {
     const res = await fetch(`${BASE}/estudo/avaliar-redacao`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
     return res.json();
-  }
+  },
 };

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
 import { 
   ArrowLeft, 
+  ArrowRight,
   ChevronLeft, 
   ChevronRight, 
   Search, 
@@ -46,9 +47,21 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
   const [aiLoading, setAiLoading] = useState<boolean>(false);
   const [aiResponseText, setAiResponseText] = useState<string>('');
 
+  // Estado da Sidebar IA com 3 Abas
+  const [sidebarTab, setSidebarTab] = useState<'chat' | 'traps' | 'topics'>('chat');
+  const [chatMessages, setChatMessages] = useState<{ sender: 'user' | 'ai'; text: string; citations?: { page: number; text: string }[] }[]>([
+    {
+      sender: 'ai',
+      text: `Olá! Sou seu Mentor IA integrado a esta apostila. Você pode me fazer qualquer pergunta sobre o texto, pedir resumos, exemplos práticos ou alertas de pegadinhas da banca!`
+    }
+  ]);
+  const [chatInput, setChatInput] = useState<string>('');
+  const [chatLoading, setChatLoading] = useState<boolean>(false);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textLayerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const chatBottomRef = useRef<HTMLDivElement>(null);
 
   // 1. Carregar Documento PDF
   useEffect(() => {
@@ -100,7 +113,7 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
         renderTask = page.render({ canvasContext: ctx, viewport });
         await renderTask.promise;
 
-        // Renderizar TextLayer com suporte a PDF.js v4
+        // Renderizar TextLayer
         if (textLayerRef.current) {
           textLayerRef.current.innerHTML = '';
           textLayerRef.current.style.width = `${viewport.width}px`;
@@ -151,7 +164,6 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
         y: Math.max(10, rect.top - containerRect.top - 55)
       });
     } else {
-      // Pequeno timeout para não fechar imediatamente se clicar no botão do HUD
       setTimeout(() => {
         if (!window.getSelection()?.toString().trim()) {
           setHudPosition(null);
@@ -179,32 +191,65 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
     window.getSelection()?.removeAllRanges();
   };
 
-  // 6. Consultar Mentor IA Gemini
+  // 6. Consultar Mentor IA Gemini para Trecho Selecionado
   const handleAskTutor = async (mode: 'lite' | 'deep' = 'lite') => {
     if (!selectedText) return;
-    setAiLoading(true);
     setShowAiSidebar(true);
+    setSidebarTab('chat');
+    
+    // Adiciona como pergunta no chat
+    const userMsg = `Explique este trecho: "${selectedText.slice(0, 100)}..."`;
+    setChatMessages(prev => [...prev, { sender: 'user', text: userMsg }]);
+    setChatLoading(true);
 
     const res = await api.askTutor(selectedText, material.subject, undefined, mode);
-    setAiResponseText(res.explanation);
-    setAiLoading(false);
+    setChatMessages(prev => [...prev, { sender: 'ai', text: res.explanation }]);
+    setChatLoading(false);
     setHudPosition(null);
   };
 
-  // 7. Gerar Insights Automáticos da Página (Mockup 2 AI Assistant)
+  // 7. Chat com o PDF (RAG ConcursaAI)
+  const handleSendChatMessage = async (presetText?: string) => {
+    const textToSend = presetText || chatInput;
+    if (!textToSend.trim()) return;
+
+    setChatMessages(prev => [...prev, { sender: 'user', text: textToSend }]);
+    if (!presetText) setChatInput('');
+    setChatLoading(true);
+
+    try {
+      const res = await api.chatWithPdf(material.id, textToSend);
+      setChatMessages(prev => [...prev, { 
+        sender: 'ai', 
+        text: res.reply,
+        citations: res.citations
+      }]);
+    } catch (e) {
+      setChatMessages(prev => [...prev, { 
+        sender: 'ai', 
+        text: 'Erro ao consultar a apostila. Verifique sua conexão e tente novamente.' 
+      }]);
+    }
+
+    setChatLoading(false);
+    setTimeout(() => chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 100);
+  };
+
+  // 8. Gerar Insights Automáticos da Página
   const generateAiPageInsights = () => {
     setAiSummary([
-      `Conceito principal: Princípios aplicáveis ao tema na página ${currentPage}.`,
-      `Fundamentação legal: Requisitos de validade e competência normativa.`,
-      `Regra de ouro FGV: Atenção às exceções de anterioridade e legalidade estrita.`
+      `Conceito principal: Princípios e normas aplicáveis na página ${currentPage}.`,
+      `Fundamentação legal: Requisitos normativos de validade formal e material.`,
+      `Regra de ouro FGV: Atenção às exceções expressas na legislação correlata.`
     ]);
     setAiRecallPrompts([
-      `Qual é o prazo constitucional de vigência abordado nesta seção? (Pág. ${currentPage})`,
-      `Como a banca costuma confundir a regra geral com a exceção expressa?`
+      `Qual o prazo ou condição central referenciada nesta seção? (Pág. ${currentPage})`,
+      `Como a banca examinadora costuma formular cascas de banana neste tópico?`
     ]);
   };
 
   const pageHighlights = highlights.filter(h => h.page_number === currentPage);
+  const ai = material.ai_knowledge;
 
   return (
     <div className="h-screen w-full flex bg-[var(--notion-bg)] overflow-hidden select-none relative" ref={containerRef}>
@@ -226,19 +271,24 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
               <span>Voltar ao Acervo</span>
             </button>
             <div className="h-4 w-px bg-[var(--notion-border)]" />
-            <span className="text-xs font-black text-[var(--notion-text)] truncate max-w-md">
-              {material.title}
-            </span>
+            <div className="flex items-center gap-2 truncate max-w-md">
+              <span className="text-xs font-black text-[var(--notion-text)] truncate">
+                {material.title}
+              </span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--notion-badge-bg)] text-[var(--notion-accent)] font-bold shrink-0">
+                {material.subject}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowAiSidebar(!showAiSidebar)}
-              className="px-3 py-1 rounded-lg bg-[var(--notion-card)] hover:bg-[var(--notion-hover)] border border-[var(--notion-border)] text-xs font-bold text-[var(--notion-text)] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[var(--notion-card)] hover:bg-[var(--notion-hover)] border border-[var(--notion-border)] text-xs font-bold text-[var(--notion-text)] flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-              <span>{showAiSidebar ? 'Ocultar Assistente' : 'Assistente IA'}</span>
+              <Sparkles className="w-3.5 h-3.5 text-[var(--notion-accent)]" />
+              <span>{showAiSidebar ? 'Ocultar Cérebro IA' : 'Cérebro IA (ConcursaAI)'}</span>
             </button>
           </div>
         </div>
@@ -249,18 +299,18 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
           onMouseUp={handleMouseUp}
         >
           
-          {/* Card Livro Aberto com Sombra Suave Fiel ao Mockup 2 */}
-          <div className="relative bg-white shadow-2xl rounded-lg p-2 border border-black/5 dark:border-white/5 transition-all">
+          {/* Card Livro Aberto com Sombra Suave */}
+          <div className="relative bg-white shadow-2xl rounded-xl p-2 border border-black/5 dark:border-white/5 transition-all">
             
             <canvas ref={canvasRef} className="block rounded shadow-xs" />
             
-            {/* Camada de Texto Interativa para Seleção Precisa (100% transparente para não duplicar letras) */}
+            {/* Camada de Texto Interativa */}
             <div 
               ref={textLayerRef} 
               className="absolute top-2 left-2 textLayer pointer-events-auto select-text" 
             />
 
-            {/* Renderização dos Grifos Ópticos da Página */}
+            {/* Grifos Ópticos */}
             {pageHighlights.map(hl => (
               <div 
                 key={hl.id} 
@@ -273,22 +323,18 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
 
           </div>
 
-          {/* ============================================================ */}
-          {/* HUD FLUTUANTE ESCURO FIEL AO MOCKUP 2                        */}
-          {/* ============================================================ */}
+          {/* HUD Flutuante com Cores e Botão IA */}
           {hudPosition && selectedText && (
             <div 
               className="absolute z-50 transform -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#18181B] text-white shadow-2xl border border-zinc-700 animate-in fade-in zoom-in-95 duration-150"
               style={{ left: `${hudPosition.x}px`, top: `${hudPosition.y}px` }}
             >
-              {/* Cursor / Pointer Tool */}
               <div className="p-1 text-zinc-400">
                 <MousePointer className="w-3.5 h-3.5" />
               </div>
 
               <div className="h-3.5 w-px bg-zinc-700 mx-0.5" />
 
-              {/* Botões de Cores Circulares do Mockup 2 */}
               <button 
                 type="button"
                 onClick={() => handleApplyHighlight('yellow')}
@@ -310,46 +356,22 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
 
               <div className="h-3.5 w-px bg-zinc-700 mx-0.5" />
 
-              {/* Ferramenta Caneta / Nota */}
-              <button 
-                type="button"
-                onClick={() => handleApplyHighlight('yellow')}
-                className="p-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                title="Adicionar Nota"
-              >
-                <PenLine className="w-3.5 h-3.5" />
-              </button>
-
-              {/* Ferramenta Bookmark */}
-              <button 
-                type="button"
-                onClick={() => handleApplyHighlight('purple')}
-                className="p-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                title="Salvar Trecho Chave"
-              >
-                <Bookmark className="w-3.5 h-3.5" />
-              </button>
-
-              {/* Botão Mentor IA Gemini */}
               <button 
                 type="button"
                 onClick={() => handleAskTutor('lite')}
-                className="px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer ml-1"
-                title="Explicar com Gemini 3.5 Flash Lite"
+                className="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                title="Consultar Mentor IA"
               >
                 <Sparkles className="w-3 h-3" />
-                <span>IA</span>
+                <span>Explicar com IA</span>
               </button>
             </div>
           )}
 
         </div>
 
-        {/* ============================================================ */}
-        {/* BARRA INFERIOR FLUTUANTE FIEL AO MOCKUP 2 (← 34 / 35 → 🔍)   */}
-        {/* ============================================================ */}
+        {/* Barra Inferior Flutuante */}
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30 flex items-center gap-3 px-4 py-2 rounded-full bg-[var(--notion-surface)] border border-[var(--notion-border)] shadow-xl">
-          
           <button
             type="button"
             disabled={currentPage <= 1}
@@ -371,119 +393,266 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
           >
             <ChevronRight className="w-4 h-4" />
           </button>
-
-          <div className="h-4 w-px bg-[var(--notion-border)]" />
-
-          <button
-            type="button"
-            className="p-1 rounded-full hover:bg-[var(--notion-hover)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
-            title="Buscar no PDF"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
         </div>
 
       </div>
 
       {/* ============================================================ */}
-      {/* GAVETA LATERAL DIREITA: AI STUDY ASSISTANT (MOCKUP 2)        */}
+      {/* GAVETA LATERAL DIREITA: CÉREBRO IA DO PDF (CONCURSA AI)      */}
       {/* ============================================================ */}
       {showAiSidebar && (
-        <aside className="w-80 bg-[var(--notion-surface)] border-l border-[var(--notion-border)] flex flex-col justify-between p-5 shrink-0 z-20 transition-all animate-in slide-in-from-right-4 duration-200">
+        <aside className="w-96 bg-[var(--notion-surface)] border-l border-[var(--notion-border)] flex flex-col justify-between p-4 shrink-0 z-20 transition-all animate-in slide-in-from-right-4 duration-200">
           
-          <div className="space-y-6 overflow-y-auto pr-1">
-            
-            {/* Header com Ícone Coruja */}
-            <div className="flex items-center gap-2 text-xs font-black tracking-tight text-[var(--notion-text)]">
-              <span className="text-base">🦉</span>
-              <span>AI STUDY ASSISTANT</span>
+          {/* Topo com Seletor de 3 Abas Inteligentes */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between border-b border-[var(--notion-border-subtle)] pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="text-sm">🧠</span>
+                <span className="text-xs font-black tracking-tight text-[var(--notion-text)] font-mono uppercase">
+                  Cérebro IA do Documento
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAiSidebar(false)}
+                className="p-1 rounded hover:bg-[var(--notion-hover)] text-[var(--notion-text-muted)] cursor-pointer"
+              >
+                <PanelRightClose className="w-4 h-4" />
+              </button>
             </div>
 
-            {/* AI Summary Notes da Página */}
-            <div className="space-y-2.5">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--notion-text-muted)]">
-                AI SUMMARY NOTES (Pág. {currentPage})
-              </div>
-              <ul className="space-y-2 text-xs text-[var(--notion-text-secondary)]">
-                {aiSummary.map((s, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-emerald-500 font-bold">•</span>
-                    <span className="leading-snug">{s}</span>
-                  </li>
+            {/* Abas */}
+            <div className="flex p-1 bg-[var(--notion-card)] rounded-xl border border-[var(--notion-border-subtle)]">
+              <button
+                type="button"
+                onClick={() => setSidebarTab('chat')}
+                className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  sidebarTab === 'chat'
+                    ? 'bg-[var(--notion-accent)] text-white shadow-xs'
+                    : 'text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)]'
+                }`}
+              >
+                <MessageSquare className="w-3 h-3" />
+                <span>Chat PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSidebarTab('traps')}
+                className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  sidebarTab === 'traps'
+                    ? 'bg-[var(--notion-accent)] text-white shadow-xs'
+                    : 'text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)]'
+                }`}
+              >
+                <span>⚠️ Pegadinhas</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSidebarTab('topics')}
+                className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                  sidebarTab === 'topics'
+                    ? 'bg-[var(--notion-accent)] text-white shadow-xs'
+                    : 'text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)]'
+                }`}
+              >
+                <span>📑 Tópicos</span>
+              </button>
+            </div>
+          </div>
+
+          {/* ========================================================== */}
+          {/* CONTEÚDO DA ABA 1: CHAT COM O PDF                          */}
+          {/* ========================================================== */}
+          {sidebarTab === 'chat' && (
+            <div className="flex-1 flex flex-col justify-between my-3 overflow-hidden space-y-3">
+              
+              {/* Histórico de Conversa */}
+              <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+                {chatMessages.map((msg, idx) => (
+                  <div 
+                    key={idx} 
+                    className={`p-3 rounded-2xl text-xs space-y-1.5 leading-relaxed ${
+                      msg.sender === 'user'
+                        ? 'bg-[var(--notion-accent)] text-white ml-6 font-semibold'
+                        : 'bg-[var(--notion-card)] border border-[var(--notion-border)] text-[var(--notion-text)] mr-2'
+                    }`}
+                  >
+                    <div className="whitespace-pre-line text-[11px]">
+                      {msg.text}
+                    </div>
+
+                    {msg.citations && msg.citations.length > 0 && (
+                      <div className="pt-1 border-t border-black/10 dark:border-white/10 text-[10px] font-mono opacity-85">
+                        📌 Encontrado na(s) página(s): {msg.citations.map(c => c.page).join(', ')}
+                      </div>
+                    )}
+                  </div>
                 ))}
-              </ul>
-            </div>
 
-            {/* Active Recall Prompts */}
-            <div className="space-y-2.5 pt-4 border-t border-[var(--notion-border-subtle)]">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--notion-text-muted)]">
-                ACTIVE RECALL PROMPTS
+                {chatLoading && (
+                  <div className="p-3 rounded-2xl bg-[var(--notion-card)] border border-[var(--notion-border)] text-xs text-[var(--notion-accent)] font-mono animate-pulse flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Consultando conteúdo da apostila...</span>
+                  </div>
+                )}
+                <div ref={chatBottomRef} />
               </div>
-              <ul className="space-y-2 text-xs text-[var(--notion-text-secondary)]">
-                {aiRecallPrompts.map((p, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-blue-400 font-bold">•</span>
-                    <span className="leading-snug">{p}</span>
-                  </li>
+
+              {/* Botões de Ação Rápida */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleSendChatMessage(`Resuma os pontos vitais da página ${currentPage}`)}
+                    className="text-[10px] px-2 py-1 rounded-lg bg-[var(--notion-card)] hover:bg-[var(--notion-hover)] border border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
+                  >
+                    📝 Resumir pág. {currentPage}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSendChatMessage('Quais são as pegadinhas clássicas da FGV sobre esta apostila?')}
+                    className="text-[10px] px-2 py-1 rounded-lg bg-[var(--notion-card)] hover:bg-[var(--notion-hover)] border border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
+                  >
+                    ⚠️ Pegadinhas FGV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSendChatMessage('Gere um mnemônico para eu memorizar as regras deste PDF')}
+                    className="text-[10px] px-2 py-1 rounded-lg bg-[var(--notion-card)] hover:bg-[var(--notion-hover)] border border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
+                  >
+                    🧠 Mnemônico
+                  </button>
+                </div>
+
+                {/* Input de Chat */}
+                <form 
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSendChatMessage();
+                  }}
+                  className="flex items-center gap-1.5"
+                >
+                  <input
+                    type="text"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
+                    placeholder="Pergunte qualquer coisa sobre o PDF..."
+                    className="flex-1 px-3 py-2 rounded-xl bg-[var(--notion-card)] border border-[var(--notion-border)] text-xs text-[var(--notion-text)] placeholder:text-[var(--notion-text-muted)] focus:outline-none focus:border-[var(--notion-accent)]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!chatInput.trim() || chatLoading}
+                    className="p-2 rounded-xl bg-[var(--notion-accent)] text-white disabled:opacity-40 cursor-pointer shadow-xs"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          )}
+
+          {/* ========================================================== */}
+          {/* CONTEÚDO DA ABA 2: RADAR DE PEGADINHAS                     */}
+          {/* ========================================================== */}
+          {sidebarTab === 'traps' && (
+            <div className="flex-1 my-3 overflow-y-auto space-y-3 pr-1">
+              <div className="text-[11px] font-mono font-bold text-[var(--notion-text-muted)] uppercase">
+                Armadilhas Mapeadas pela IA no Documento
+              </div>
+
+              {ai?.banca_traps && ai.banca_traps.length > 0 ? (
+                ai.banca_traps.map((t, idx) => (
+                  <div key={idx} className="p-3 rounded-2xl bg-[var(--notion-card)] border border-[var(--notion-border)] space-y-1.5 text-xs">
+                    <div className="font-bold text-amber-500 flex items-center gap-1">
+                      <span>⚠️ {t.topic}</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--notion-text)] leading-relaxed">
+                      {t.trap_description}
+                    </div>
+                    <div className="p-2 rounded-lg bg-[var(--notion-badge-bg)] text-[10px] text-[var(--notion-accent)] font-semibold">
+                      💡 Dica de Ouro: {t.tip}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="p-4 rounded-xl bg-[var(--notion-card)] text-xs text-[var(--notion-text-secondary)] text-center">
+                  Nenhuma armadilha crítica detectada no momento.
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ========================================================== */}
+          {/* CONTEÚDO DA ABA 3: MATRIZ & TÓPICOS DO EDITAL              */}
+          {/* ========================================================== */}
+          {sidebarTab === 'topics' && (
+            <div className="flex-1 my-3 overflow-y-auto space-y-3 pr-1">
+              <div className="text-[11px] font-mono font-bold text-[var(--notion-text-muted)] uppercase">
+                Tópicos do Edital & Lei Seca
+              </div>
+
+              {/* Tópicos */}
+              <div className="space-y-2">
+                {ai?.topics?.map((tp, idx) => (
+                  <div key={idx} className="p-2.5 rounded-xl bg-[var(--notion-card)] border border-[var(--notion-border)] space-y-1 text-xs">
+                    <div className="font-bold text-[var(--notion-text)] flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--notion-accent)]" />
+                      <span>{tp.title}</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--notion-text-secondary)]">
+                      {tp.description}
+                    </div>
+                  </div>
                 ))}
-              </ul>
-            </div>
-
-            {/* Resposta do Mentor IA sob demanda */}
-            {aiLoading && (
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-500 animate-pulse">
-                Consultando Gemini 3.5 Flash Lite...
               </div>
-            )}
 
-            {aiResponseText && !aiLoading && (
-              <div className="p-3.5 rounded-xl bg-[var(--notion-card)] border border-[var(--notion-border)] space-y-2 text-xs leading-relaxed text-[var(--notion-text)]">
-                <div className="font-bold text-emerald-500 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Explicação do Mentor IA</span>
+              {/* Referências de Lei Seca */}
+              {ai?.legal_references && ai.legal_references.length > 0 && (
+                <div className="space-y-1.5 pt-2 border-t border-[var(--notion-border-subtle)]">
+                  <div className="text-[10px] font-mono font-bold text-[var(--notion-text-muted)] uppercase">
+                    Artigos & Súmulas Citadas
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {ai.legal_references.map((ref, idx) => (
+                      <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--notion-badge-bg)] text-[var(--notion-accent)] font-semibold">
+                        {ref}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="whitespace-pre-line text-[11px] text-[var(--notion-text-secondary)]">
-                  {aiResponseText}
-                </div>
-              </div>
-            )}
+              )}
 
-            {/* Lista de Grifos da Página Atual */}
-            {pageHighlights.length > 0 && (
-              <div className="space-y-2 pt-4 border-t border-[var(--notion-border-subtle)]">
-                <div className="text-[11px] font-mono font-bold uppercase text-[var(--notion-text-muted)]">
-                  Grifos Salvos Nesta Página ({pageHighlights.length})
-                </div>
-                <div className="space-y-1.5">
+              {/* Grifos Salvos */}
+              {pageHighlights.length > 0 && (
+                <div className="space-y-1.5 pt-2 border-t border-[var(--notion-border-subtle)]">
+                  <div className="text-[10px] font-mono font-bold text-[var(--notion-text-muted)] uppercase">
+                    Grifos na Pág. {currentPage} ({pageHighlights.length})
+                  </div>
                   {pageHighlights.map(h => (
-                    <div key={h.id} className="p-2 rounded-lg bg-[var(--notion-card)] border border-[var(--notion-border)] text-[11px] flex items-center justify-between">
+                    <div key={h.id} className="p-2 rounded-lg bg-[var(--notion-card)] text-[10px] flex items-center justify-between">
                       <span className="truncate pr-2 text-[var(--notion-text)]">{h.text}</span>
                       <button
                         type="button"
                         onClick={() => api.deleteHighlight(h.id).then(loadHighlights)}
-                        className="text-[var(--notion-text-muted)] hover:text-rose-400 transition-colors cursor-pointer"
+                        className="text-rose-400 hover:text-rose-300 cursor-pointer"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+          )}
 
-          </div>
-
-          {/* Rodapé da Gaveta */}
-          <div className="pt-4 border-t border-[var(--notion-border)]">
-            <button
-              type="button"
-              onClick={() => setShowAiSidebar(false)}
-              className="w-full text-right text-xs font-bold text-[var(--notion-text-muted)] hover:text-[var(--notion-text)] transition-colors cursor-pointer flex items-center justify-end gap-1"
-            >
-              <span>Hide Sidebar</span>
-              <span>→</span>
-            </button>
+          {/* Rodapé da Gaveta com Status ConcursaAI */}
+          <div className="pt-3 border-t border-[var(--notion-border)] flex items-center justify-between text-[10px] font-mono text-[var(--notion-text-muted)]">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>ConcursaAI Engine</span>
+            </span>
+            <span>{material.totalPages || totalPages} páginas</span>
           </div>
 
         </aside>

@@ -52,16 +52,79 @@ export interface UserProfile {
   theme: 'dark' | 'light';
 }
 
+export interface PdfTopic {
+  title: string;
+  description: string;
+  pageRange?: string;
+}
+
+export interface BancaTrap {
+  topic: string;
+  trap_description: string;
+  tip: string;
+}
+
+export interface GeneratedFlashcard {
+  id?: string;
+  front: string;
+  back: string;
+  legal_ref?: string;
+  subject?: string;
+  material_id?: number;
+}
+
+export interface GeneratedQuestion {
+  id?: number;
+  statement: string;
+  options: { id: string; text: string }[];
+  correct_answer: string;
+  explanation: string;
+  difficulty?: string;
+}
+
+export interface AiKnowledgeMatrix {
+  subject?: string;
+  title?: string;
+  summary: string;
+  topics: PdfTopic[];
+  banca_traps: BancaTrap[];
+  legal_references: string[];
+  flashcards?: GeneratedFlashcard[];
+  questions?: GeneratedQuestion[];
+  flashcards_count?: number;
+  questions_count?: number;
+  ai_model?: string;
+  is_online?: boolean;
+}
+
 export interface MaterialItem {
   id: number;
   title: string;
   subject: string;
   filePath: string;
   fileName: string;
-  fileSize: number;
+  fileSize?: number;
   totalPages: number;
   currentPage: number;
   lastStudiedAt: string;
+  ai_knowledge?: AiKnowledgeMatrix;
+}
+
+export interface ChatCitation {
+  page: number;
+  text: string;
+}
+
+export interface ChatPdfResponse {
+  reply: string;
+  citations: ChatCitation[];
+  online: boolean;
+}
+
+export interface UploadPdfResponse {
+  success: boolean;
+  material: MaterialItem;
+  ai_knowledge: AiKnowledgeMatrix;
 }
 
 export interface HighlightRect {
@@ -185,4 +248,36 @@ export interface RedacaoEvaluationResult {
   feedback: string;
   online: boolean;
   model: string;
+  gold_standard_comparison?: {
+    gold_essay_id?: string;
+    gold_essay_title?: string;
+    estimated_score?: number;
+    score_gap?: number;
+    missing_points?: string[];
+    structure_feedback?: string;
+    exemplar_rewrite_snippet?: string;
+  };
+}
+
+export interface StructureBreakdown {
+  paragraph: number;
+  type: 'Introdução / Tese' | 'Desenvolvimento 1' | 'Desenvolvimento 2' | 'Conclusão / Remédio';
+  text: string;
+  explanation: string;
+}
+
+export interface GoldStandardEssay {
+  id: string;
+  career_id: string;
+  theme_id?: string;
+  title: string;
+  area: string;
+  banca: string;
+  score: string; // Ex: '100/100 (Nota Máxima)'
+  author_type: string; // Ex: 'Espelho Oficial FGV / 1º Lugar Concurso'
+  essay_text: string;
+  structure_breakdown: StructureBreakdown[];
+  legal_citations: string[];
+  gold_tips: string[];
+  created_at?: string;
 }

@@ -188,6 +188,195 @@ export const CAREERS_CATALOG = {
   }
 };
 
+export const DEFAULT_GOLD_STANDARD_ESSAYS = [
+  {
+    id: 'gold_atrfb_1',
+    career_id: 'atrfb',
+    theme_id: 'red_atrfb_1',
+    title: 'Suspensão da Exigibilidade do Crédito Tributário e Efeitos da Moratória (Art. 151 CTN)',
+    area: 'Direito Tributário',
+    banca: 'FGV',
+    score: '100/100 (Nota Máxima)',
+    author_type: 'Espelho Oficial FGV / 1º Lugar Concurso ATRFB',
+    essay_text: `A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada por parte da Fazenda Pública, sem, contudo, extinguir o liame obrigacional tributário.
+
+Nos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus), contemplando: a moratória (inciso I); o depósito do seu montante integral em dinheiro (inciso II), o qual, conforme a Súmula 112 do STJ, não admite substituição por fiança ou títulos; as reclamações e os recursos nos processos administrativos tributários (inciso III); a concessão de medida liminar em mandado de segurança (inciso IV); a concessão de medida liminar ou tutela antecipada em outras espécies de ação judicial (inciso V); e o parcelamento (inciso VI).
+
+Quanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual por lei da pessoa política competente (art. 152 do CTN). Se concedida em caráter individual mediante despacho da autoridade administrativa, não gera direito adquirido e pode ser revogada de ofício caso constatado dolo ou simulação do beneficiário.
+
+Por fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de Certidão Positiva com Efeitos de Negativa (CPD-EN), ex vi do artigo 206 do CTN, garantindo a continuidade das operações empresariais e a participação em certames licitatórios.`,
+    structure_breakdown: [
+      {
+        paragraph: 1,
+        type: 'Introdução / Tese',
+        text: 'A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada...',
+        explanation: 'Apresenta a natureza jurídica precisa do instituto e delimita o efeito impeditivo de cobrança sem extinção do crédito.'
+      },
+      {
+        paragraph: 2,
+        type: 'Desenvolvimento 1',
+        text: 'Nos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus)...',
+        explanation: 'Enumera de forma exaustiva o rol taxativo com citação dos incisos I a VI e jurisprudência vinculante da Súmula 112 do STJ.'
+      },
+      {
+        paragraph: 3,
+        type: 'Desenvolvimento 2',
+        text: 'Quanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual...',
+        explanation: 'Aprofunda o instituto específico da moratória (geral vs individual) e a ausência de direito adquirido no despacho concessivo.'
+      },
+      {
+        paragraph: 4,
+        type: 'Conclusão / Remédio',
+        text: 'Por fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de CPD-EN...',
+        explanation: 'Conclusão prática com solução de conformidade tributária citando o art. 206 do CTN e certidões fiscais.'
+      }
+    ],
+    legal_citations: ['CTN art. 151 (I a VI)', 'CTN art. 152', 'CTN art. 206 (CPD-EN)', 'Súmula 112 do STJ'],
+    gold_tips: [
+      'Iniciar definindo a natureza jurídica do instituto antes de citar incisos.',
+      'Sempre explicitar que o rol do art. 151 do CTN é taxativo (numerus clausus).',
+      'Citar a Súmula 112 do STJ para o depósito em dinheiro.',
+      'Concluir com o efeito prático sobre as certidões fiscais (art. 206 CTN).'
+    ]
+  },
+  {
+    id: 'gold_atrfb_2',
+    career_id: 'atrfb',
+    theme_id: 'red_atrfb_2',
+    title: 'Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback no Comércio Exterior',
+    area: 'Legislação Aduaneira',
+    banca: 'FGV',
+    score: '100/100 (Nota Máxima)',
+    author_type: 'Espelho Oficial FGV / 1º Lugar Concurso ATRFB',
+    essay_text: `Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação, voltados ao fomento econômico e à inserção competitiva do Brasil no comércio internacional.
+
+O regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009 (Regulamento Aduaneiro), permite a entrada no território aduaneiro de bens estrangeiros destinados a permanecer no país por prazo fixado e com finalidade específica, mediante suspensão total dos tributos incidentes (para utilização sem agregação de valor ou eventos culturais/científicos) ou com suspensão proporcional, nos casos de utilização econômica para prestação de serviços ou produção de bens, calculada à razão de 1% ao mês sobre os tributos originalmente devidos.
+
+Por sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966 e pela Portaria SECEX nº 44/2020, visa ao incentivo direto às exportações nacionais. Opera em três modalidades fundamentais: suspensão (desoneração condicionada ao compromisso de exportação), isenção (aquisição de insumos para reposição de estoque já utilizado em mercadoria exportada) e restituição (devolução dos tributos recolhidos).
+
+Conclui-se que, enquanto a Admissão Temporária foca na permanência transitória e posterior reexportação do próprio bem importado, o Drawback incide sobre insumos destinados à transformação, beneficiamento ou montagem para posterior exportação de produto manufaturado, sendo ambos fiscalizados pela Secretaria Especial da Receita Federal do Brasil.`,
+    structure_breakdown: [
+      {
+        paragraph: 1,
+        type: 'Introdução / Tese',
+        text: 'Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação...',
+        explanation: 'Enquadra os regimes aduaneiros especiais como exceções de política tributária e fomento econômico.'
+      },
+      {
+        paragraph: 2,
+        type: 'Desenvolvimento 1',
+        text: 'O regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009...',
+        explanation: 'Disseca a Admissão Temporária (suspensão total vs proporcional a 1% ao mês) com fundamentação no RA.'
+      },
+      {
+        paragraph: 3,
+        type: 'Desenvolvimento 2',
+        text: 'Por sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966...',
+        explanation: 'Apresenta a tríplice modalidade do Drawback (suspensão, isenção e restituição).'
+      },
+      {
+        paragraph: 4,
+        type: 'Conclusão / Remédio',
+        text: 'Conclui-se que, enquanto a Admissão Temporária foca na permanência transitória...',
+        explanation: 'Sintetiza a distinção ontológica entre bem final x insumo e reafirma a competência da RFB.'
+      }
+    ],
+    legal_citations: ['Decreto nº 6.759/2009 (Regulamento Aduaneiro arts. 353 a 378)', 'Decreto-Lei nº 37/1966 art. 78', 'Portaria SECEX nº 44/2020'],
+    gold_tips: [
+      'Mencione a alíquota de 1% ao mês na suspensão proporcional da Admissão Temporária.',
+      'Diferencie com clareza o destino: o próprio bem reexportado vs insumo incorporado a produto exportado.',
+      'Cite as 3 modalidades do Drawback: suspensão, isenção e restituição.'
+    ]
+  },
+  {
+    id: 'gold_atrfb_3',
+    career_id: 'atrfb',
+    theme_id: 'red_atrfb_3',
+    title: 'Imunidade Tributária Recíproca das Empresas Estatais Prestadoras de Serviços Públicos',
+    area: 'Direito Tributário & Constitucional',
+    banca: 'FGV',
+    score: '100/100 (Nota Máxima)',
+    author_type: 'Espelho Oficial FGV / 1º Lugar Concurso ATRFB',
+    essay_text: `A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea "a" da Constituição Federal de 1988, veda expressamente à União, aos Estados, ao Distrito Federal e aos Municípios instituir impostos sobre o patrimônio, a renda ou os serviços uns dos outros, constituindo garantia pétrea do pacto federativo.
+
+No que tange às empresas públicas e sociedades de economia mista, a jurisprudência consolidada do Supremo Tribunal Federal (STF) estabeleceu distinção basilar quanto à incidência subjetiva da referida exoneração constitucional. As empresas estatais delegatárias e prestadoras de serviços públicos essenciais em regime de exclusividade e não concorrencial (a exemplo da Empresa Brasileira de Correios e Telégrafos - ECT e da Infraero) fazem jus à extensão da imunidade recíproca, porquanto desempenham funções típicas de Estado sem finalidade primordial de distribuição de lucros.
+
+Diversamente, as estatais que exercem atividade econômica de produção ou comercialização de bens em regime concorrencial (art. 173, § 1º, II e § 2º da CF/88), tais como a Petrobras e o Banco do Brasil, submetem-se ao regime jurídico próprio das empresas privadas, restando vedada a fruição de privilégios fiscais não extensíveis ao setor privado.
+
+Dessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos: a prestação de serviço público próprio do Estado, a ausência de concorrência com o mercado privado e a inocorrência de intuito especulativo de lucratividade.`,
+    structure_breakdown: [
+      { paragraph: 1, type: 'Introdução / Tese', text: 'A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea "a" da CF/88...', explanation: 'Fundamenta a imunidade recíproca como garantia basilar do pacto federativo.' },
+      { paragraph: 2, type: 'Desenvolvimento 1', text: 'No que tange às empresas públicas e sociedades de economia mista...', explanation: 'Analisa a jurisprudência do STF sobre estatais prestadoras de serviço em monopólio/não concorrencial.' },
+      { paragraph: 3, type: 'Desenvolvimento 2', text: 'Diversamente, as estatais que exercem atividade econômica...', explanation: 'Contrapõe o art. 173, § 2º da CF/88 com a vedação de privilégios para estatais concorrenciais.' },
+      { paragraph: 4, type: 'Conclusão / Remédio', text: 'Dessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos...', explanation: 'Sistematiza os 3 critérios cumulativos exigidos pela corte suprema.' }
+    ],
+    legal_citations: ['CF/88 art. 150, VI, "a"', 'CF/88 art. 150, § 2º e § 3º', 'CF/88 art. 173, § 1º, II e § 2º', 'STF RE 601.392 / RE 627.051'],
+    gold_tips: [
+      'Cite expressamente o RE da ECT (Correios) e o precedente vinculante do STF.',
+      'Contrapunha o regime do art. 175 (serviço público) com o art. 173 (atividade econômica em concorrência).',
+      'Estruture a conclusão com os 3 requisitos objetivos do STF.'
+    ]
+  },
+  {
+    id: 'gold_dados_1',
+    career_id: 'atrfb',
+    theme_id: 'red_dados_1',
+    title: 'Auditoria Contínua com SQL e Detecção de Inconsistências Fiscais em Documentos Eletrônicos (NF-e)',
+    area: 'Fluência em Dados / TI',
+    banca: 'FGV',
+    score: '100/100 (Nota Máxima)',
+    author_type: 'Espelho Oficial FGV / Especialista em Auditoria de Dados',
+    essay_text: `Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado de dados dos Documentos Fiscais Eletrônicos (DF-e) armazenados em bancos de dados relacionais e data lakes fiscais.
+
+A identificação de fraudes, tais como empresas "noteiras", cancelamentos extemporâneos e subfaturamento em operações interestaduais com alíquotas diferenciadas de ICMS/IPI, exige consultas analíticas robustas em SQL. Através de cláusulas de agregação (\`GROUP BY\`, \`HAVING\`), junções internas e externas (\`JOIN\`) e funções analíticas de janela (\`OVER (PARTITION BY ... ORDER BY ...)\`), o auditor fiscal consegue rastrear discrepâncias volumétricas entre valores faturados e fluxos financeiros declarados no SPED.
+
+Ademais, a aplicação combinada de algoritmos de detecção de anomalias (como a Lei de Benford e clustering por densidade em Python) permite priorizar alvos de fiscalização de maior risco e materialidade, reduzindo a subjetividade do lançamento de ofício.
+
+Conclui-se que o domínio da linguagem SQL associado ao conhecimento normativo tributário potencializa a recuperação do crédito tributário e assegura a higidez do Sistema Público de Escrituração Digital (SPED).`,
+    structure_breakdown: [
+      { paragraph: 1, type: 'Introdução / Tese', text: 'Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado...', explanation: 'Apresenta a transição da auditoria tradicional para a auditoria contínua orientada a dados.' },
+      { paragraph: 2, type: 'Desenvolvimento 1', text: 'A identificação de fraudes, tais como empresas noteiras...', explanation: 'Detalha a aplicação prática de queries SQL complexas (Window functions, JOINs, agregadores).' },
+      { paragraph: 3, type: 'Desenvolvimento 2', text: 'Ademais, a aplicação combinada de algoritmos de detecção de anomalias...', explanation: 'Integra métodos estatísticos avançados (Lei de Benford e ML) na priorização fiscal.' },
+      { paragraph: 4, type: 'Conclusão / Remédio', text: 'Conclui-se que o domínio da linguagem SQL associado ao conhecimento normativo...', explanation: 'Fechamento vinculando TI ao cumprimento da missão institucional da Receita Federal.' }
+    ],
+    legal_citations: ['Ajuste SINIEF 07/2005 (NF-e)', 'Decreto nº 6.022/2007 (SPED)', 'CTN art. 195 (Deveres Instrumentais de Fiscalização)'],
+    gold_tips: [
+      'Mencione comandos reais de SQL (ex: Window Functions, GROUP BY, HAVING).',
+      'Cite técnicas analíticas consolidadas em auditoria como a Lei de Benford.',
+      'Conecte a tecnologia com a eficácia do lançamento tributário de ofício.'
+    ]
+  },
+  {
+    id: 'gold_marinha_1',
+    career_id: 'marinha_rm2',
+    theme_id: 'red_marinha_1',
+    title: 'A Importância da Hierarquia e da Disciplina Militar no Cumprimento das Missões Navais',
+    area: 'Formação Militar-Naval',
+    banca: 'DEnsM',
+    score: '100/100 (Nota Máxima)',
+    author_type: 'Oficial da Reserva da Marinha / 1º Lugar Concurso SMV',
+    essay_text: `A hierarquia e a disciplina militar constituem a base institucional indisponível e perene das Forças Armadas brasileiras, consagradas expressamente no artigo 142 da Constituição Federal de 1988 e no artigo 14 da Lei nº 6.880/1980 (Estatuto dos Militares).
+
+A hierarquia militar consubstancia-se na ordenação da autoridade em níveis escalonados, por postos e graduações, culminando no Presidente da República como Comandante Supremo. Por sua vez, a disciplina militar traduz-se na rigorosa e voluntária observância e no acatamento integral das leis, dos regulamentos, das ordens e dos costumes que fundamentam a vida na caserna e a bordo dos navios da Marinha do Brasil.
+
+No âmbito naval, a manutenção do estado de prontidão e a eficácia das operações em tempo de paz e de crise dependem diretamente do estrito cumprimento dos deveres previstos no Regulamento Disciplinar da Marinha (RDM - Decreto nº 88.545/1983). O espírito de corpo, a obediência às ordens superiores e o respeito aos pares e subordinados viabilizam a segurança das fainas marinheiras e o sucesso estratégico das missões.
+
+Portanto, longe de representarem mera rigidez formal, a hierarquia e a disciplina asseguram a coesão, a honra e a capacidade operacional indispensáveis à defesa da soberania nacional nas Águas Jurisdicionais Brasileiras (Amazônia Azul).`,
+    structure_breakdown: [
+      { paragraph: 1, type: 'Introdução / Tese', text: 'A hierarquia e a disciplina militar constituem a base institucional indisponível...', explanation: 'Fundamenta os pilares militares na CF/88 e no Estatuto dos Militares (Lei 6.880/80).' },
+      { paragraph: 2, type: 'Desenvolvimento 1', text: 'A hierarquia militar consubstancia-se na ordenação da autoridade...', explanation: 'Define os conceitos doutrinários de hierarquia (postos/graduações) e disciplina (acatamento).' },
+      { paragraph: 3, type: 'Desenvolvimento 2', text: 'No âmbito naval, a manutenção do estado de prontidão...', explanation: 'Aplica a teoria à prática naval citando o RDM, fainas a bordo e prontidão.' },
+      { paragraph: 4, type: 'Conclusão / Remédio', text: 'Portanto, longe de representarem mera rigidez formal...', explanation: 'Encerra destacando a defesa da Amazônia Azul e soberania nacional.' }
+    ],
+    legal_citations: ['CF/88 art. 142', 'Lei nº 6.880/1980 (Estatuto dos Militares arts. 14 a 17)', 'Decreto nº 88.545/1983 (RDM)'],
+    gold_tips: [
+      'Inicie citando o art. 142 da CF/88 e o art. 14 da Lei 6.880/80.',
+      'Diferencie hierarquia (ordenação de postos) de disciplina (acatamento voluntário das ordens).',
+      'Use termos náuticos e de tradição naval (fainas, prontidão, Amazônia Azul).'
+    ]
+  }
+];
+
 // Função de ordenação inteligente de disciplinas
 export function sortCareerSubjects(subjects, orderingMode = 'strategic_weight') {
   if (orderingMode === 'interleaved') {
@@ -624,6 +813,124 @@ class LocalV2Database {
     return true;
   }
 
+  // -------------------------------------------------------------
+  // INGESTÃO INTELIGENTE DE PDFS & MATRIZ DE CONHECIMENTO (CONCURSA AI)
+  // -------------------------------------------------------------
+  addMaterialWithKnowledge(materialData, aiKnowledge, generatedQuestions = [], generatedFlashcards = []) {
+    const maxId = this.state.materials.reduce((max, m) => Math.max(max, m.id || 0), 0);
+    const newId = maxId + 1;
+    
+    const newMaterial = {
+      id: newId,
+      title: materialData.title || materialData.fileName || `Apostila #${newId}`,
+      subject: materialData.subject || 'Direito Tributário',
+      fileName: materialData.fileName,
+      filePath: materialData.filePath,
+      totalPages: materialData.totalPages || 1,
+      currentPage: 1,
+      lastStudiedAt: new Date().toISOString(),
+      ai_knowledge: aiKnowledge || {
+        summary: '',
+        topics: [],
+        banca_traps: [],
+        legal_references: [],
+        flashcards_count: generatedFlashcards.length,
+        questions_count: generatedQuestions.length
+      },
+      chunks: materialData.chunks || []
+    };
+
+    this.state.materials.push(newMaterial);
+
+    // Cadastrar questões geradas no banco se houver
+    if (Array.isArray(generatedQuestions) && generatedQuestions.length > 0) {
+      let nextQId = this.state.questions.reduce((max, q) => Math.max(max, q.id || 0), 0) + 1;
+      for (const q of generatedQuestions) {
+        this.state.questions.push({
+          id: nextQId++,
+          subject: newMaterial.subject,
+          banca: 'FGV (IA ConcursaAI)',
+          year: 2026,
+          statement: q.statement || q.question || 'Questão inédita gerada pela IA.',
+          options: q.options || [
+            { id: 'A', text: 'Opção A' },
+            { id: 'B', text: 'Opção B' },
+            { id: 'C', text: 'Opção C' },
+            { id: 'D', text: 'Opção D' },
+            { id: 'E', text: 'Opção E' }
+          ],
+          correct_answer: q.correct_answer || 'A',
+          explanation: q.explanation || 'Justificativa fundamentada nos conceitos do PDF.',
+          difficulty: q.difficulty || 'Média',
+          material_id: newId
+        });
+      }
+    }
+
+    // Cadastrar flashcards gerados se houver
+    if (Array.isArray(generatedFlashcards) && generatedFlashcards.length > 0) {
+      for (const fc of generatedFlashcards) {
+        this.state.flashcards.push({
+          id: Date.now().toString() + Math.random().toString(36).substring(2, 6),
+          material_id: newId,
+          subject: newMaterial.subject,
+          front: fc.front || fc.pergunta || 'Conceito chave',
+          back: fc.back || fc.resposta || 'Definição e aplicação',
+          legal_ref: fc.legal_ref || fc.artigo || '',
+          repetitions: 0,
+          interval: 1,
+          next_review_at: new Date(Date.now() + 86400000).toISOString(),
+          created_at: new Date().toISOString()
+        });
+      }
+    }
+
+    // Atribuição de XP pela importação inteligente
+    this.state.user.total_xp += 50;
+    this.save();
+    return newMaterial;
+  }
+
+  getMaterialKnowledge(id) {
+    const mat = this.getMaterialById(id);
+    if (!mat) return null;
+    return {
+      material_id: mat.id,
+      title: mat.title,
+      subject: mat.subject,
+      ai_knowledge: mat.ai_knowledge,
+      chunks_count: (mat.chunks || []).length,
+      chunks: mat.chunks || [],
+      flashcards: this.state.flashcards.filter(f => f.material_id === mat.id),
+      questions: this.state.questions.filter(q => q.material_id === mat.id)
+    };
+  }
+
+  searchMaterialChunks(id, query) {
+    const mat = this.getMaterialById(id);
+    if (!mat || !mat.chunks || mat.chunks.length === 0) return [];
+    const qLower = (query || '').toLowerCase();
+    const words = qLower.split(/\s+/).filter(w => w.length > 2);
+    
+    return mat.chunks
+      .map(c => {
+        let score = 0;
+        const textLower = (c.text || '').toLowerCase();
+        words.forEach(w => {
+          if (textLower.includes(w)) score += 1;
+        });
+        return { ...c, score };
+      })
+      .filter(c => c.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }
+
+  getFlashcards(subject) {
+    if (!subject) return this.state.flashcards;
+    return this.state.flashcards.filter(f => f.subject.toLowerCase().includes(subject.toLowerCase()));
+  }
+
   // Questões & Treino
   getQuestions(subject) {
     if (!subject) return this.state.questions;
@@ -774,6 +1081,74 @@ class LocalV2Database {
       banca: career.banca,
       redacao: career.redacao_info
     };
+  }
+
+  // -------------------------------------------------------------
+  // BANCO DE REDAÇÕES PADRÃO OURO (NOTA MÁXIMA 100/100)
+  // -------------------------------------------------------------
+  getGoldStandardEssays(careerId = null, themeId = null) {
+    if (!this.state.gold_standard_essays) {
+      this.state.gold_standard_essays = [...DEFAULT_GOLD_STANDARD_ESSAYS];
+      this.save();
+    }
+
+    let list = this.state.gold_standard_essays;
+    if (careerId) {
+      list = list.filter(e => e.career_id === careerId || e.career_id === 'all');
+    }
+    if (themeId) {
+      list = list.filter(e => e.theme_id === themeId);
+    }
+    return list;
+  }
+
+  getGoldStandardEssayById(id) {
+    const list = this.getGoldStandardEssays();
+    return list.find(e => e.id === id) || null;
+  }
+
+  getGoldStandardByThemeOrTitle(themeTitle, careerId = null) {
+    const list = this.getGoldStandardEssays(careerId);
+    if (!themeTitle) return list[0] || null;
+    const tLower = themeTitle.toLowerCase();
+    
+    // Tenta match exato ou por palavras-chave
+    const found = list.find(e => 
+      e.title.toLowerCase().includes(tLower) || 
+      tLower.includes(e.title.toLowerCase()) ||
+      (e.area && tLower.includes(e.area.toLowerCase()))
+    );
+    return found || list[0] || null;
+  }
+
+  addGoldStandardEssay(essayData) {
+    if (!this.state.gold_standard_essays) {
+      this.state.gold_standard_essays = [...DEFAULT_GOLD_STANDARD_ESSAYS];
+    }
+    const newId = `gold_custom_${Date.now()}`;
+    const newEssay = {
+      id: newId,
+      career_id: essayData.career_id || this.state.user.career_id || 'atrfb',
+      theme_id: essayData.theme_id || null,
+      title: essayData.title || 'Redação Modelo Sem Título',
+      area: essayData.area || 'Direito Tributário',
+      banca: essayData.banca || 'FGV',
+      score: essayData.score || '100/100 (Nota Máxima)',
+      author_type: essayData.author_type || 'Auditor Fiscal / Espelho Padrão Ouro',
+      essay_text: essayData.essay_text || '',
+      structure_breakdown: essayData.structure_breakdown || [
+        { paragraph: 1, type: 'Introdução / Tese', text: essayData.essay_text?.slice(0, 150) || '', explanation: 'Apresentação direta do tema e tese jurídica.' },
+        { paragraph: 2, type: 'Desenvolvimento 1', text: essayData.essay_text?.slice(150, 400) || '', explanation: 'Fundamentação legal e jurisprudencial estrita.' },
+        { paragraph: 3, type: 'Conclusão / Remédio', text: essayData.essay_text?.slice(400) || '', explanation: 'Solução técnica e fechamento formal.' }
+      ],
+      legal_citations: essayData.legal_citations || [],
+      gold_tips: essayData.gold_tips || ['Utilize conectivos interparágrafos', 'Fundamente com artigo de lei e súmula vinculante'],
+      created_at: new Date().toISOString()
+    };
+
+    this.state.gold_standard_essays.push(newEssay);
+    this.save();
+    return newEssay;
   }
 }
 

@@ -5,7 +5,7 @@
     "target_exam": "🏛️ Receita Federal do Brasil (ATRFB)",
     "daily_goal_minutes": 180,
     "streak_days": 1,
-    "total_xp": 180,
+    "total_xp": 605,
     "theme": "dark",
     "daily_hours_preset": 3,
     "ordering_mode": "interleaved",
@@ -15,7 +15,7 @@
   "cycle_models_state": {
     "meirelles": {
       "current_block_index": 0,
-      "total_completed_blocks": 5
+      "total_completed_blocks": 10
     },
     "ebbinghaus": {
       "current_block_index": 0,
@@ -70,6 +70,634 @@
       "totalPages": 45,
       "currentPage": 1,
       "lastStudiedAt": "2026-08-24T13:21:42.487Z"
+    },
+    {
+      "id": 4,
+      "title": "direito tributario aula01",
+      "subject": "Direito Tributário",
+      "fileName": "1787586273397_direito_tributario_aula01.pdf",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586273397_direito_tributario_aula01.pdf",
+      "totalPages": 1,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T15:44:34.032Z",
+      "ai_knowledge": {
+        "subject": "Direito Tributário",
+        "title": "direito tributario aula01",
+        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
+        "topics": [
+          {
+            "title": "Estrutura Normativa de Direito Tributário",
+            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
+          },
+          {
+            "title": "Exceções e Casos Práticos",
+            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
+          },
+          {
+            "title": "Jurisprudência Relevante & Súmulas",
+            "description": "Entendimento pacificado dos Tribunais Superiores."
+          }
+        ],
+        "banca_traps": [
+          {
+            "topic": "Interpretação Literal vs Teleológica",
+            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
+            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
+          },
+          {
+            "topic": "Competências e Atribuições",
+            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
+            "tip": "Memorize o rol taxativo de competências constitucionais."
+          }
+        ],
+        "legal_references": [
+          "Constituição Federal art. 150",
+          "Código Tributário Nacional art. 97"
+        ],
+        "flashcards": [
+          {
+            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+            "legal_ref": "CF/88"
+          },
+          {
+            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+            "legal_ref": "Legislação Aplicável"
+          },
+          {
+            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+            "legal_ref": "Súmula Vinculante"
+          }
+        ],
+        "questions": [
+          {
+            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+            "options": [
+              {
+                "id": "A",
+                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+              },
+              {
+                "id": "B",
+                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+              },
+              {
+                "id": "C",
+                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+              },
+              {
+                "id": "D",
+                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+              },
+              {
+                "id": "E",
+                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+            "difficulty": "Média"
+          },
+          {
+            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+            "options": [
+              {
+                "id": "A",
+                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+              },
+              {
+                "id": "B",
+                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+              },
+              {
+                "id": "C",
+                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+              },
+              {
+                "id": "D",
+                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+              },
+              {
+                "id": "E",
+                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+            "difficulty": "Média"
+          }
+        ],
+        "is_online": false
+      },
+      "chunks": []
+    },
+    {
+      "id": 5,
+      "title": "direito tributario aula01",
+      "subject": "Direito Tributário",
+      "fileName": "1787586307189_direito_tributario_aula01.pdf",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586307189_direito_tributario_aula01.pdf",
+      "totalPages": 1,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T15:45:07.198Z",
+      "ai_knowledge": {
+        "subject": "Direito Tributário",
+        "title": "direito tributario aula01",
+        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
+        "topics": [
+          {
+            "title": "Estrutura Normativa de Direito Tributário",
+            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
+          },
+          {
+            "title": "Exceções e Casos Práticos",
+            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
+          },
+          {
+            "title": "Jurisprudência Relevante & Súmulas",
+            "description": "Entendimento pacificado dos Tribunais Superiores."
+          }
+        ],
+        "banca_traps": [
+          {
+            "topic": "Interpretação Literal vs Teleológica",
+            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
+            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
+          },
+          {
+            "topic": "Competências e Atribuições",
+            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
+            "tip": "Memorize o rol taxativo de competências constitucionais."
+          }
+        ],
+        "legal_references": [
+          "Constituição Federal art. 150",
+          "Código Tributário Nacional art. 97"
+        ],
+        "flashcards": [
+          {
+            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+            "legal_ref": "CF/88"
+          },
+          {
+            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+            "legal_ref": "Legislação Aplicável"
+          },
+          {
+            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+            "legal_ref": "Súmula Vinculante"
+          }
+        ],
+        "questions": [
+          {
+            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+            "options": [
+              {
+                "id": "A",
+                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+              },
+              {
+                "id": "B",
+                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+              },
+              {
+                "id": "C",
+                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+              },
+              {
+                "id": "D",
+                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+              },
+              {
+                "id": "E",
+                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+            "difficulty": "Média"
+          },
+          {
+            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+            "options": [
+              {
+                "id": "A",
+                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+              },
+              {
+                "id": "B",
+                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+              },
+              {
+                "id": "C",
+                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+              },
+              {
+                "id": "D",
+                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+              },
+              {
+                "id": "E",
+                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+            "difficulty": "Média"
+          }
+        ],
+        "is_online": false
+      },
+      "chunks": []
+    },
+    {
+      "id": 6,
+      "title": "direito tributario aula01",
+      "subject": "Direito Tributário",
+      "fileName": "1787586369732_direito_tributario_aula01.pdf",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586369732_direito_tributario_aula01.pdf",
+      "totalPages": 1,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T15:46:10.117Z",
+      "ai_knowledge": {
+        "subject": "Direito Tributário",
+        "title": "direito tributario aula01",
+        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
+        "topics": [
+          {
+            "title": "Estrutura Normativa de Direito Tributário",
+            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
+          },
+          {
+            "title": "Exceções e Casos Práticos",
+            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
+          },
+          {
+            "title": "Jurisprudência Relevante & Súmulas",
+            "description": "Entendimento pacificado dos Tribunais Superiores."
+          }
+        ],
+        "banca_traps": [
+          {
+            "topic": "Interpretação Literal vs Teleológica",
+            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
+            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
+          },
+          {
+            "topic": "Competências e Atribuições",
+            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
+            "tip": "Memorize o rol taxativo de competências constitucionais."
+          }
+        ],
+        "legal_references": [
+          "Constituição Federal art. 150",
+          "Código Tributário Nacional art. 97"
+        ],
+        "flashcards": [
+          {
+            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+            "legal_ref": "CF/88"
+          },
+          {
+            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+            "legal_ref": "Legislação Aplicável"
+          },
+          {
+            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+            "legal_ref": "Súmula Vinculante"
+          }
+        ],
+        "questions": [
+          {
+            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+            "options": [
+              {
+                "id": "A",
+                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+              },
+              {
+                "id": "B",
+                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+              },
+              {
+                "id": "C",
+                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+              },
+              {
+                "id": "D",
+                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+              },
+              {
+                "id": "E",
+                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+            "difficulty": "Média"
+          },
+          {
+            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+            "options": [
+              {
+                "id": "A",
+                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+              },
+              {
+                "id": "B",
+                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+              },
+              {
+                "id": "C",
+                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+              },
+              {
+                "id": "D",
+                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+              },
+              {
+                "id": "E",
+                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+            "difficulty": "Média"
+          }
+        ],
+        "is_online": false
+      },
+      "chunks": [
+        {
+          "id": "chunk_0",
+          "page": 1,
+          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "direito tributario aula01",
+      "subject": "Direito Tributário",
+      "fileName": "1787586425149_direito_tributario_aula01.pdf",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586425149_direito_tributario_aula01.pdf",
+      "totalPages": 1,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T15:47:05.558Z",
+      "ai_knowledge": {
+        "subject": "Direito Tributário",
+        "title": "direito tributario aula01",
+        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
+        "topics": [
+          {
+            "title": "Estrutura Normativa de Direito Tributário",
+            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
+          },
+          {
+            "title": "Exceções e Casos Práticos",
+            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
+          },
+          {
+            "title": "Jurisprudência Relevante & Súmulas",
+            "description": "Entendimento pacificado dos Tribunais Superiores."
+          }
+        ],
+        "banca_traps": [
+          {
+            "topic": "Interpretação Literal vs Teleológica",
+            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
+            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
+          },
+          {
+            "topic": "Competências e Atribuições",
+            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
+            "tip": "Memorize o rol taxativo de competências constitucionais."
+          }
+        ],
+        "legal_references": [
+          "Constituição Federal art. 150",
+          "Código Tributário Nacional art. 97"
+        ],
+        "flashcards": [
+          {
+            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+            "legal_ref": "CF/88"
+          },
+          {
+            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+            "legal_ref": "Legislação Aplicável"
+          },
+          {
+            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+            "legal_ref": "Súmula Vinculante"
+          }
+        ],
+        "questions": [
+          {
+            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+            "options": [
+              {
+                "id": "A",
+                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+              },
+              {
+                "id": "B",
+                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+              },
+              {
+                "id": "C",
+                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+              },
+              {
+                "id": "D",
+                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+              },
+              {
+                "id": "E",
+                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+            "difficulty": "Média"
+          },
+          {
+            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+            "options": [
+              {
+                "id": "A",
+                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+              },
+              {
+                "id": "B",
+                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+              },
+              {
+                "id": "C",
+                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+              },
+              {
+                "id": "D",
+                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+              },
+              {
+                "id": "E",
+                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+            "difficulty": "Média"
+          }
+        ],
+        "is_online": false
+      },
+      "chunks": [
+        {
+          "id": "chunk_0",
+          "page": 1,
+          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "direito tributario aula01",
+      "subject": "Direito Tributário",
+      "fileName": "1787586753998_direito_tributario_aula01.pdf",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586753998_direito_tributario_aula01.pdf",
+      "totalPages": 1,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T15:52:34.333Z",
+      "ai_knowledge": {
+        "subject": "Direito Tributário",
+        "title": "direito tributario aula01",
+        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
+        "topics": [
+          {
+            "title": "Estrutura Normativa de Direito Tributário",
+            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
+          },
+          {
+            "title": "Exceções e Casos Práticos",
+            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
+          },
+          {
+            "title": "Jurisprudência Relevante & Súmulas",
+            "description": "Entendimento pacificado dos Tribunais Superiores."
+          }
+        ],
+        "banca_traps": [
+          {
+            "topic": "Interpretação Literal vs Teleológica",
+            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
+            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
+          },
+          {
+            "topic": "Competências e Atribuições",
+            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
+            "tip": "Memorize o rol taxativo de competências constitucionais."
+          }
+        ],
+        "legal_references": [
+          "Constituição Federal art. 150",
+          "Código Tributário Nacional art. 97"
+        ],
+        "flashcards": [
+          {
+            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+            "legal_ref": "CF/88"
+          },
+          {
+            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+            "legal_ref": "Legislação Aplicável"
+          },
+          {
+            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+            "legal_ref": "Súmula Vinculante"
+          }
+        ],
+        "questions": [
+          {
+            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+            "options": [
+              {
+                "id": "A",
+                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+              },
+              {
+                "id": "B",
+                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+              },
+              {
+                "id": "C",
+                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+              },
+              {
+                "id": "D",
+                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+              },
+              {
+                "id": "E",
+                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+            "difficulty": "Média"
+          },
+          {
+            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+            "options": [
+              {
+                "id": "A",
+                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+              },
+              {
+                "id": "B",
+                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+              },
+              {
+                "id": "C",
+                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+              },
+              {
+                "id": "D",
+                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+              },
+              {
+                "id": "E",
+                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+              }
+            ],
+            "correct_answer": "A",
+            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+            "difficulty": "Média"
+          }
+        ],
+        "is_online": false
+      },
+      "chunks": [
+        {
+          "id": "chunk_0",
+          "page": 1,
+          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
+        }
+      ]
     }
   ],
   "highlights": [],
@@ -107,6 +735,336 @@
       ],
       "correct_answer": "B",
       "explanation": "Conforme art. 102, § 2º da CF/88, as decisões definitivas de mérito em ADI possuem eficácia contra todos (erga omnes) e efeito vinculante."
+    },
+    {
+      "id": 3,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+        },
+        {
+          "id": "B",
+          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+        },
+        {
+          "id": "C",
+          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+        },
+        {
+          "id": "D",
+          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+        },
+        {
+          "id": "E",
+          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+      "difficulty": "Média",
+      "material_id": 4
+    },
+    {
+      "id": 4,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+        },
+        {
+          "id": "B",
+          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+        },
+        {
+          "id": "C",
+          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+        },
+        {
+          "id": "D",
+          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+        },
+        {
+          "id": "E",
+          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+      "difficulty": "Média",
+      "material_id": 4
+    },
+    {
+      "id": 5,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+        },
+        {
+          "id": "B",
+          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+        },
+        {
+          "id": "C",
+          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+        },
+        {
+          "id": "D",
+          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+        },
+        {
+          "id": "E",
+          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+      "difficulty": "Média",
+      "material_id": 5
+    },
+    {
+      "id": 6,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+        },
+        {
+          "id": "B",
+          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+        },
+        {
+          "id": "C",
+          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+        },
+        {
+          "id": "D",
+          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+        },
+        {
+          "id": "E",
+          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+      "difficulty": "Média",
+      "material_id": 5
+    },
+    {
+      "id": 7,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+        },
+        {
+          "id": "B",
+          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+        },
+        {
+          "id": "C",
+          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+        },
+        {
+          "id": "D",
+          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+        },
+        {
+          "id": "E",
+          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+      "difficulty": "Média",
+      "material_id": 6
+    },
+    {
+      "id": 8,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+        },
+        {
+          "id": "B",
+          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+        },
+        {
+          "id": "C",
+          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+        },
+        {
+          "id": "D",
+          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+        },
+        {
+          "id": "E",
+          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+      "difficulty": "Média",
+      "material_id": 6
+    },
+    {
+      "id": 9,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+        },
+        {
+          "id": "B",
+          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+        },
+        {
+          "id": "C",
+          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+        },
+        {
+          "id": "D",
+          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+        },
+        {
+          "id": "E",
+          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+      "difficulty": "Média",
+      "material_id": 7
+    },
+    {
+      "id": 10,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+        },
+        {
+          "id": "B",
+          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+        },
+        {
+          "id": "C",
+          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+        },
+        {
+          "id": "D",
+          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+        },
+        {
+          "id": "E",
+          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+      "difficulty": "Média",
+      "material_id": 7
+    },
+    {
+      "id": 11,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "options": [
+        {
+          "id": "A",
+          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
+        },
+        {
+          "id": "B",
+          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
+        },
+        {
+          "id": "C",
+          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
+        },
+        {
+          "id": "D",
+          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
+        },
+        {
+          "id": "E",
+          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
+      "difficulty": "Média",
+      "material_id": 8
+    },
+    {
+      "id": 12,
+      "subject": "Direito Tributário",
+      "banca": "FGV (IA ConcursaAI)",
+      "year": 2026,
+      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
+        },
+        {
+          "id": "B",
+          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
+        },
+        {
+          "id": "C",
+          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
+        },
+        {
+          "id": "D",
+          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
+        },
+        {
+          "id": "E",
+          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
+      "difficulty": "Média",
+      "material_id": 8
     }
   ],
   "answers": [
@@ -151,6 +1109,41 @@
       "chosen_option": "E",
       "is_correct": false,
       "answered_at": "2026-08-24T15:36:25.828Z"
+    },
+    {
+      "id": "1787586255348",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:44:15.348Z"
+    },
+    {
+      "id": "1787586289389",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:44:49.389Z"
+    },
+    {
+      "id": "1787586353546",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:45:53.546Z"
+    },
+    {
+      "id": "1787586407140",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:46:47.140Z"
+    },
+    {
+      "id": "1787586727207",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:52:07.207Z"
     }
   ],
   "error_notebook": [
@@ -167,6 +1160,468 @@
       "next_review_at": "2026-08-25T13:22:29.344Z"
     }
   ],
-  "flashcards": [],
-  "study_logs": []
+  "flashcards": [
+    {
+      "id": "1787586274032prjn",
+      "material_id": 4,
+      "subject": "Direito Tributário",
+      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+      "legal_ref": "CF/88",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:44:34.032Z",
+      "created_at": "2026-08-24T15:44:34.032Z"
+    },
+    {
+      "id": "1787586274032n3d6",
+      "material_id": 4,
+      "subject": "Direito Tributário",
+      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+      "legal_ref": "Legislação Aplicável",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:44:34.032Z",
+      "created_at": "2026-08-24T15:44:34.032Z"
+    },
+    {
+      "id": "178758627403233ru",
+      "material_id": 4,
+      "subject": "Direito Tributário",
+      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+      "legal_ref": "Súmula Vinculante",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:44:34.032Z",
+      "created_at": "2026-08-24T15:44:34.032Z"
+    },
+    {
+      "id": "1787586307198brab",
+      "material_id": 5,
+      "subject": "Direito Tributário",
+      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+      "legal_ref": "CF/88",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:45:07.198Z",
+      "created_at": "2026-08-24T15:45:07.198Z"
+    },
+    {
+      "id": "1787586307198mh1h",
+      "material_id": 5,
+      "subject": "Direito Tributário",
+      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+      "legal_ref": "Legislação Aplicável",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:45:07.198Z",
+      "created_at": "2026-08-24T15:45:07.198Z"
+    },
+    {
+      "id": "1787586307198xe8m",
+      "material_id": 5,
+      "subject": "Direito Tributário",
+      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+      "legal_ref": "Súmula Vinculante",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:45:07.198Z",
+      "created_at": "2026-08-24T15:45:07.198Z"
+    },
+    {
+      "id": "1787586370117bp3l",
+      "material_id": 6,
+      "subject": "Direito Tributário",
+      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+      "legal_ref": "CF/88",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:46:10.117Z",
+      "created_at": "2026-08-24T15:46:10.117Z"
+    },
+    {
+      "id": "1787586370117g241",
+      "material_id": 6,
+      "subject": "Direito Tributário",
+      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+      "legal_ref": "Legislação Aplicável",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:46:10.117Z",
+      "created_at": "2026-08-24T15:46:10.117Z"
+    },
+    {
+      "id": "1787586370117rj8w",
+      "material_id": 6,
+      "subject": "Direito Tributário",
+      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+      "legal_ref": "Súmula Vinculante",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:46:10.117Z",
+      "created_at": "2026-08-24T15:46:10.117Z"
+    },
+    {
+      "id": "1787586425558z62h",
+      "material_id": 7,
+      "subject": "Direito Tributário",
+      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+      "legal_ref": "CF/88",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:47:05.558Z",
+      "created_at": "2026-08-24T15:47:05.558Z"
+    },
+    {
+      "id": "17875864255589pt2",
+      "material_id": 7,
+      "subject": "Direito Tributário",
+      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+      "legal_ref": "Legislação Aplicável",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:47:05.558Z",
+      "created_at": "2026-08-24T15:47:05.558Z"
+    },
+    {
+      "id": "1787586425558ojo2",
+      "material_id": 7,
+      "subject": "Direito Tributário",
+      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+      "legal_ref": "Súmula Vinculante",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:47:05.558Z",
+      "created_at": "2026-08-24T15:47:05.558Z"
+    },
+    {
+      "id": "1787586754333od51",
+      "material_id": 8,
+      "subject": "Direito Tributário",
+      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
+      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
+      "legal_ref": "CF/88",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:52:34.334Z",
+      "created_at": "2026-08-24T15:52:34.334Z"
+    },
+    {
+      "id": "1787586754334boy1",
+      "material_id": 8,
+      "subject": "Direito Tributário",
+      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
+      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
+      "legal_ref": "Legislação Aplicável",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:52:34.334Z",
+      "created_at": "2026-08-24T15:52:34.334Z"
+    },
+    {
+      "id": "1787586754334poye",
+      "material_id": 8,
+      "subject": "Direito Tributário",
+      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
+      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
+      "legal_ref": "Súmula Vinculante",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-08-25T15:52:34.334Z",
+      "created_at": "2026-08-24T15:52:34.334Z"
+    }
+  ],
+  "study_logs": [],
+  "gold_standard_essays": [
+    {
+      "id": "gold_atrfb_1",
+      "career_id": "atrfb",
+      "theme_id": "red_atrfb_1",
+      "title": "Suspensão da Exigibilidade do Crédito Tributário e Efeitos da Moratória (Art. 151 CTN)",
+      "area": "Direito Tributário",
+      "banca": "FGV",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
+      "essay_text": "A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada por parte da Fazenda Pública, sem, contudo, extinguir o liame obrigacional tributário.\n\nNos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus), contemplando: a moratória (inciso I); o depósito do seu montante integral em dinheiro (inciso II), o qual, conforme a Súmula 112 do STJ, não admite substituição por fiança ou títulos; as reclamações e os recursos nos processos administrativos tributários (inciso III); a concessão de medida liminar em mandado de segurança (inciso IV); a concessão de medida liminar ou tutela antecipada em outras espécies de ação judicial (inciso V); e o parcelamento (inciso VI).\n\nQuanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual por lei da pessoa política competente (art. 152 do CTN). Se concedida em caráter individual mediante despacho da autoridade administrativa, não gera direito adquirido e pode ser revogada de ofício caso constatado dolo ou simulação do beneficiário.\n\nPor fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de Certidão Positiva com Efeitos de Negativa (CPD-EN), ex vi do artigo 206 do CTN, garantindo a continuidade das operações empresariais e a participação em certames licitatórios.",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada...",
+          "explanation": "Apresenta a natureza jurídica precisa do instituto e delimita o efeito impeditivo de cobrança sem extinção do crédito."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "Nos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus)...",
+          "explanation": "Enumera de forma exaustiva o rol taxativo com citação dos incisos I a VI e jurisprudência vinculante da Súmula 112 do STJ."
+        },
+        {
+          "paragraph": 3,
+          "type": "Desenvolvimento 2",
+          "text": "Quanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual...",
+          "explanation": "Aprofunda o instituto específico da moratória (geral vs individual) e a ausência de direito adquirido no despacho concessivo."
+        },
+        {
+          "paragraph": 4,
+          "type": "Conclusão / Remédio",
+          "text": "Por fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de CPD-EN...",
+          "explanation": "Conclusão prática com solução de conformidade tributária citando o art. 206 do CTN e certidões fiscais."
+        }
+      ],
+      "legal_citations": [
+        "CTN art. 151 (I a VI)",
+        "CTN art. 152",
+        "CTN art. 206 (CPD-EN)",
+        "Súmula 112 do STJ"
+      ],
+      "gold_tips": [
+        "Iniciar definindo a natureza jurídica do instituto antes de citar incisos.",
+        "Sempre explicitar que o rol do art. 151 do CTN é taxativo (numerus clausus).",
+        "Citar a Súmula 112 do STJ para o depósito em dinheiro.",
+        "Concluir com o efeito prático sobre as certidões fiscais (art. 206 CTN)."
+      ]
+    },
+    {
+      "id": "gold_atrfb_2",
+      "career_id": "atrfb",
+      "theme_id": "red_atrfb_2",
+      "title": "Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback no Comércio Exterior",
+      "area": "Legislação Aduaneira",
+      "banca": "FGV",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
+      "essay_text": "Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação, voltados ao fomento econômico e à inserção competitiva do Brasil no comércio internacional.\n\nO regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009 (Regulamento Aduaneiro), permite a entrada no território aduaneiro de bens estrangeiros destinados a permanecer no país por prazo fixado e com finalidade específica, mediante suspensão total dos tributos incidentes (para utilização sem agregação de valor ou eventos culturais/científicos) ou com suspensão proporcional, nos casos de utilização econômica para prestação de serviços ou produção de bens, calculada à razão de 1% ao mês sobre os tributos originalmente devidos.\n\nPor sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966 e pela Portaria SECEX nº 44/2020, visa ao incentivo direto às exportações nacionais. Opera em três modalidades fundamentais: suspensão (desoneração condicionada ao compromisso de exportação), isenção (aquisição de insumos para reposição de estoque já utilizado em mercadoria exportada) e restituição (devolução dos tributos recolhidos).\n\nConclui-se que, enquanto a Admissão Temporária foca na permanência transitória e posterior reexportação do próprio bem importado, o Drawback incide sobre insumos destinados à transformação, beneficiamento ou montagem para posterior exportação de produto manufaturado, sendo ambos fiscalizados pela Secretaria Especial da Receita Federal do Brasil.",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação...",
+          "explanation": "Enquadra os regimes aduaneiros especiais como exceções de política tributária e fomento econômico."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "O regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009...",
+          "explanation": "Disseca a Admissão Temporária (suspensão total vs proporcional a 1% ao mês) com fundamentação no RA."
+        },
+        {
+          "paragraph": 3,
+          "type": "Desenvolvimento 2",
+          "text": "Por sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966...",
+          "explanation": "Apresenta a tríplice modalidade do Drawback (suspensão, isenção e restituição)."
+        },
+        {
+          "paragraph": 4,
+          "type": "Conclusão / Remédio",
+          "text": "Conclui-se que, enquanto a Admissão Temporária foca na permanência transitória...",
+          "explanation": "Sintetiza a distinção ontológica entre bem final x insumo e reafirma a competência da RFB."
+        }
+      ],
+      "legal_citations": [
+        "Decreto nº 6.759/2009 (Regulamento Aduaneiro arts. 353 a 378)",
+        "Decreto-Lei nº 37/1966 art. 78",
+        "Portaria SECEX nº 44/2020"
+      ],
+      "gold_tips": [
+        "Mencione a alíquota de 1% ao mês na suspensão proporcional da Admissão Temporária.",
+        "Diferencie com clareza o destino: o próprio bem reexportado vs insumo incorporado a produto exportado.",
+        "Cite as 3 modalidades do Drawback: suspensão, isenção e restituição."
+      ]
+    },
+    {
+      "id": "gold_atrfb_3",
+      "career_id": "atrfb",
+      "theme_id": "red_atrfb_3",
+      "title": "Imunidade Tributária Recíproca das Empresas Estatais Prestadoras de Serviços Públicos",
+      "area": "Direito Tributário & Constitucional",
+      "banca": "FGV",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
+      "essay_text": "A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea \"a\" da Constituição Federal de 1988, veda expressamente à União, aos Estados, ao Distrito Federal e aos Municípios instituir impostos sobre o patrimônio, a renda ou os serviços uns dos outros, constituindo garantia pétrea do pacto federativo.\n\nNo que tange às empresas públicas e sociedades de economia mista, a jurisprudência consolidada do Supremo Tribunal Federal (STF) estabeleceu distinção basilar quanto à incidência subjetiva da referida exoneração constitucional. As empresas estatais delegatárias e prestadoras de serviços públicos essenciais em regime de exclusividade e não concorrencial (a exemplo da Empresa Brasileira de Correios e Telégrafos - ECT e da Infraero) fazem jus à extensão da imunidade recíproca, porquanto desempenham funções típicas de Estado sem finalidade primordial de distribuição de lucros.\n\nDiversamente, as estatais que exercem atividade econômica de produção ou comercialização de bens em regime concorrencial (art. 173, § 1º, II e § 2º da CF/88), tais como a Petrobras e o Banco do Brasil, submetem-se ao regime jurídico próprio das empresas privadas, restando vedada a fruição de privilégios fiscais não extensíveis ao setor privado.\n\nDessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos: a prestação de serviço público próprio do Estado, a ausência de concorrência com o mercado privado e a inocorrência de intuito especulativo de lucratividade.",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea \"a\" da CF/88...",
+          "explanation": "Fundamenta a imunidade recíproca como garantia basilar do pacto federativo."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "No que tange às empresas públicas e sociedades de economia mista...",
+          "explanation": "Analisa a jurisprudência do STF sobre estatais prestadoras de serviço em monopólio/não concorrencial."
+        },
+        {
+          "paragraph": 3,
+          "type": "Desenvolvimento 2",
+          "text": "Diversamente, as estatais que exercem atividade econômica...",
+          "explanation": "Contrapõe o art. 173, § 2º da CF/88 com a vedação de privilégios para estatais concorrenciais."
+        },
+        {
+          "paragraph": 4,
+          "type": "Conclusão / Remédio",
+          "text": "Dessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos...",
+          "explanation": "Sistematiza os 3 critérios cumulativos exigidos pela corte suprema."
+        }
+      ],
+      "legal_citations": [
+        "CF/88 art. 150, VI, \"a\"",
+        "CF/88 art. 150, § 2º e § 3º",
+        "CF/88 art. 173, § 1º, II e § 2º",
+        "STF RE 601.392 / RE 627.051"
+      ],
+      "gold_tips": [
+        "Cite expressamente o RE da ECT (Correios) e o precedente vinculante do STF.",
+        "Contrapunha o regime do art. 175 (serviço público) com o art. 173 (atividade econômica em concorrência).",
+        "Estruture a conclusão com os 3 requisitos objetivos do STF."
+      ]
+    },
+    {
+      "id": "gold_dados_1",
+      "career_id": "atrfb",
+      "theme_id": "red_dados_1",
+      "title": "Auditoria Contínua com SQL e Detecção de Inconsistências Fiscais em Documentos Eletrônicos (NF-e)",
+      "area": "Fluência em Dados / TI",
+      "banca": "FGV",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Espelho Oficial FGV / Especialista em Auditoria de Dados",
+      "essay_text": "Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado de dados dos Documentos Fiscais Eletrônicos (DF-e) armazenados em bancos de dados relacionais e data lakes fiscais.\n\nA identificação de fraudes, tais como empresas \"noteiras\", cancelamentos extemporâneos e subfaturamento em operações interestaduais com alíquotas diferenciadas de ICMS/IPI, exige consultas analíticas robustas em SQL. Através de cláusulas de agregação (`GROUP BY`, `HAVING`), junções internas e externas (`JOIN`) e funções analíticas de janela (`OVER (PARTITION BY ... ORDER BY ...)`), o auditor fiscal consegue rastrear discrepâncias volumétricas entre valores faturados e fluxos financeiros declarados no SPED.\n\nAdemais, a aplicação combinada de algoritmos de detecção de anomalias (como a Lei de Benford e clustering por densidade em Python) permite priorizar alvos de fiscalização de maior risco e materialidade, reduzindo a subjetividade do lançamento de ofício.\n\nConclui-se que o domínio da linguagem SQL associado ao conhecimento normativo tributário potencializa a recuperação do crédito tributário e assegura a higidez do Sistema Público de Escrituração Digital (SPED).",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado...",
+          "explanation": "Apresenta a transição da auditoria tradicional para a auditoria contínua orientada a dados."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "A identificação de fraudes, tais como empresas noteiras...",
+          "explanation": "Detalha a aplicação prática de queries SQL complexas (Window functions, JOINs, agregadores)."
+        },
+        {
+          "paragraph": 3,
+          "type": "Desenvolvimento 2",
+          "text": "Ademais, a aplicação combinada de algoritmos de detecção de anomalias...",
+          "explanation": "Integra métodos estatísticos avançados (Lei de Benford e ML) na priorização fiscal."
+        },
+        {
+          "paragraph": 4,
+          "type": "Conclusão / Remédio",
+          "text": "Conclui-se que o domínio da linguagem SQL associado ao conhecimento normativo...",
+          "explanation": "Fechamento vinculando TI ao cumprimento da missão institucional da Receita Federal."
+        }
+      ],
+      "legal_citations": [
+        "Ajuste SINIEF 07/2005 (NF-e)",
+        "Decreto nº 6.022/2007 (SPED)",
+        "CTN art. 195 (Deveres Instrumentais de Fiscalização)"
+      ],
+      "gold_tips": [
+        "Mencione comandos reais de SQL (ex: Window Functions, GROUP BY, HAVING).",
+        "Cite técnicas analíticas consolidadas em auditoria como a Lei de Benford.",
+        "Conecte a tecnologia com a eficácia do lançamento tributário de ofício."
+      ]
+    },
+    {
+      "id": "gold_marinha_1",
+      "career_id": "marinha_rm2",
+      "theme_id": "red_marinha_1",
+      "title": "A Importância da Hierarquia e da Disciplina Militar no Cumprimento das Missões Navais",
+      "area": "Formação Militar-Naval",
+      "banca": "DEnsM",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Oficial da Reserva da Marinha / 1º Lugar Concurso SMV",
+      "essay_text": "A hierarquia e a disciplina militar constituem a base institucional indisponível e perene das Forças Armadas brasileiras, consagradas expressamente no artigo 142 da Constituição Federal de 1988 e no artigo 14 da Lei nº 6.880/1980 (Estatuto dos Militares).\n\nA hierarquia militar consubstancia-se na ordenação da autoridade em níveis escalonados, por postos e graduações, culminando no Presidente da República como Comandante Supremo. Por sua vez, a disciplina militar traduz-se na rigorosa e voluntária observância e no acatamento integral das leis, dos regulamentos, das ordens e dos costumes que fundamentam a vida na caserna e a bordo dos navios da Marinha do Brasil.\n\nNo âmbito naval, a manutenção do estado de prontidão e a eficácia das operações em tempo de paz e de crise dependem diretamente do estrito cumprimento dos deveres previstos no Regulamento Disciplinar da Marinha (RDM - Decreto nº 88.545/1983). O espírito de corpo, a obediência às ordens superiores e o respeito aos pares e subordinados viabilizam a segurança das fainas marinheiras e o sucesso estratégico das missões.\n\nPortanto, longe de representarem mera rigidez formal, a hierarquia e a disciplina asseguram a coesão, a honra e a capacidade operacional indispensáveis à defesa da soberania nacional nas Águas Jurisdicionais Brasileiras (Amazônia Azul).",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "A hierarquia e a disciplina militar constituem a base institucional indisponível...",
+          "explanation": "Fundamenta os pilares militares na CF/88 e no Estatuto dos Militares (Lei 6.880/80)."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "A hierarquia militar consubstancia-se na ordenação da autoridade...",
+          "explanation": "Define os conceitos doutrinários de hierarquia (postos/graduações) e disciplina (acatamento)."
+        },
+        {
+          "paragraph": 3,
+          "type": "Desenvolvimento 2",
+          "text": "No âmbito naval, a manutenção do estado de prontidão...",
+          "explanation": "Aplica a teoria à prática naval citando o RDM, fainas a bordo e prontidão."
+        },
+        {
+          "paragraph": 4,
+          "type": "Conclusão / Remédio",
+          "text": "Portanto, longe de representarem mera rigidez formal...",
+          "explanation": "Encerra destacando a defesa da Amazônia Azul e soberania nacional."
+        }
+      ],
+      "legal_citations": [
+        "CF/88 art. 142",
+        "Lei nº 6.880/1980 (Estatuto dos Militares arts. 14 a 17)",
+        "Decreto nº 88.545/1983 (RDM)"
+      ],
+      "gold_tips": [
+        "Inicie citando o art. 142 da CF/88 e o art. 14 da Lei 6.880/80.",
+        "Diferencie hierarquia (ordenação de postos) de disciplina (acatamento voluntário das ordens).",
+        "Use termos náuticos e de tradição naval (fainas, prontidão, Amazônia Azul)."
+      ]
+    },
+    {
+      "id": "gold_custom_1787586746877",
+      "career_id": "atrfb",
+      "theme_id": null,
+      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
+      "area": "Direito Tributário",
+      "banca": "FGV",
+      "score": "100/100 (Nota Máxima)",
+      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
+      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
+      "structure_breakdown": [
+        {
+          "paragraph": 1,
+          "type": "Introdução / Tese",
+          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
+          "explanation": "Apresentação direta do tema e tese jurídica."
+        },
+        {
+          "paragraph": 2,
+          "type": "Desenvolvimento 1",
+          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
+          "explanation": "Fundamentação legal e jurisprudencial estrita."
+        },
+        {
+          "paragraph": 3,
+          "type": "Conclusão / Remédio",
+          "text": "",
+          "explanation": "Solução técnica e fechamento formal."
+        }
+      ],
+      "legal_citations": [
+        "CTN art. 135, III",
+        "Súmula 430 STJ",
+        "Súmula 435 STJ"
+      ],
+      "gold_tips": [
+        "Utilize conectivos interparágrafos",
+        "Fundamente com artigo de lei e súmula vinculante"
+      ],
+      "created_at": "2026-08-24T15:52:26.877Z"
+    }
+  ]
 }
