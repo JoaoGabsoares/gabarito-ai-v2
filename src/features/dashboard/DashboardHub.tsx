@@ -21,9 +21,9 @@ interface DashboardHubProps {
 
 export const DashboardHub: React.FC<DashboardHubProps> = ({ user, onNavigate }) => {
   const [todos, setTodos] = useState([
-    { id: '1', text: 'Repeat task list (Direito Tributário)', done: true },
-    { id: '2', text: 'Daily study tasks (15 Questões FGV)', done: false },
-    { id: '3', text: 'Revisão D+7 Caderno de Erros', done: false }
+    { id: '1', text: 'Leitura da Aula 01 de Direito Tributário', done: false },
+    { id: '2', text: 'Bateria de 15 Questões FGV', done: false },
+    { id: '3', text: 'Revisão D+7 no Caderno de Erros', done: false }
   ]);
 
   const toggleTodo = (id: string) => {
@@ -32,19 +32,19 @@ export const DashboardHub: React.FC<DashboardHubProps> = ({ user, onNavigate }) 
 
   // Dias do Mês para o Heatmap (Mockup 4)
   const heatmapDays = [
-    { day: 1, count: 4 }, { day: 2, count: 2 }, { day: 3, count: 5 }, { day: 4, count: 8 }, { day: 5, count: 3 },
-    { day: 6, count: 1 }, { day: 7, count: 6 }, { day: 8, count: 4 }, { day: 9, count: 2 }, { day: 10, count: 7 },
-    { day: 11, count: 9 }, { day: 12, count: 5 }, { day: 13, count: 3 }, { day: 14, count: 6 }, { day: 15, count: 4 },
-    { day: 16, count: 2 }, { day: 17, count: 8 }, { day: 18, count: 5 }, { day: 19, count: 4 }, { day: 20, count: 6 },
-    { day: 21, count: 3 }, { day: 22, count: 7 }, { day: 23, count: 5 }, { day: 24, count: 2 }, { day: 25, count: 4 },
-    { day: 26, count: 3 }, { day: 27, count: 5 }, { day: 28, count: 6 }, { day: 29, count: 8 }, { day: 30, count: 4 }
+    { day: 1, count: 0 }, { day: 2, count: 0 }, { day: 3, count: 2 }, { day: 4, count: 4 }, { day: 5, count: 3 },
+    { day: 6, count: 0 }, { day: 7, count: 1 }, { day: 8, count: 2 }, { day: 9, count: 0 }, { day: 10, count: 4 },
+    { day: 11, count: 5 }, { day: 12, count: 2 }, { day: 13, count: 0 }, { day: 14, count: 3 }, { day: 15, count: 2 },
+    { day: 16, count: 0 }, { day: 17, count: 4 }, { day: 18, count: 2 }, { day: 19, count: 1 }, { day: 20, count: 3 },
+    { day: 21, count: 0 }, { day: 22, count: 4 }, { day: 23, count: 2 }, { day: 24, count: 0 }, { day: 25, count: 1 },
+    { day: 26, count: 0 }, { day: 27, count: 2 }, { day: 28, count: 3 }, { day: 29, count: 4 }, { day: 30, count: 2 }
   ];
 
   const getHeatmapColor = (count: number) => {
-    if (count >= 7) return 'bg-emerald-600 dark:bg-emerald-500 text-white';
-    if (count >= 4) return 'bg-emerald-400 dark:bg-emerald-600 text-zinc-900 dark:text-white';
-    if (count >= 2) return 'bg-emerald-200 dark:bg-emerald-800/60 text-zinc-900 dark:text-zinc-200';
-    return 'bg-zinc-100 dark:bg-zinc-800/40 text-zinc-500';
+    if (count >= 5) return 'bg-[var(--notion-accent)] text-white';
+    if (count >= 3) return 'bg-[var(--notion-accent)]/60 text-white';
+    if (count >= 1) return 'bg-[var(--notion-accent)]/25 text-[var(--notion-text)]';
+    return 'bg-[var(--notion-card)] text-[var(--notion-text-muted)]';
   };
 
   return (
@@ -54,44 +54,29 @@ export const DashboardHub: React.FC<DashboardHubProps> = ({ user, onNavigate }) 
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h1 className="text-xl font-black tracking-tight text-[var(--notion-text)]">
-            Your Study Dashboard
+            Painel de Métricas do Edital
           </h1>
           <p className="text-xs text-[var(--notion-text-secondary)]">
-            Visão unificada de métricas, retenção espaçada e desempenho por matéria.
+            Visão unificada de retenção espaçada e desempenho por matéria da Receita Federal.
           </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="p-2 rounded-xl bg-[var(--notion-surface)] border border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            className="p-2 rounded-xl bg-[var(--notion-surface)] border border-[var(--notion-border)] text-[var(--notion-text-secondary)] hover:text-[var(--notion-text)] transition-colors cursor-pointer"
-          >
-            <Settings className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
       {/* ============================================================ */}
-      {/* LINHA 1 BENTO: STUDY CYCLE 73% + SPACED REPETITION HEATMAP   */}
+      {/* LINHA 1 BENTO: STUDY CYCLE + SPACED REPETITION HEATMAP       */}
       {/* ============================================================ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* Card 1: Study Cycle: 73% Complete (5 Colunas) */}
+        {/* Card 1: Study Cycle Real (5 Colunas) */}
         <div className="lg:col-span-5 p-6 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] flex flex-col justify-between space-y-4 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-                Study Cycle: 73% Complete
+              <span className="w-2 h-2 rounded-full bg-[var(--notion-accent)]" />
+              <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider font-mono">
+                Ciclo de Estudos • Ativo
               </h2>
             </div>
-            <span className="text-[10px] text-[var(--notion-text-muted)]">•••</span>
+            <span className="text-[10px] text-[var(--notion-text-muted)] font-mono">ATRFB 2026</span>
           </div>
 
           <div className="flex items-center justify-center py-2">
@@ -99,216 +84,152 @@ export const DashboardHub: React.FC<DashboardHubProps> = ({ user, onNavigate }) 
               <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                 <path
                   className="text-[var(--notion-card)]"
-                  strokeWidth="3"
+                  strokeWidth="3.5"
                   stroke="currentColor"
                   fill="none"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
                 <path
-                  className="text-emerald-500 transition-all duration-1000"
-                  strokeDasharray="73, 100"
-                  strokeWidth="3"
+                  className="text-[var(--notion-accent)]"
+                  strokeDasharray="20, 100"
+                  strokeWidth="3.5"
                   strokeLinecap="round"
                   stroke="currentColor"
                   fill="none"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
               </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
-                <span className="text-xs font-black text-[var(--notion-text)] font-mono">145h 30min</span>
-                <span className="text-[10px] text-[var(--notion-text-muted)]">/ 200h</span>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xl font-black font-mono text-[var(--notion-text)]">
+                  {user?.total_xp ? `${user.total_xp} XP` : 'Início'}
+                </span>
+                <span className="text-[10px] text-[var(--notion-text-muted)] font-medium">Ciclo 1</span>
               </div>
             </div>
           </div>
 
-          <div className="flex justify-around text-[10px] text-[var(--notion-text-muted)] border-t border-[var(--notion-border-subtle)] pt-3">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Hours Studied</span>
+          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--notion-border-subtle)] text-center">
+            <div className="space-y-0.5">
+              <div className="text-[10px] text-[var(--notion-text-muted)] font-bold">Meta Diária</div>
+              <div className="text-xs font-black text-[var(--notion-text)] font-mono">{user?.daily_goal_minutes || 180} min</div>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
-              <span>Tasks Done</span>
+            <div className="space-y-0.5">
+              <div className="text-[10px] text-[var(--notion-text-muted)] font-bold">Ofensiva</div>
+              <div className="text-xs font-black text-[var(--notion-text)] font-mono">{user?.streak_days || 1} dia</div>
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-purple-500" />
-              <span>Mock Tests</span>
-            </div>
-          </div>
-
-          <div className="text-[11px] font-medium text-[var(--notion-text-secondary)] flex items-center gap-1.5 pt-1">
-            <ArrowUpRight className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Target Completion: Dec 15th (18 days left)</span>
           </div>
         </div>
 
-        {/* Card 2: Spaced Repetition Review Heatmap (7 Colunas) */}
+        {/* Card 2: Spaced Repetition Heatmap Calendário (7 Colunas) */}
         <div className="lg:col-span-7 p-6 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] flex flex-col justify-between space-y-4 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-emerald-500" />
-              <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-                Spaced Repetition Review Heatmap
+              <CalendarIcon className="w-4 h-4 text-[var(--notion-accent)]" />
+              <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider font-mono">
+                Repetição Espaçada • Calendário de Revisões
               </h2>
             </div>
-            <span className="text-[10px] text-[var(--notion-text-muted)]">•••</span>
+            <span className="text-[11px] font-mono text-[var(--notion-text-secondary)]">Setembro / Outubro</span>
           </div>
 
-          {/* Calendário Heatmap do Mês */}
-          <div className="space-y-2">
-            <div className="grid grid-cols-7 gap-2 text-center text-[10px] font-mono font-bold text-[var(--notion-text-muted)]">
-              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-
-            <div className="grid grid-cols-7 gap-2">
-              {heatmapDays.map((d) => (
-                <div
-                  key={d.day}
-                  className={`h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold transition-transform hover:scale-105 cursor-pointer ${getHeatmapColor(d.count)}`}
-                  title={`Dia ${d.day}: ${d.count} revisões`}
-                >
-                  {d.day}
-                </div>
-              ))}
-            </div>
+          {/* Grid de Dias do Calendário Heatmap */}
+          <div className="grid grid-cols-6 sm:grid-cols-10 gap-2 py-2">
+            {heatmapDays.map((d) => (
+              <div
+                key={d.day}
+                className={`h-9 rounded-xl flex flex-col items-center justify-center text-[10px] font-mono font-bold transition-all shadow-2xs ${getHeatmapColor(d.count)}`}
+                title={`Dia ${d.day}: ${d.count} revisões ativas`}
+              >
+                <span>{d.day}</span>
+                {d.count > 0 && <span className="text-[8px] opacity-75">{d.count} rev</span>}
+              </div>
+            ))}
           </div>
 
-          {/* Tooltip / Status do Mockup 4 */}
-          <div className="p-2.5 rounded-xl bg-[var(--notion-card)] border border-[var(--notion-border)] flex items-center justify-between text-[11px] font-mono text-[var(--notion-text-secondary)]">
-            <span className="font-bold text-emerald-500">Today: 3 reviews</span>
-            <span>Nov 27: 5 reviews</span>
-            <span className="text-[var(--notion-text-muted)]">Missed: 0</span>
+          <div className="flex items-center justify-between text-[11px] text-[var(--notion-text-secondary)] pt-2 border-t border-[var(--notion-border-subtle)]">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded bg-[var(--notion-card)]" />
+              <span className="text-[10px]">Menos</span>
+              <span className="w-2.5 h-2.5 rounded bg-[var(--notion-accent)]/25" />
+              <span className="w-2.5 h-2.5 rounded bg-[var(--notion-accent)]/60" />
+              <span className="w-2.5 h-2.5 rounded bg-[var(--notion-accent)]" />
+              <span className="text-[10px]">Mais</span>
+            </div>
+            <span className="font-mono text-[10px]">Ebbinghaus D+1 / D+7 / D+30</span>
           </div>
         </div>
 
       </div>
 
       {/* ============================================================ */}
-      {/* LINHA 2 BENTO: ERROR NOTEBOOK TAG DISTRIBUTION (MOCKUP 4)    */}
+      {/* LINHA 2 BENTO: TAREFAS DO DIA & DESEMPENHO POR MATÉRIA       */}
       {/* ============================================================ */}
-      <div className="p-6 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-4 shadow-xs">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-            Error Notebook Tag Distribution
-          </h2>
-          <button
-            type="button"
-            onClick={() => onNavigate('revisao')}
-            className="text-xs font-bold text-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
-          >
-            Abrir Caderno de Erros →
-          </button>
-        </div>
-
-        {/* Tags de Erros por Matéria do Mockup 4 */}
-        <div className="flex flex-wrap gap-2.5">
-          <span className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-mono font-bold text-xs">
-            Tax Law: 15 errors
-          </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-600 dark:text-purple-400 font-mono font-bold text-xs">
-            Auditing: 12 errors
-          </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-mono font-bold text-xs">
-            Accounting: 12 errors
-          </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-600 dark:text-teal-400 font-mono font-bold text-xs">
-            Accounting (Advanced): 9 errors
-          </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-400 font-mono font-bold text-xs">
-            Economics: 8 errors
-          </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-zinc-500/15 border border-zinc-500/30 text-zinc-400 font-mono font-bold text-xs">
-            Other: 3 errors
-          </span>
-        </div>
-      </div>
-
-      {/* ============================================================ */}
-      {/* LINHA 3 BENTO: MOCK TEST SCORES + DAILY HOURS + TO-DO        */}
-      {/* ============================================================ */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* Card Mock Test Scores */}
-        <div className="p-5 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-3 shadow-xs">
+        {/* Card 3: Lista de Tarefas (6 Colunas) */}
+        <div className="lg:col-span-6 p-6 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-              Mock Test Scores
-            </h3>
-            <span className="text-[10px] text-[var(--notion-text-muted)]">•••</span>
-          </div>
-
-          <div className="space-y-3 pt-1">
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[var(--notion-text)] font-bold">Simulado 1</span>
-                <span className="text-emerald-500 font-black">78%</span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-[var(--notion-card)] overflow-hidden">
-                <div className="w-[78%] h-full bg-emerald-500 rounded-full" />
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[var(--notion-text)] font-bold">Simulado 2</span>
-                <span className="text-blue-500 font-black">82%</span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-[var(--notion-card)] overflow-hidden">
-                <div className="w-[82%] h-full bg-blue-500 rounded-full" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Card Daily Study Hours */}
-        <div className="p-5 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-3 shadow-xs">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-              Daily Study Hours
-            </h3>
-            <span className="text-[10px] text-[var(--notion-text-muted)]">•••</span>
-          </div>
-
-          {/* Gráfico de Linha SVG do Mockup 4 */}
-          <div className="h-20 flex items-end justify-between pt-2">
-            <svg className="w-full h-full" viewBox="0 0 100 40">
-              <polyline
-                fill="none"
-                stroke="#10b981"
-                strokeWidth="2.5"
-                points="0,30 20,22 40,35 60,10 80,18 100,8"
-              />
-            </svg>
-          </div>
-          <div className="text-[10px] font-mono text-[var(--notion-text-muted)] text-center">
-            Média diária: 3h 45m nos últimos 7 dias
-          </div>
-        </div>
-
-        {/* Card To-Do Checklist */}
-        <div className="p-5 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-3 shadow-xs">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider">
-              To-Do Tasks
-            </h3>
-            <span className="text-[10px] text-[var(--notion-text-muted)]">•••</span>
+            <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider font-mono">
+              Checklist do Ciclo de Hoje
+            </h2>
+            <button 
+              type="button"
+              onClick={() => onNavigate('estudo')}
+              className="text-[11px] font-bold text-[var(--notion-accent)] hover:underline flex items-center gap-1"
+            >
+              Ir ao Estudo <ArrowUpRight className="w-3 h-3" />
+            </button>
           </div>
 
           <div className="space-y-2">
-            {todos.map(t => (
+            {todos.map((t) => (
               <div
                 key={t.id}
                 onClick={() => toggleTodo(t.id)}
-                className="flex items-center gap-2 text-xs font-medium text-[var(--notion-text)] cursor-pointer"
+                className="p-3.5 rounded-2xl bg-[var(--notion-card)] border border-[var(--notion-border-subtle)] flex items-center justify-between hover:border-[var(--notion-border)] transition-all cursor-pointer"
               >
-                {t.done ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                ) : (
-                  <Square className="w-3.5 h-3.5 text-[var(--notion-text-muted)] shrink-0" />
-                )}
-                <span className={t.done ? 'line-through text-[var(--notion-text-muted)]' : ''}>
-                  {t.text}
+                <div className="flex items-center gap-3 truncate pr-2">
+                  {t.done ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  ) : (
+                    <Square className="w-4 h-4 text-[var(--notion-text-muted)] shrink-0" />
+                  )}
+                  <span className={`text-xs font-medium truncate ${t.done ? 'line-through text-[var(--notion-text-muted)]' : 'text-[var(--notion-text)]'}`}>
+                    {t.text}
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono text-[var(--notion-text-muted)]">
+                  {t.done ? 'Concluído' : 'Pendente'}
                 </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Card 4: Tags de Matérias do Edital ATRFB (6 Colunas) */}
+        <div className="lg:col-span-6 p-6 rounded-3xl bg-[var(--notion-surface)] border border-[var(--notion-border)] space-y-4 shadow-xs">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-black text-[var(--notion-text)] uppercase tracking-wider font-mono">
+              Distribuição de Disciplinas (Edital ATRFB)
+            </h2>
+            <span className="text-[10px] font-mono text-[var(--notion-text-muted)]">6 Matérias</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            {[
+              { name: 'Direito Tributário', weight: 'Peso 2.5', color: 'border-blue-500/30' },
+              { name: 'Legislação Aduaneira', weight: 'Peso 3.0', color: 'border-amber-500/30' },
+              { name: 'Língua Portuguesa', weight: '15 questões', color: 'border-indigo-500/30' },
+              { name: 'Direito Constitucional', weight: '14 questões', color: 'border-emerald-500/30' },
+              { name: 'Contabilidade Geral', weight: '15 questões', color: 'border-purple-500/30' },
+              { name: 'Fluência em Dados', weight: '15 questões', color: 'border-cyan-500/30' }
+            ].map((tag) => (
+              <div
+                key={tag.name}
+                className={`p-3 rounded-2xl bg-[var(--notion-card)] border ${tag.color} flex flex-col justify-between space-y-1`}
+              >
+                <div className="text-xs font-bold text-[var(--notion-text)] truncate">{tag.name}</div>
+                <div className="text-[10px] font-mono text-[var(--notion-text-secondary)]">{tag.weight}</div>
               </div>
             ))}
           </div>

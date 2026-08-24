@@ -96,6 +96,14 @@ export const api = {
     });
     return res.json();
   },
+  setActiveBlock: async (blockIndex: number): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/ciclo/definir-bloco-ativo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ blockIndex })
+    });
+    return res.json();
+  },
   advanceCycle: async (): Promise<CycleModelsResponse> => {
     const res = await fetch(`${BASE}/estrategia/ciclo/advance`, { method: 'POST' });
     return res.json();

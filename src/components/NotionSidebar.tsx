@@ -37,11 +37,12 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
   ];
 
   const materias = [
-    'Administração Geral',
-    'AFO & Finanças',
     'Direito Tributário',
+    'Legislação Aduaneira',
+    'Língua Portuguesa',
     'Direito Constitucional',
-    'Legislação Aduaneira'
+    'Contabilidade Geral',
+    'Fluência em Dados'
   ];
 
   return (
@@ -50,7 +51,7 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
       {/* Brand & User Greeting */}
       <div className="space-y-6">
         <div className="flex items-center gap-3 px-2 py-1">
-          <div className="w-8 h-8 rounded-lg bg-[var(--notion-card)] border border-[var(--notion-border)] flex items-center justify-center text-emerald-500 font-bold text-lg shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-[var(--notion-card)] border border-[var(--notion-border)] flex items-center justify-center text-sm font-bold shadow-xs">
             🦉
           </div>
           <div>
@@ -58,7 +59,7 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
               GABARITO AI
             </div>
             <div className="text-[11px] text-[var(--notion-text-muted)] truncate">
-              Bem-vindo, {user?.name || 'Diogo Moreira'}!
+              {user?.target_exam ? 'Receita Federal (ATRFB)' : 'Área Fiscal & Controle'}
             </div>
           </div>
         </div>
@@ -80,11 +81,11 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-500' : 'text-[var(--notion-text-muted)]'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-[var(--notion-accent)]' : 'text-[var(--notion-text-muted)]'}`} />
                   <span>{p.label}</span>
                 </div>
                 {isActive && (
-                  <span className="text-[9px] font-mono font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                  <span className="text-[9px] font-mono font-bold text-[var(--notion-accent)] bg-[var(--notion-accent)]/10 px-1.5 py-0.5 rounded">
                     Active
                   </span>
                 )}
@@ -93,7 +94,7 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
           })}
         </div>
 
-        {/* Seção Matérias */}
+        {/* Seção Matérias do Edital */}
         <div className="space-y-2 pt-2 border-t border-[var(--notion-border-subtle)]">
           <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--notion-text-muted)] px-3">
             Matérias do Edital
@@ -154,7 +155,7 @@ export const NotionSidebar: React.FC<NotionSidebarProps> = ({
       {/* Rodapé da Sidebar com Dark/Light Mode e XP */}
       <div className="pt-4 border-t border-[var(--notion-border)] flex items-center justify-between">
         <div className="text-[11px] font-mono text-[var(--notion-text-muted)]">
-          ✨ <span className="font-bold text-[var(--notion-text)]">{user?.total_xp || 1250}</span> XP
+          ✨ <span className="font-bold text-[var(--notion-text)]">{user?.total_xp || 0}</span> XP
         </div>
         <button
           type="button"

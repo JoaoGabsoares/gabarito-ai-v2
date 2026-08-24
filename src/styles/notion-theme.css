@@ -1,99 +1,103 @@
 :root {
-  --notion-bg: #FAFAF9;
+  --notion-bg: #FBFBFA;
   --notion-surface: #FFFFFF;
-  --notion-card: #F4F4F5;
-  --notion-border: #E4E4E7;
-  --notion-border-subtle: #F1F1F4;
-  --notion-text: #18181B;
-  --notion-text-secondary: #71717A;
-  --notion-text-muted: #A1A1AA;
-  --notion-hover: #F4F4F5;
-  --notion-active: #E4E4E7;
-  --notion-primary: #10B981;
-  --notion-accent: #3B82F6;
-  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-  --notion-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --notion-card: #F4F4F2;
+  --notion-border: #E8E8E6;
+  --notion-border-subtle: #F0F0EE;
+  --notion-text: #202022;
+  --notion-text-secondary: #6B6B70;
+  --notion-text-muted: #9E9EA4;
+  --notion-hover: #EFEFEE;
+  --notion-active: #E4E4E1;
+  --notion-primary: #18181B;
+  --notion-accent: #2563EB;
+  --notion-badge-bg: #EAEAE7;
+  --notion-badge-text: #37352F;
+  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --notion-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
 }
 
 .dark {
-  --notion-bg: #121214;
-  --notion-surface: #18181B;
-  --notion-card: #202024;
-  --notion-border: #27272A;
-  --notion-border-subtle: #1F1F23;
-  --notion-text: #F4F4F5;
-  --notion-text-secondary: #A1A1AA;
-  --notion-text-muted: #71717A;
-  --notion-hover: #27272A;
-  --notion-active: #323238;
-  --notion-primary: #10B981;
+  --notion-bg: #141416;
+  --notion-surface: #1C1C1E;
+  --notion-card: #252528;
+  --notion-border: #2E2E32;
+  --notion-border-subtle: #242427;
+  --notion-text: #EDEDEF;
+  --notion-text-secondary: #A0A0A5;
+  --notion-text-muted: #707075;
+  --notion-hover: #2A2A2E;
+  --notion-active: #323237;
+  --notion-primary: #FFFFFF;
   --notion-accent: #3B82F6;
-  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
-  --notion-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --notion-badge-bg: #2C2C30;
+  --notion-badge-text: #E4E4E7;
+  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+  --notion-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
 }
 
-/* Grifos Ópticos Translúcidos Fidedignos ao Mockup 2 */
+/* Marca-Texto Translúcido Suave (Fiel ao Mockup 2 do Estudo) */
 .hl-yellow {
-  background-color: rgba(254, 240, 138, 0.55);
-  border-bottom: 2px solid rgba(234, 179, 8, 0.6);
-  border-radius: 3px;
+  background-color: rgba(254, 240, 138, 0.45);
+  border-bottom: 2px solid rgba(234, 179, 8, 0.5);
+  border-radius: 2px;
   mix-blend-mode: multiply;
 }
 
 .dark .hl-yellow {
-  background-color: rgba(234, 179, 8, 0.35);
-  border-bottom: 2px solid rgba(250, 204, 21, 0.7);
+  background-color: rgba(234, 179, 8, 0.25);
+  border-bottom: 2px solid rgba(250, 204, 21, 0.6);
   mix-blend-mode: screen;
 }
 
 .hl-blue {
-  background-color: rgba(191, 219, 254, 0.55);
-  border-bottom: 2px solid rgba(59, 130, 246, 0.6);
-  border-radius: 3px;
+  background-color: rgba(186, 230, 253, 0.45);
+  border-bottom: 2px solid rgba(56, 189, 248, 0.5);
+  border-radius: 2px;
   mix-blend-mode: multiply;
 }
 
 .dark .hl-blue {
-  background-color: rgba(59, 130, 246, 0.35);
-  border-bottom: 2px solid rgba(96, 165, 250, 0.7);
+  background-color: rgba(56, 189, 248, 0.25);
+  border-bottom: 2px solid rgba(125, 211, 252, 0.6);
   mix-blend-mode: screen;
 }
 
 .hl-green {
-  background-color: rgba(187, 247, 208, 0.55);
-  border-bottom: 2px solid rgba(16, 185, 129, 0.6);
-  border-radius: 3px;
+  background-color: rgba(187, 247, 208, 0.45);
+  border-bottom: 2px solid rgba(74, 222, 128, 0.5);
+  border-radius: 2px;
   mix-blend-mode: multiply;
 }
 
 .dark .hl-green {
-  background-color: rgba(16, 185, 129, 0.35);
-  border-bottom: 2px solid rgba(52, 211, 153, 0.7);
+  background-color: rgba(74, 222, 128, 0.25);
+  border-bottom: 2px solid rgba(134, 239, 172, 0.6);
   mix-blend-mode: screen;
 }
 
 .hl-purple {
-  background-color: rgba(233, 213, 255, 0.55);
-  border-bottom: 2px solid rgba(168, 85, 247, 0.6);
-  border-radius: 3px;
+  background-color: rgba(233, 213, 255, 0.45);
+  border-bottom: 2px solid rgba(192, 132, 252, 0.5);
+  border-radius: 2px;
   mix-blend-mode: multiply;
 }
 
 .dark .hl-purple {
-  background-color: rgba(168, 85, 247, 0.35);
-  border-bottom: 2px solid rgba(192, 132, 252, 0.7);
+  background-color: rgba(192, 132, 252, 0.25);
+  border-bottom: 2px solid rgba(216, 180, 254, 0.6);
   mix-blend-mode: screen;
 }
 
 .hl-red {
-  background-color: rgba(254, 202, 202, 0.55);
-  border-bottom: 2px solid rgba(239, 68, 68, 0.6);
-  border-radius: 3px;
+  background-color: rgba(254, 202, 202, 0.45);
+  border-bottom: 2px solid rgba(248, 113, 113, 0.5);
+  border-radius: 2px;
   mix-blend-mode: multiply;
 }
 
 .dark .hl-red {
-  background-color: rgba(239, 68, 68, 0.35);
-  border-bottom: 2px solid rgba(248, 113, 113, 0.7);
+  background-color: rgba(248, 113, 113, 0.25);
+  border-bottom: 2px solid rgba(252, 165, 165, 0.6);
   mix-blend-mode: screen;
 }

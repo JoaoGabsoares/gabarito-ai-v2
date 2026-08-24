@@ -30,3 +30,46 @@ html, body, #root {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(128, 128, 128, 0.4);
 }
+
+/* ============================================================ */
+/* ESTILIZAÇÃO CANÔNICA DO PDF.JS (TEXTLAYER INVISÍVEL & NÍTIDA) */
+/* ============================================================ */
+.textLayer {
+  position: absolute;
+  text-align: initial;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 1 !important;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.textLayer span,
+.textLayer br {
+  color: transparent !important;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer ::selection {
+  background: rgba(37, 99, 235, 0.3) !important;
+  color: transparent !important;
+}
+
+.textLayer .highlight {
+  margin: -1px;
+  padding: 1px;
+  background-color: rgba(254, 240, 138, 0.5);
+  border-radius: 3px;
+}

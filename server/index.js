@@ -171,6 +171,11 @@ app.post('/api/estrategia/selecionar-modelo', (req, res) => {
   res.json(db.selectCycleModel(modelId));
 });
 
+app.post('/api/estrategia/ciclo/definir-bloco-ativo', (req, res) => {
+  const { blockIndex } = req.body;
+  res.json(db.setActiveCycleBlock(blockIndex));
+});
+
 app.post('/api/estrategia/ciclo/advance', (req, res) => {
   res.json(db.advanceActiveCycleBlock());
 });

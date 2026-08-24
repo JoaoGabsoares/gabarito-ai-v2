@@ -254,10 +254,10 @@ export const ImmersivePdfReader: React.FC<ImmersivePdfReaderProps> = ({ material
             
             <canvas ref={canvasRef} className="block rounded shadow-xs" />
             
-            {/* Camada de Texto Interativa para Seleção Precisa */}
+            {/* Camada de Texto Interativa para Seleção Precisa (100% transparente para não duplicar letras) */}
             <div 
               ref={textLayerRef} 
-              className="absolute inset-2 overflow-hidden textLayer pointer-events-auto opacity-30 select-text" 
+              className="absolute top-2 left-2 textLayer pointer-events-auto select-text" 
             />
 
             {/* Renderização dos Grifos Ópticos da Página */}

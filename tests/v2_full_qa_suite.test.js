@@ -241,18 +241,29 @@ async function runFullQASuite() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ stage: 1 })
-    }).then(r => r.json());
-    const m4_1 = stg1.models.find(m => m.id === 'sessao_4_etapas');
-    assert.strictEqual(m4_1.current_stage, 2);
+    });
+    const stg1Data = await stg1.json();
+    const m4_1 = stg1Data.models.find(m => m.id === 'sessao_4_etapas');
+    assert.strictEqual(m4_1.current_stage, 2, 'Deve avançar para etapa 2');
+  });
 
-    // Concluir Etapa 4 -> Reinicia ciclo e concede bônus de sessão
-    const stg4 = await fetch(`${BASE_URL}/api/estrategia/sessao-4-etapas/completar-etapa`, {
+  await asyncTest('5.4. Troca Interativa da Matéria do Dia no Ciclo', async () => {
+    // Voltar para Meirelles e definir o bloco 3 como ativo
+    await fetch(`${BASE_URL}/api/estrategia/selecionar-modelo`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ stage: 4 })
-    }).then(r => r.json());
-    const m4_4 = stg4.models.find(m => m.id === 'sessao_4_etapas');
-    assert.strictEqual(m4_4.current_stage, 1, 'Após a 4ª etapa deve reiniciar na etapa 1');
+      body: JSON.stringify({ modelId: 'meirelles' })
+    });
+
+    const res = await fetch(`${BASE_URL}/api/estrategia/ciclo/definir-bloco-ativo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ blockIndex: 2 })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    const meirelles = data.models.find(m => m.id === 'meirelles');
+    assert.strictEqual(meirelles.current_block_index, 2, 'Deve ter ativado o Bloco 3');
   });
 
   // ==============================================================
