@@ -108,10 +108,10 @@ app.post('/api/estudo/tutor', async (req, res) => {
   if (!text) return res.status(400).json({ error: 'Texto não fornecido.' });
 
   if (aiClient && process.env.GEMINI_API_KEY) {
-    // Model Selection: Se for modo aprofundado usa 3.7 Flash, senão usa 3.5 Flash Lite
+    // Model Selection: Se for modo aprofundado usa 3.7 Flash, senão usa 3.5 Flash Lite / 3.6 Flash
     const candidateModels = mode === 'deep' 
-      ? ['gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']
-      : ['gemini-3.5-flash-lite', 'gemini-3.7-flash', 'gemini-2.5-flash'];
+      ? ['gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.0-flash']
+      : ['gemini-3.5-flash-lite', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.0-flash'];
 
     const prompt = `Você é o Mentor Chefe do Gabarito.AI, especialista em aprovação em concursos públicos de alto nível (FGV, Cebraspe, Receita Federal).
 Analise o trecho doutrinário/normativo:
@@ -212,6 +212,6 @@ if (fs.existsSync(distDir)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`[Gabarito.AI V2] Servidor ativo em http://127.0.0.1:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`[Gabarito.AI V2] Servidor ativo na porta ${PORT} (Local: http://127.0.0.1:${PORT} | Tailscale: http://100.104.248.48:${PORT})`);
 });
