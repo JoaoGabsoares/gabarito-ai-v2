@@ -1,0 +1,267 @@
+{
+  "user": {
+    "name": "Concurseiro Alfa",
+    "career_id": "atrfb",
+    "target_exam": "Analista Tributário da Receita Federal",
+    "daily_goal_minutes": 180,
+    "streak_days": 7,
+    "total_xp": 1480,
+    "theme": "light"
+  },
+  "active_cycle_model_id": "maturacao",
+  "cycle_models_state": {
+    "meirelles": {
+      "current_block_index": 2,
+      "total_completed_blocks": 16
+    },
+    "ebbinghaus": {
+      "current_block_index": 0,
+      "total_completed_blocks": 8
+    },
+    "diogo_moreira": {
+      "current_block_index": 0,
+      "total_completed_blocks": 6
+    },
+    "sessao_4_etapas": {
+      "current_block_index": 2,
+      "current_stage": 1,
+      "total_completed_sessions": 6
+    },
+    "maturacao": {
+      "current_block_index": 0,
+      "current_phase": 1,
+      "total_completed_blocks": 10
+    }
+  },
+  "scheduled_reviews": [
+    {
+      "id": "rev1",
+      "subject": "Direito Tributário",
+      "topic": "Imunidades Tributárias",
+      "interval": "D+1",
+      "due_date": "2026-08-24T12:26:39.230Z"
+    },
+    {
+      "id": "rev2",
+      "subject": "Direito Constitucional",
+      "topic": "Poder Constituinte",
+      "interval": "D+7",
+      "due_date": "2026-08-25T12:26:39.234Z"
+    }
+  ],
+  "materials": [
+    {
+      "id": 1,
+      "title": "1786933251282-Aula 01 Apostila Simplificada",
+      "subject": "Geral",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/1786933251282-Aula_01_Apostila_Simplificada.pdf",
+      "fileName": "1786933251282-Aula_01_Apostila_Simplificada.pdf",
+      "fileSize": 3241907,
+      "totalPages": 45,
+      "currentPage": 5,
+      "lastStudiedAt": "2026-08-24T13:03:47.662Z"
+    },
+    {
+      "id": 2,
+      "title": "1787565864990-Aula 01 Apostila Simplificada",
+      "subject": "Geral",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/1787565864990-Aula_01_Apostila_Simplificada.pdf",
+      "fileName": "1787565864990-Aula_01_Apostila_Simplificada.pdf",
+      "fileSize": 3241907,
+      "totalPages": 45,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T12:22:43.529Z"
+    },
+    {
+      "id": 3,
+      "title": "500 Questoes Portugues FGV Receita Federal",
+      "subject": "Geral",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/500_Questoes_Portugues_FGV_Receita_Federal.pdf",
+      "fileName": "500_Questoes_Portugues_FGV_Receita_Federal.pdf",
+      "fileSize": 2961248,
+      "totalPages": 45,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T12:22:43.529Z"
+    },
+    {
+      "id": 4,
+      "title": "Caderno Questoes Portugues FGV",
+      "subject": "Geral",
+      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/Caderno_Questoes_Portugues_FGV.pdf",
+      "fileName": "Caderno_Questoes_Portugues_FGV.pdf",
+      "fileSize": 1666248,
+      "totalPages": 45,
+      "currentPage": 1,
+      "lastStudiedAt": "2026-08-24T12:22:43.529Z"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "1787576660392",
+      "material_id": 1,
+      "page_number": 5,
+      "text": "poder de império. Para quem a",
+      "color": "yellow",
+      "rects": [],
+      "note": "",
+      "created_at": "2026-08-24T13:04:20.392Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "subject": "Direito Tributário",
+      "topic": "Princípio da Anterioridade e Legalidade",
+      "banca": "FGV",
+      "year": 2024,
+      "statement": "Sobre as limitações constitucionais ao poder de tributar, assinale a afirmativa correta quanto ao Princípio da Anterioridade Nonagesimal:",
+      "options": [
+        "Aplica-se à fixação da base de cálculo do IPTU e do IPVA.",
+        "Não se aplica ao IPI, que se sujeita apenas à anterioridade de exercício.",
+        "Aplica-se às contribuições para a seguridade social, exigíveis após noventa dias da publicação da lei.",
+        "Aplica-se à redução ou extinção de tributos de forma obrigatória.",
+        "Não admite qualquer exceção expressa no texto constitucional."
+      ],
+      "correct_answer": "C",
+      "explanation": "Conforme art. 195, § 6º da CF/88, as contribuições sociais para a seguridade social submetem-se exclusivamente à anterioridade nonagesimal (noventena)."
+    },
+    {
+      "id": 2,
+      "subject": "Direito Constitucional",
+      "topic": "Controle Concentrado de Constitucionalidade",
+      "banca": "FGV",
+      "year": 2024,
+      "statement": "No âmbito do Supremo Tribunal Federal, a Ação Direta de Inconstitucionalidade (ADI):",
+      "options": [
+        "Pode ser proposta por qualquer cidadão no pleno gozo de seus direitos políticos.",
+        "Produz decisão com eficácia erga omnes e efeito vinculante relativamente aos demais órgãos do Poder Judiciário e à administração pública.",
+        "Admite a intervenção de terceiros sob a forma de litisconsórcio passivo necessário.",
+        "Não admite modulação temporal de efeitos sob nenhum fundamento.",
+        "Pode ter como objeto ato normativo já expressamente revogado antes da propositura."
+      ],
+      "correct_answer": "B",
+      "explanation": "Conforme art. 102, § 2º da CF/88, as decisões definitivas de mérito em ADI possuem eficácia contra todos (erga omnes) e efeito vinculante."
+    }
+  ],
+  "answers": [
+    {
+      "id": "1787574184273",
+      "question_id": 1,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T12:23:04.273Z"
+    },
+    {
+      "id": "1787574409837",
+      "question_id": 1,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T12:26:49.837Z"
+    },
+    {
+      "id": "1787575530196",
+      "question_id": 1,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T12:45:30.196Z"
+    },
+    {
+      "id": "1787576176918",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T12:56:16.918Z"
+    },
+    {
+      "id": "1787576224923",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T12:57:04.923Z"
+    }
+  ],
+  "error_notebook": [
+    {
+      "id": "1787574184273",
+      "question_id": 1,
+      "subject": "Direito Tributário",
+      "statement": "Sobre as limitações constitucionais ao poder de tributar, assinale a afirmativa correta quanto ao Princípio da Anterioridade Nonagesimal:",
+      "chosen_option": "E",
+      "correct_answer": "C",
+      "explanation": "Conforme art. 195, § 6º da CF/88, as contribuições sociais para a seguridade social submetem-se exclusivamente à anterioridade nonagesimal (noventena).",
+      "status": "revisar",
+      "repetitions": 0,
+      "next_review_at": "2026-08-25T12:23:04.273Z"
+    },
+    {
+      "id": "1787576176918",
+      "question_id": 101,
+      "subject": "Direito Constitucional",
+      "statement": "A ADI não admite intervenção de terceiros.",
+      "chosen_option": "E",
+      "correct_answer": "B",
+      "explanation": "Conforme art. 7º da Lei 9.868/99.",
+      "status": "revisar",
+      "repetitions": 0,
+      "next_review_at": "2026-08-25T12:56:16.918Z"
+    }
+  ],
+  "flashcards": [],
+  "study_logs": [],
+  "study_cycle": {
+    "career_id": "atrfb",
+    "current_block_index": 1,
+    "total_completed_blocks": 15,
+    "blocks": [
+      {
+        "id": "b1",
+        "subject": "Direito Tributário",
+        "duration_minutes": 60,
+        "focus": "Teoria + Questões",
+        "color": "#eab308"
+      },
+      {
+        "id": "b2",
+        "subject": "Língua Portuguesa",
+        "duration_minutes": 45,
+        "focus": "Interpretação e Gramática FGV",
+        "color": "#3b82f6"
+      },
+      {
+        "id": "b3",
+        "subject": "Direito Constitucional",
+        "duration_minutes": 60,
+        "focus": "Controle de Constitucionalidade",
+        "color": "#10b981"
+      },
+      {
+        "id": "b4",
+        "subject": "Raciocínio Lógico e Estatística",
+        "duration_minutes": 45,
+        "focus": "Resolução de Bateria",
+        "color": "#a855f7"
+      },
+      {
+        "id": "b5",
+        "subject": "Legislação Tributária e Aduaneira",
+        "duration_minutes": 60,
+        "focus": "Lei Seca e Regulamento",
+        "color": "#f43f5e"
+      },
+      {
+        "id": "b6",
+        "subject": "Contabilidade Geral",
+        "duration_minutes": 60,
+        "focus": "Demonstrações Contábeis",
+        "color": "#14b8a6"
+      },
+      {
+        "id": "b7",
+        "subject": "Fluência em Dados",
+        "duration_minutes": 45,
+        "focus": "SQL e Big Data",
+        "color": "#6366f1"
+      }
+    ]
+  }
+}

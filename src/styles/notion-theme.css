@@ -1,0 +1,99 @@
+:root {
+  --notion-bg: #FAFAF9;
+  --notion-surface: #FFFFFF;
+  --notion-card: #F4F4F5;
+  --notion-border: #E4E4E7;
+  --notion-border-subtle: #F1F1F4;
+  --notion-text: #18181B;
+  --notion-text-secondary: #71717A;
+  --notion-text-muted: #A1A1AA;
+  --notion-hover: #F4F4F5;
+  --notion-active: #E4E4E7;
+  --notion-primary: #10B981;
+  --notion-accent: #3B82F6;
+  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --notion-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  --notion-bg: #121214;
+  --notion-surface: #18181B;
+  --notion-card: #202024;
+  --notion-border: #27272A;
+  --notion-border-subtle: #1F1F23;
+  --notion-text: #F4F4F5;
+  --notion-text-secondary: #A1A1AA;
+  --notion-text-muted: #71717A;
+  --notion-hover: #27272A;
+  --notion-active: #323238;
+  --notion-primary: #10B981;
+  --notion-accent: #3B82F6;
+  --notion-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+  --notion-shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Grifos Ópticos Translúcidos Fidedignos ao Mockup 2 */
+.hl-yellow {
+  background-color: rgba(254, 240, 138, 0.55);
+  border-bottom: 2px solid rgba(234, 179, 8, 0.6);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.dark .hl-yellow {
+  background-color: rgba(234, 179, 8, 0.35);
+  border-bottom: 2px solid rgba(250, 204, 21, 0.7);
+  mix-blend-mode: screen;
+}
+
+.hl-blue {
+  background-color: rgba(191, 219, 254, 0.55);
+  border-bottom: 2px solid rgba(59, 130, 246, 0.6);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.dark .hl-blue {
+  background-color: rgba(59, 130, 246, 0.35);
+  border-bottom: 2px solid rgba(96, 165, 250, 0.7);
+  mix-blend-mode: screen;
+}
+
+.hl-green {
+  background-color: rgba(187, 247, 208, 0.55);
+  border-bottom: 2px solid rgba(16, 185, 129, 0.6);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.dark .hl-green {
+  background-color: rgba(16, 185, 129, 0.35);
+  border-bottom: 2px solid rgba(52, 211, 153, 0.7);
+  mix-blend-mode: screen;
+}
+
+.hl-purple {
+  background-color: rgba(233, 213, 255, 0.55);
+  border-bottom: 2px solid rgba(168, 85, 247, 0.6);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.dark .hl-purple {
+  background-color: rgba(168, 85, 247, 0.35);
+  border-bottom: 2px solid rgba(192, 132, 252, 0.7);
+  mix-blend-mode: screen;
+}
+
+.hl-red {
+  background-color: rgba(254, 202, 202, 0.55);
+  border-bottom: 2px solid rgba(239, 68, 68, 0.6);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.dark .hl-red {
+  background-color: rgba(239, 68, 68, 0.35);
+  border-bottom: 2px solid rgba(248, 113, 113, 0.7);
+  mix-blend-mode: screen;
+}

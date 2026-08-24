@@ -1,0 +1,120 @@
+export type PillarType = 
+  | 'workspace'
+  | 'estudo' 
+  | 'treino' 
+  | 'revisao' 
+  | 'estrategia' 
+  | 'dashboard' 
+  | 'flashcards' 
+  | 'configuracoes';
+
+export interface UserProfile {
+  name: string;
+  career_id: string;
+  target_exam: string;
+  daily_goal_minutes: number;
+  streak_days: number;
+  total_xp: number;
+  theme: 'dark' | 'light';
+}
+
+export interface MaterialItem {
+  id: number;
+  title: string;
+  subject: string;
+  filePath: string;
+  fileName: string;
+  fileSize: number;
+  totalPages: number;
+  currentPage: number;
+  lastStudiedAt: string;
+}
+
+export interface HighlightRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface MaterialHighlight {
+  id: string;
+  material_id: number;
+  page_number: number;
+  text: string;
+  color: 'yellow' | 'blue' | 'green' | 'purple' | 'red';
+  rects: HighlightRect[];
+  note: string;
+  created_at: string;
+}
+
+export interface QuestionItem {
+  id: number;
+  subject: string;
+  topic: string;
+  banca: string;
+  year: number;
+  statement: string;
+  options: string[];
+  correct_answer: string;
+  explanation: string;
+}
+
+export interface ErrorItem {
+  id: string;
+  question_id: number;
+  subject: string;
+  statement: string;
+  chosen_option: string;
+  correct_answer: string;
+  explanation: string;
+  status: 'revisar' | 'dominado';
+  repetitions: number;
+  next_review_at: string;
+}
+
+export interface CycleBlock {
+  id: string;
+  subject: string;
+  duration_minutes: number;
+  focus: string;
+  color: string;
+}
+
+export interface FourStepStage {
+  stage: number;
+  name: string;
+  duration: number;
+  desc: string;
+}
+
+export interface CycleModelItem {
+  id: string;
+  name: string;
+  shortName: string;
+  badge: string;
+  description: string;
+  bestFor: string;
+  focus: string;
+  blocks: CycleBlock[];
+  stages?: FourStepStage[];
+  phases?: Array<{ phase: number; name: string; active: boolean; subjects: string[] }>;
+  current_block_index: number;
+  total_completed_blocks: number;
+  current_stage?: number;
+  current_phase?: number;
+}
+
+export interface ScheduledReviewItem {
+  id: string;
+  subject: string;
+  topic: string;
+  interval: string;
+  due_date: string;
+}
+
+export interface CycleModelsResponse {
+  active_model_id: string;
+  models: CycleModelItem[];
+  scheduled_reviews: ScheduledReviewItem[];
+}

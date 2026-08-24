@@ -1,0 +1,111 @@
+import { 
+  UserProfile, 
+  MaterialItem, 
+  MaterialHighlight, 
+  QuestionItem, 
+  ErrorItem, 
+  CycleModelsResponse 
+} from '../types';
+
+const BASE = '/api';
+
+export const api = {
+  // User
+  getUser: async (): Promise<UserProfile> => {
+    const res = await fetch(`${BASE}/user`);
+    return res.json();
+  },
+  updateUser: async (updates: Partial<UserProfile>): Promise<UserProfile> => {
+    const res = await fetch(`${BASE}/user`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updates)
+    });
+    return res.json();
+  },
+
+  // Pilar 1: Estudo
+  getMaterials: async (): Promise<{ materials: MaterialItem[] }> => {
+    const res = await fetch(`${BASE}/estudo/materials`);
+    return res.json();
+  },
+  updateProgress: async (id: number, page: number): Promise<{ success: boolean; material: MaterialItem }> => {
+    const res = await fetch(`${BASE}/estudo/materials/${id}/progress`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ page })
+    });
+    return res.json();
+  },
+  getHighlights: async (materialId: number): Promise<{ highlights: MaterialHighlight[] }> => {
+    const res = await fetch(`${BASE}/estudo/materials/${materialId}/highlights`);
+    return res.json();
+  },
+  createHighlight: async (data: Partial<MaterialHighlight> & { material_id: number }): Promise<MaterialHighlight> => {
+    const res = await fetch(`${BASE}/estudo/materials/${data.material_id}/highlights`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
+  },
+  deleteHighlight: async (id: string): Promise<{ success: boolean }> => {
+    const res = await fetch(`${BASE}/estudo/highlights/${id}`, { method: 'DELETE' });
+    return res.json();
+  },
+  askTutor: async (text: string, subject: string, userQuery?: string, mode: 'lite' | 'deep' = 'lite'): Promise<{ explanation: string; online: boolean; model?: string }> => {
+    const res = await fetch(`${BASE}/estudo/tutor`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, subject, userQuery, mode })
+    });
+    return res.json();
+  },
+
+  // Pilar 2: Treino
+  getQuestions: async (subject?: string): Promise<{ questions: QuestionItem[] }> => {
+    const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+    const res = await fetch(`${BASE}/treino/questions${query}`);
+    return res.json();
+  },
+  answerQuestion: async (data: { question_id: number; chosen_option: string; correct_answer: string; subject?: string; statement?: string; explanation?: string }) => {
+    const res = await fetch(`${BASE}/treino/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
+  },
+
+  // Pilar 3: Revisão
+  getErrors: async (): Promise<{ errors: ErrorItem[] }> => {
+    const res = await fetch(`${BASE}/revisao/erros`);
+    return res.json();
+  },
+
+  // Pilar 4: Estratégia (Os 5 Modelos de Ciclos)
+  getCycleModels: async (): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/modelos`);
+    return res.json();
+  },
+  selectCycleModel: async (modelId: string): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/selecionar-modelo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ modelId })
+    });
+    return res.json();
+  },
+  advanceCycle: async (): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/ciclo/advance`, { method: 'POST' });
+    return res.json();
+  },
+  completeFourStepStage: async (stage: number): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/sessao-4-etapas/completar-etapa`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stage })
+    });
+    return res.json();
+  }
+};
