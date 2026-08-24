@@ -36,14 +36,22 @@
 - **Repetição Espaçada:** Algoritmo SM-2 para priorizar questões erradas recentes até o domínio completo.
 - **Heatmap de Revisão Espaçada:** Calendário mensal estilo GitHub indicando o volume de revisões pendentes e realizadas.
 
+### ✍️ Módulo Especializado: Redação & Peça Discursiva
+- **Temas Oficiais da Banca:** Catálogo de temas e estudos de caso reais com base no histórico da banca (FGV para ATRFB, DEnsM para Marinha RM2, IBDO para SES-RJ).
+- **Espelho de Correção em Tempo Real:** Visualização dos quesitos e fundamentos de lei seca obrigatórios para pontuação máxima.
+- **Corretor IA Gemini 3.7 Flash:** Análise de domínio técnico, estrutura dissertativa, coesão, gramática e estimativa de nota de 0 a 100 com sugestões de reescrita.
+- **Régua de Extensão Dissertativa:** Contador de palavras e estimativa precisa de linhas (~30 linhas) com alertas visuais.
+
 ### 📊 Pilar 4: Estratégia, Multi-Concursos & Gerador de 3h e 4h/dia
 O Gabarito.AI V2 adapta-se dinamicamente a diferentes editais e cargas horárias diárias:
 
-- **🏛️ Concursos Integrados:**
-  1. **Receita Federal (ATRFB):** Tributário, Aduaneira, Fluência em Dados/SQL, Constitucional, Contabilidade Geral, Português.
-  2. **Marinha do Brasil (Praças RM2 / SMV):** Língua Portuguesa (DEnsM) + Formação Militar-Naval (Estatuto dos Militares Lei 6.880/80, RDM, LESTA, Tradições Navais, História Naval & Riachuelo, Liderança).
-  3. **SES-RJ / Saúde Pública:** Legislação do SUS (Leis 8.080/8.142), Políticas Públicas (PNAB), Enfermagem e Administração.
-  4. **Carreiras Administrativas & Tribunais:** Nova Lei de Licitações (14.133), Direito Administrativo e Constitucional.
+- **🏛️ Grade Oficial Completa de Disciplinas:**
+  1. **Receita Federal (ATRFB — 13 Matérias Oficiais FGV):**
+     - *Wave 1 (Alta Prioridade):* Direito Tributário, Direito Previdenciário, Língua Portuguesa, Fluência em Dados/SQL, Direito Constitucional, Legislação Tributária Federal, Legislação Aduaneira.
+     - *Wave 2 (Base & Apoio):* Direito Administrativo, Contabilidade Geral, RLM, Estatística, Administração Geral e Pública, Língua Inglesa.
+  2. **Marinha do Brasil (Praças RM2 / SMV — 10 Tópicos Oficiais):** Língua Portuguesa (Gramática Celso Cunha) + Formação Militar-Naval (Estatuto dos Militares Lei 6.880/80, RDM, Lei do Serviço Militar, LESTA, Tradições Navais, Vocabulário Náutico, História Naval I & II, Liderança).
+  3. **SES-RJ / Saúde Pública:** Legislação do SUS (Leis 8.080/8.142), Atenção Básica (PNAB), Língua Portuguesa, Informática em Saúde, Estatuto dos Servidores RJ, Conhecimentos Específicos.
+  4. **Carreiras Administrativas & Tribunais:** Nova Lei de Licitações (14.133), Direito Constitucional, Processo Civil & Penal, Português, RLM, Administração Pública.
 
 - **⏱️ Configurador Inteligente de Ciclo:**
   - **[ 3 Horas / dia (180 min) ]** ou **[ 4 Horas / dia (240 min) ]** com dimensionamento proporcional dos blocos.
