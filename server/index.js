@@ -108,10 +108,10 @@ app.post('/api/estudo/tutor', async (req, res) => {
   if (!text) return res.status(400).json({ error: 'Texto não fornecido.' });
 
   if (aiClient && process.env.GEMINI_API_KEY) {
-    // Model Selection: Se for modo aprofundado usa 3.7 Flash, senão usa 3.5 Flash Lite / 3.6 Flash
+    // Model Selection: gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash-lite
     const candidateModels = mode === 'deep' 
-      ? ['gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.0-flash']
-      : ['gemini-3.5-flash-lite', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.0-flash'];
+      ? ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']
+      : ['gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 
     const prompt = `Você é o Mentor Chefe do Gabarito.AI, especialista em aprovação em concursos públicos de alto nível (FGV, Cebraspe, Receita Federal).
 Analise o trecho doutrinário/normativo:
