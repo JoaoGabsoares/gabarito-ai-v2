@@ -1,0 +1,17 @@
+{
+  "short_name": "Gabarito.AI",
+  "name": "Gabarito.AI V2 — Workspace de Estudos e Mentor IA",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0F1117",
+  "theme_color": "#0F1117",
+  "display": "standalone",
+  "orientation": "portrait-primary"
+}

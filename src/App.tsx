@@ -14,8 +14,11 @@ import { RevisaoHub } from './features/revisao/RevisaoHub';
 import { EstrategiaHub } from './features/estrategia/EstrategiaHub';
 import { DashboardHub } from './features/dashboard/DashboardHub';
 import { RedacaoHub } from './features/redacao/RedacaoHub';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 
 export const App: React.FC = () => {
+  useKeyboardShortcuts();
+
   const { 
     user, 
     currentPillar, 
