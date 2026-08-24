@@ -135,5 +135,20 @@ export const api = {
       body: JSON.stringify({ stage })
     });
     return res.json();
+  },
+
+  // Redação & Peça Discursiva
+  getRedacaoInfo: async (careerId?: string): Promise<{ career_id: string; career_name: string; banca: string; redacao: any }> => {
+    const query = careerId ? `?careerId=${encodeURIComponent(careerId)}` : '';
+    const res = await fetch(`${BASE}/user/redacao${query}`);
+    return res.json();
+  },
+  evaluateRedacao: async (data: { themeTitle: string; themeArea?: string; essayText: string; careerId?: string }): Promise<{ feedback: string; online: boolean; model: string }> => {
+    const res = await fetch(`${BASE}/estudo/avaliar-redacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
   }
 };

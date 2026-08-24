@@ -338,6 +338,37 @@ async function runFullQASuite() {
     assert.ok(deskContent.includes('Exec='), 'Atalho deve conter comando Exec');
   });
 
+  // ==============================================================
+  // MÓDULO 7: REDAÇÃO, DISCURSIVAS & GRADE COMPLETA
+  // ==============================================================
+  console.log('\n--- ✍️ MÓDULO 7: REDAÇÃO, DISCURSIVAS & GRADE OFICIAL COMPLETA ---');
+
+  await asyncTest('7.1. Consulta de Temas e Espelhos de Redação por Concurso', async () => {
+    const res = await fetch(`${BASE_URL}/api/user/redacao?careerId=atrfb`);
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.redacao, 'Deve retornar informações de redação da carreira');
+    assert.ok(data.redacao.themes.length > 0, 'Deve ter temas de discursiva da FGV');
+    assert.strictEqual(data.banca, 'FGV');
+  });
+
+  await asyncTest('7.2. Avaliação de Discursiva via Mentor IA / Fallback Local', async () => {
+    const res = await fetch(`${BASE_URL}/api/estudo/avaliar-redacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        themeTitle: 'Suspensão da Exigibilidade do Crédito Tributário',
+        themeArea: 'Direito Tributário',
+        essayText: 'O artigo 151 do CTN elenca de forma taxativa as hipóteses de suspensão da exigibilidade do crédito tributário, dentre as quais a moratória e o depósito do montante integral em dinheiro.',
+        careerId: 'atrfb'
+      })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.feedback, 'Deve retornar feedback da redação');
+    assert.ok(data.feedback.includes('Avaliação') || data.feedback.includes('Nota'), 'Feedback deve ser estruturado');
+  });
+
   console.log('\n╔═══════════════════════════════════════════════════════════════════╗');
   console.log(`║ 🎉 AUDITORIA CONCLUÍDA: ${passedTests}/${totalTests} TESTES APROVADOS COM SUCESSO!         ║`);
   console.log('╚═══════════════════════════════════════════════════════════════════╝\n');

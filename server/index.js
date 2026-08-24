@@ -152,6 +152,60 @@ Responda no formato limpo Notion Workspace:
   });
 });
 
+// Redação & Peça Discursiva
+app.get('/api/user/redacao', (req, res) => {
+  const { careerId } = req.query;
+  res.json(db.getRedacaoInfo(careerId));
+});
+
+app.post('/api/estudo/avaliar-redacao', async (req, res) => {
+  const { themeTitle, themeArea, essayText, careerId } = req.body;
+  if (!essayText || essayText.trim().length < 30) {
+    return res.status(400).json({ error: 'Texto da redação muito curto para avaliação.' });
+  }
+
+  const redacaoInfo = db.getRedacaoInfo(careerId);
+  const banca = redacaoInfo.banca || 'FGV';
+
+  if (aiClient && process.env.GEMINI_API_KEY) {
+    const prompt = `Você é o Corretor Oficial de Redações e Discursivas do Gabarito.AI, com rigor máximo nos critérios da banca ${banca}.
+Tema: "${themeTitle}"
+Área: "${themeArea || 'Geral'}"
+Texto do Concurseiro:
+"""
+${essayText}
+"""
+
+Avalie a discursiva no formato estruturado:
+1. 📊 **Nota Estimada (0 a 100)** e Diagnóstico Geral
+2. 🎯 **Domínio do Conteúdo Técnico e Fundamento Legal/Doutrinário** (Verifique se citou leis, artigos, súmulas e doutrina)
+3. 📝 **Estrutura Dissertativa, Coesão e Norma Culta** (Introdução com tese, desenvolvimento com fundamentação e conclusão)
+4. 💡 **Pontos Fortes**
+5. ⚠️ **Onde Perderia Pontos na Banca ${banca} & Como Reinscrever para Nota Máxima**`;
+
+    try {
+      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 5000));
+      const apiCall = aiClient.models.generateContent({
+        model: 'gemini-3.7-flash',
+        contents: prompt
+      });
+      const response = await Promise.race([apiCall, timeoutPromise]);
+      if (response && response.text) {
+        return res.json({ feedback: response.text, online: true, model: 'gemini-3.7-flash' });
+      }
+    } catch (err) {
+      console.warn('[V2 AI Redação] Fallback acionado...', err.message);
+    }
+  }
+
+  // Fallback Offline Local
+  res.json({
+    feedback: `📊 **Avaliação Estrutural (Modo Offline)**\n\n- **Tema:** ${themeTitle}\n- **Extensão:** ${essayText.length} caracteres / ~${Math.round(essayText.split(' ').length / 10)} linhas estimadas.\n\n✅ **Pontos Positivos:** O texto aborda a temática proposta com vocabulário formal.\n⚠️ **Dica da Banca ${banca}:** Certifique-se de fundamentar com artigos expressos de lei e jurisprudência vinculante.\n\n*(Conecte à internet para espelho de correção detalhado via Gemini 3.7 Flash).*`,
+    online: false,
+    model: 'offline-local'
+  });
+});
+
 // ============================================================
 // PILAR 2: TREINO & QUESTÕES
 // ============================================================

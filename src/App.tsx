@@ -10,6 +10,7 @@ import { TreinoHub } from './features/treino/TreinoHub';
 import { RevisaoHub } from './features/revisao/RevisaoHub';
 import { EstrategiaHub } from './features/estrategia/EstrategiaHub';
 import { DashboardHub } from './features/dashboard/DashboardHub';
+import { RedacaoHub } from './features/redacao/RedacaoHub';
 
 export const App: React.FC = () => {
   const [currentPillar, setCurrentPillar] = useState<PillarType>('workspace');
@@ -80,6 +81,9 @@ export const App: React.FC = () => {
           )}
           {currentPillar === 'revisao' && (
             <RevisaoHub />
+          )}
+          {currentPillar === 'redacao' && (
+            <RedacaoHub user={user} />
           )}
           {currentPillar === 'estrategia' && (
             <EstrategiaHub user={user} onRefreshUser={fetchUser} />

@@ -4,6 +4,7 @@ export type PillarType =
   | 'treino' 
   | 'revisao' 
   | 'estrategia' 
+  | 'redacao'
   | 'dashboard' 
   | 'flashcards' 
   | 'configuracoes';
@@ -13,6 +14,7 @@ export interface CareerSubject {
   name: string;
   weight: string;
   color: string;
+  wave?: number;
 }
 
 export interface CareerItem {
@@ -21,6 +23,7 @@ export interface CareerItem {
   shortName: string;
   role: string;
   banca: string;
+  totalQuestions?: number;
   subjects: CareerSubject[];
 }
 
@@ -138,4 +141,31 @@ export interface CycleModelsResponse {
   daily_hours?: number;
   models: CycleModelItem[];
   scheduled_reviews: ScheduledReviewItem[];
+}
+
+export interface RedacaoTheme {
+  id: string;
+  title: string;
+  area: string;
+  expectedKeypoints: string[];
+}
+
+export interface RedacaoInfo {
+  title: string;
+  description: string;
+  banca: string;
+  themes: RedacaoTheme[];
+}
+
+export interface RedacaoResponse {
+  career_id: string;
+  career_name: string;
+  banca: string;
+  redacao: RedacaoInfo;
+}
+
+export interface RedacaoEvaluationResult {
+  feedback: string;
+  online: boolean;
+  model: string;
 }

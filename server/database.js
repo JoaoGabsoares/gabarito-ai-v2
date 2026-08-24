@@ -12,7 +12,7 @@ if (!fs.existsSync(DATA_DIR)) {
 
 const DB_FILE = path.join(DATA_DIR, 'v2_store.json');
 
-// Catálogo Oficial de Concursos
+// Catálogo Oficial e Completo de Concursos
 export const CAREERS_CATALOG = {
   atrfb: {
     id: 'atrfb',
@@ -20,29 +20,101 @@ export const CAREERS_CATALOG = {
     shortName: 'Receita Federal',
     role: 'Analista-Tributário da Receita Federal',
     banca: 'FGV',
+    totalQuestions: 140,
     subjects: [
-      { id: 'sub_trib', name: 'Direito Tributário', weight: 'Peso 2.5 • FGV', color: '#3b82f6' },
-      { id: 'sub_adu', name: 'Legislação Aduaneira', weight: 'Peso 3.0 • FGV', color: '#f59e0b' },
-      { id: 'sub_port', name: 'Língua Portuguesa', weight: '15 questões • FGV', color: '#6366f1' },
-      { id: 'sub_const', name: 'Direito Constitucional', weight: '14 questões • FGV', color: '#10b981' },
-      { id: 'sub_cont', name: 'Contabilidade Geral', weight: '15 questões • FGV', color: '#8b5cf6' },
-      { id: 'sub_dados', name: 'Fluência em Dados', weight: '15 questões • FGV', color: '#06b6d4' }
-    ]
+      // Wave 1 — Alta Prioridade (Peso Estratégico)
+      { id: 'sub_trib', name: 'Direito Tributário', weight: '16 questões • Peso 2.5 • FGV', color: '#3b82f6', wave: 1 },
+      { id: 'sub_prev', name: 'Direito Previdenciário', weight: '16 questões • Peso 2.5 • FGV', color: '#6366f1', wave: 1 },
+      { id: 'sub_port', name: 'Língua Portuguesa', weight: '15 questões • FGV', color: '#2563eb', wave: 1 },
+      { id: 'sub_dados', name: 'Fluência em Dados / SQL', weight: '15 questões • FGV', color: '#06b6d4', wave: 1 },
+      { id: 'sub_const', name: 'Direito Constitucional', weight: '14 questões • FGV', color: '#10b981', wave: 1 },
+      { id: 'sub_leg_trib', name: 'Legislação Tributária Federal', weight: '14 questões • FGV', color: '#8b5cf6', wave: 1 },
+      { id: 'sub_adu', name: 'Legislação Aduaneira', weight: '14 questões • Peso 3.0 • FGV', color: '#f59e0b', wave: 1 },
+
+      // Wave 2 — Base & Apoio
+      { id: 'sub_adm', name: 'Direito Administrativo', weight: '12 questões • FGV', color: '#0284c7', wave: 2 },
+      { id: 'sub_cont', name: 'Contabilidade Geral', weight: '10 questões • FGV', color: '#7c3aed', wave: 2 },
+      { id: 'sub_rlm', name: 'Raciocínio Lógico-Matemático', weight: '10 questões • FGV', color: '#d97706', wave: 2 },
+      { id: 'sub_estat', name: 'Estatística Básica & Inferencial', weight: '10 questões • FGV', color: '#059669', wave: 2 },
+      { id: 'sub_pub', name: 'Administração Geral e Pública', weight: '10 questões • FGV', color: '#4f46e5', wave: 2 },
+      { id: 'sub_ing', name: 'Língua Inglesa', weight: '10 questões • FGV', color: '#64748b', wave: 2 }
+    ],
+    redacao_info: {
+      title: '✍️ Prova Discursiva FGV (Estudo de Caso Tributário/Aduaneiro)',
+      description: '1 questão prática ou estudo de caso de Direito Tributário / Legislação Aduaneira (até 30 linhas).',
+      banca: 'FGV',
+      themes: [
+        {
+          id: 'red_atrfb_1',
+          title: 'Suspensão da Exigibilidade do Crédito Tributário e Efeitos da Moratória (Art. 151 CTN)',
+          area: 'Direito Tributário',
+          expectedKeypoints: ['Art. 151 do CTN (rol taxativo)', 'Depósito do montante integral e em dinheiro (Súmula 112 STJ)', 'Efeitos sobre certidões fiscais (CPD-EN art. 206 CTN)']
+        },
+        {
+          id: 'red_atrfb_2',
+          title: 'Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback no Comércio Exterior',
+          area: 'Legislação Aduaneira',
+          expectedKeypoints: ['Finalidade econômica do Drawback (suspensão, isenção, restituição)', 'Admissão Temporária com suspensão total e proporcional', 'Competência da Receita Federal e infrações aduaneiras']
+        },
+        {
+          id: 'red_atrfb_3',
+          title: 'Imunidade Tributária Recíproca das Empresas Estatais Prestadoras de Serviços Públicos',
+          area: 'Direito Tributário & Constitucional',
+          expectedKeypoints: ['Art. 150, VI, "a" da CF/88', 'Distinção entre estatais prestadoras de serviço público em regime não concorrencial vs exploradoras de atividade econômica (STF)']
+        },
+        {
+          id: 'red_atrfb_4',
+          title: 'Planejamento Tributário Lícito (Elisão) vs Evasão Fiscal e Norma Antielisiva (Art. 116 CTN)',
+          area: 'Direito Tributário',
+          expectedKeypoints: ['Elisão fiscal antes do fato gerador', 'Simulação e abuso de forma jurídica', 'Parágrafo único do art. 116 do CTN e jurisprudência do CARF/STF']
+        }
+      ]
+    }
   },
   marinha_rm2: {
     id: 'marinha_rm2',
     name: '⚓ Marinha do Brasil (Praças RM2 / SMV)',
     shortName: 'Marinha RM2',
-    role: 'Cabo / Sargento Temporário (SMV)',
+    role: 'Cabo / Terceiro-Sargento Temporário',
     banca: 'DEnsM',
+    totalQuestions: 50,
     subjects: [
-      { id: 'rm2_port', name: 'Língua Portuguesa (DEnsM)', weight: '25 questões (50% da prova)', color: '#3b82f6' },
-      { id: 'rm2_estatuto', name: 'Estatuto dos Militares (Lei 6.880/80)', weight: 'Hierarquia, Ética e Prerrogativas', color: '#f59e0b' },
-      { id: 'rm2_rdm', name: 'Regulamento Disciplinar (RDM)', weight: 'Faltas Leves, Médias e Graves', color: '#ef4444' },
-      { id: 'rm2_lesta', name: 'LESTA e Tradições Navais', weight: 'Lei 9.537/97 e Cerimonial de Bordo', color: '#10b981' },
-      { id: 'rm2_hist', name: 'História Naval & Riachuelo', weight: 'Epopeia Naval e Vultos Históricos', color: '#8b5cf6' },
-      { id: 'rm2_lid', name: 'Doutrina de Liderança Naval', weight: 'Chefia, Estilos e Fatores Morais', color: '#06b6d4' }
-    ]
+      { id: 'rm2_port', name: 'Língua Portuguesa (Gramática Celso Cunha)', weight: '25 questões (50% da prova)', color: '#2563eb', wave: 1 },
+      { id: 'rm2_estatuto', name: 'Estatuto dos Militares (Lei 6.880/80)', weight: 'Hierarquia, Ética, Direitos e Prerrogativas', color: '#f59e0b', wave: 1 },
+      { id: 'rm2_rdm', name: 'Regulamento Disciplinar da Marinha (RDM)', weight: 'Decreto 88.545/83 • Faltas e Penas', color: '#ef4444', wave: 1 },
+      { id: 'rm2_lsm', name: 'Lei do Serviço Militar & Organização Naval', weight: 'Lei 4.375/64, Comando da Marinha e DNs', color: '#6366f1', wave: 1 },
+      { id: 'rm2_lesta', name: 'LESTA & RLESTA (Segurança da Navegação)', weight: 'Lei 9.537/97 e Autoridade Marítima', color: '#10b981', wave: 1 },
+      { id: 'rm2_trad', name: 'Tradições Navais & Cerimonial de Bordo', weight: 'Cerimonial à Bandeira e Honras', color: '#06b6d4', wave: 1 },
+      { id: 'rm2_vocab', name: 'Vocabulário Náutico & Organização de Bordo', weight: 'Terminologia de Marinharia', color: '#7c3aed', wave: 2 },
+      { id: 'rm2_hist1', name: 'História Naval I — Batalha do Riachuelo (1865)', weight: 'Guerra da Tríplice Aliança', color: '#0284c7', wave: 2 },
+      { id: 'rm2_hist2', name: 'História Naval II — Tamandaré e Barroso', weight: 'Vultos Históricos e Guerras Mundiais', color: '#d97706', wave: 2 },
+      { id: 'rm2_lid', name: 'Doutrina de Liderança na Marinha', weight: 'Chefia, Estilos e Fatores Morais', color: '#059669', wave: 2 }
+    ],
+    redacao_info: {
+      title: '✍️ Redação Dissertativa-Argumentativa DEnsM',
+      description: 'Texto dissertativo-argumentativo em prosa sobre Poder Marítimo, Soberania e Defesa Nacional (20 a 30 linhas).',
+      banca: 'DEnsM',
+      themes: [
+        {
+          id: 'red_rm2_1',
+          title: 'A Amazônia Azul e o Papel Estratégico da Marinha na Defesa e Soberania Nacional',
+          area: 'Formação Militar-Naval',
+          expectedKeypoints: ['Conceito de Amazônia Azul (4,5 milhões de km²)', 'Proteção das riquezas do pré-sal e biodiversidade', 'Defesa das linhas de comércio marítimo']
+        },
+        {
+          id: 'red_rm2_2',
+          title: 'Hierarquia, Disciplina e Ética Militar como Pilares da Eficiência nas Forças Armadas',
+          area: 'Legislação Militar (Lei 6.880/80)',
+          expectedKeypoints: ['Definição de hierarquia e disciplina no art. 14 da Lei 6.880/80', 'Compromisso com a honra militar e dever funcional', 'Coesão da tripulação em situações operacionais']
+        },
+        {
+          id: 'red_rm2_3',
+          title: 'O Legado de Heroísmo da Batalha do Riachuelo e os Ensinamentos de Tamandaré e Barroso',
+          area: 'História Naval Brasileira',
+          expectedKeypoints: ['Epopeia de 11 de junho de 1865', 'Comando de Almirante Barroso e sinal tático histórico', 'Marquês de Tamandaré como patrono da Marinha']
+        }
+      ]
+    }
   },
   ses_rj: {
     id: 'ses_rj',
@@ -50,12 +122,34 @@ export const CAREERS_CATALOG = {
     shortName: 'SES-RJ Saúde',
     role: 'Técnico de Enfermagem & Assist. Administrativo',
     banca: 'IBDO',
+    totalQuestions: 70,
     subjects: [
-      { id: 'ses_sus', name: 'Legislação do SUS (Leis 8080/8142)', weight: '15 questões • IBDO', color: '#10b981' },
-      { id: 'ses_port', name: 'Língua Portuguesa', weight: '15 questões • IBDO', color: '#3b82f6' },
-      { id: 'ses_pnab', name: 'Atenção Básica e Humanização (PNAB)', weight: 'Políticas Públicas de Saúde', color: '#f59e0b' },
-      { id: 'ses_espec', name: 'Conhecimentos Específicos', weight: '20 questões • IBDO', color: '#8b5cf6' }
-    ]
+      { id: 'ses_sus', name: 'Legislação do SUS (Leis 8.080/90 e 8.142/90)', weight: '15 questões • IBDO', color: '#10b981', wave: 1 },
+      { id: 'ses_port', name: 'Língua Portuguesa Normativa', weight: '15 questões • IBDO', color: '#2563eb', wave: 1 },
+      { id: 'ses_pnab', name: 'Atenção Básica e Humanização (PNAB)', weight: 'Políticas Públicas de Saúde', color: '#f59e0b', wave: 1 },
+      { id: 'ses_info', name: 'Noções de Informática em Saúde', weight: '10 questões • IBDO', color: '#06b6d4', wave: 1 },
+      { id: 'ses_estat', name: 'Estatuto dos Servidores Civis RJ (Dec.-Lei 220/75)', weight: 'Legislação Estadual RJ', color: '#6366f1', wave: 2 },
+      { id: 'ses_espec', name: 'Conhecimentos Específicos de Enfermagem / Gestão', weight: '20 questões • IBDO', color: '#7c3aed', wave: 2 }
+    ],
+    redacao_info: {
+      title: '✍️ Redação & Estudo de Caso de Saúde Pública IBDO',
+      description: 'Estudo de caso ou dissertação técnica sobre os princípios e diretrizes do Sistema Único de Saúde.',
+      banca: 'IBDO',
+      themes: [
+        {
+          id: 'red_ses_1',
+          title: 'Descentralização e Participação Comunitária na Gestão do SUS (Lei 8.142/90)',
+          area: 'Legislação do SUS',
+          expectedKeypoints: ['Conferências e Conselhos de Saúde', 'Paridade representativa (50% usuários)', 'Repasse fundo a fundo']
+        },
+        {
+          id: 'red_ses_2',
+          title: 'Humanização do Atendimento e Protocolo de Classificação de Risco no SUS',
+          area: 'Saúde Pública & Enfermagem',
+          expectedKeypoints: ['Política Nacional de Humanização (HumanizaSUS)', 'Classificação Manchester por gravidade clínica', 'Garantia de acolhimento e equidade']
+        }
+      ]
+    }
   },
   tribunais: {
     id: 'tribunais',
@@ -63,12 +157,34 @@ export const CAREERS_CATALOG = {
     shortName: 'Tribunais Federais',
     role: 'Técnico / Analista Judiciário',
     banca: 'FGV / FCC',
+    totalQuestions: 120,
     subjects: [
-      { id: 'trib_adm', name: 'Direito Administrativo & Licitações (14.133)', weight: 'Atos e Contratos', color: '#3b82f6' },
-      { id: 'trib_const', name: 'Direito Constitucional', weight: 'Poder Judiciário e Funções', color: '#10b981' },
-      { id: 'trib_port', name: 'Língua Portuguesa', weight: 'Sintaxe e Interpretação', color: '#6366f1' },
-      { id: 'trib_pub', name: 'Administração Geral e Pública', weight: 'Gestão de Processos e LAI', color: '#f59e0b' }
-    ]
+      { id: 'trib_adm', name: 'Direito Administrativo & Licitações (Lei 14.133/21)', weight: 'Atos, Contratos e Agentes', color: '#2563eb', wave: 1 },
+      { id: 'trib_const', name: 'Direito Constitucional', weight: 'Poder Judiciário e Funções Essenciais', color: '#10b981', wave: 1 },
+      { id: 'trib_proc', name: 'Processo Civil & Processo Penal', weight: 'Atos Processuais e Recursos', color: '#7c3aed', wave: 1 },
+      { id: 'trib_port', name: 'Língua Portuguesa & Redação Oficial', weight: 'Sintaxe e Manual de Redação PR', color: '#6366f1', wave: 1 },
+      { id: 'trib_rlm', name: 'Raciocínio Lógico-Matemático', weight: 'Lógica Proposicional e Argumentação', color: '#d97706', wave: 2 },
+      { id: 'trib_pub', name: 'Administração Geral e Pública', weight: 'Gestão de Processos, LAI e LGPD', color: '#f59e0b', wave: 2 }
+    ],
+    redacao_info: {
+      title: '✍️ Redação & Estudo de Caso Judiciário FGV/FCC',
+      description: 'Elaboração de parecer, estudo de caso ou dissertação técnica sobre atos do Poder Público.',
+      banca: 'FGV / FCC',
+      themes: [
+        {
+          id: 'red_trib_1',
+          title: 'Controle Judicial dos Atos Administrativos e os Limites do Mérito Administrativo',
+          area: 'Direito Administrativo',
+          expectedKeypoints: ['Legalidade e moralidade administrativa', 'Sindicabilidade judicial e teoria dos motivos determinantes', 'Incolumidade do mérito (conveniência e oportunidade)']
+        },
+        {
+          id: 'red_trib_2',
+          title: 'Contratação Direta: Inexigibilidade vs Dispensa de Licitação na Lei 14.133/2021',
+          area: 'Direito Administrativo & Licitações',
+          expectedKeypoints: ['Art. 74 (inviabilidade de competição - inexigibilidade)', 'Art. 75 (dispensa em razão do valor ou situação excepcional)', 'Procedimento de formalização']
+        }
+      ]
+    }
   }
 };
 
@@ -533,6 +649,17 @@ class LocalV2Database {
     }
     this.save();
     return this.getCycleModels();
+  }
+
+  getRedacaoInfo(careerId) {
+    const activeCareerId = careerId || this.state.user.career_id || 'atrfb';
+    const career = CAREERS_CATALOG[activeCareerId] || CAREERS_CATALOG.atrfb;
+    return {
+      career_id: activeCareerId,
+      career_name: career.name,
+      banca: career.banca,
+      redacao: career.redacao_info
+    };
   }
 }
 
