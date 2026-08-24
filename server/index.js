@@ -239,8 +239,18 @@ app.post('/api/estrategia/selecionar-modelo', (req, res) => {
 });
 
 app.post('/api/estrategia/gerar-ciclo', (req, res) => {
-  const { dailyHours, careerId } = req.body;
-  res.json(db.generateCustomCycle(dailyHours, careerId));
+  const { dailyHours, careerId, orderingMode, targetExamDate } = req.body;
+  res.json(db.generateCustomCycle(dailyHours, careerId, orderingMode, targetExamDate));
+});
+
+app.post('/api/estrategia/configurar-horizonte', (req, res) => {
+  const { targetDate } = req.body;
+  res.json(db.setExamHorizon(targetDate));
+});
+
+app.post('/api/estrategia/ordenacao', (req, res) => {
+  const { orderingMode } = req.body;
+  res.json(db.setOrderingMode(orderingMode));
 });
 
 app.post('/api/estrategia/ciclo/definir-bloco-ativo', (req, res) => {

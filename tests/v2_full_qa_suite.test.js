@@ -313,6 +313,63 @@ async function runFullQASuite() {
     assert.strictEqual(data4h.blocks[0].duration_minutes, 80);
   });
 
+  await asyncTest('5.7. Persistência Estrita da Carga de 3 Horas (1h30 + 1h30)', async () => {
+    // Definir 3 Horas e verificar que persiste e nunca reseta
+    const res = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dailyHours: 3, careerId: 'atrfb' })
+    });
+    assert.strictEqual(res.status, 200);
+
+    const userRes = await fetch(`${BASE_URL}/api/user`);
+    const userData = await userRes.json();
+    assert.strictEqual(userData.daily_hours_preset, 3, 'daily_hours_preset deve ser 3');
+    assert.strictEqual(userData.daily_goal_minutes, 180, 'daily_goal_minutes deve ser 180');
+
+    const cycleRes = await fetch(`${BASE_URL}/api/estrategia/modelos`);
+    const cycleData = await cycleRes.json();
+    assert.strictEqual(cycleData.daily_hours, 3, 'daily_hours do ciclo deve ser 3');
+    assert.strictEqual(cycleData.models[0].blocks[0].duration_minutes, 90, 'Bloco deve ter 90 min (1h30)');
+  });
+
+  await asyncTest('5.8. Cálculo do Horizonte de Prova (Março) & Voltas no Edital', async () => {
+    const res = await fetch(`${BASE_URL}/api/estrategia/configurar-horizonte`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetDate: '2027-03-15' })
+    });
+    assert.strictEqual(res.status, 200);
+    const data = await res.json();
+    assert.ok(data.daysRemaining > 0, 'Dias restantes deve ser maior que 0');
+    assert.ok(data.totalAvailableHours > 0, 'Horas úteis totais deve ser calculada');
+    assert.ok(data.estimatedCycleLoops > 0, 'Deve calcular estimativa de voltas no edital');
+    assert.strictEqual(data.dailyHours, 3, 'Deve usar a carga de 3h diárias');
+  });
+
+  await asyncTest('5.9. Ordenação Inteligente de Disciplinas (Peso FGV vs Intercalado)', async () => {
+    // 1. Modo Estratégico por Peso
+    const resWeight = await fetch(`${BASE_URL}/api/estrategia/ordenacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderingMode: 'strategic_weight' })
+    });
+    assert.strictEqual(resWeight.status, 200);
+    const dataWeight = await resWeight.json();
+    const firstBlockWeight = dataWeight.models[0].blocks[0];
+    assert.strictEqual(firstBlockWeight.wave, 1, 'Primeiro bloco deve ser Wave 1');
+
+    // 2. Modo Intercalado (Densa ↔ Leve)
+    const resInterleaved = await fetch(`${BASE_URL}/api/estrategia/ordenacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderingMode: 'interleaved' })
+    });
+    assert.strictEqual(resInterleaved.status, 200);
+    const dataInterleaved = await resInterleaved.json();
+    assert.ok(dataInterleaved.models[0].blocks.length >= 10, 'Deve conter toda a grade ordenada');
+  });
+
   // ==============================================================
   // MÓDULO 6: VERIFICAÇÃO DE MANIFESTO E DESKTOP SHELL
   // ==============================================================

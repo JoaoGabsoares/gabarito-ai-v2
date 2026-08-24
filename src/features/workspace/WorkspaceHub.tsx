@@ -50,20 +50,27 @@ export const WorkspaceHub: React.FC<WorkspaceHubProps> = ({ user, onNavigate }) 
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <div className="text-[10px] font-mono text-[var(--notion-text-muted)] font-bold uppercase tracking-wider">
-                {user?.target_exam || 'Receita Federal (ATRFB)'}
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-[var(--notion-text-muted)] font-bold uppercase tracking-wider">
+                  {user?.target_exam || 'Receita Federal (ATRFB)'}
+                </span>
+                {cycleData?.horizon && (
+                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--notion-badge-bg)] text-[var(--notion-accent)] border border-[var(--notion-border)]">
+                    🎯 Prova em {new Date(cycleData.horizon.examDate).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })} • {cycleData.horizon.daysRemaining}d ({cycleData.horizon.totalAvailableHours}h)
+                  </span>
+                )}
               </div>
               <h2 className="text-sm font-black tracking-tight text-[var(--notion-text)] uppercase tracking-wider font-mono">
-                Ciclo Diário • {activeModel?.shortName || 'Alexandre Meirelles'}
+                Ciclo Diário • {activeModel?.shortName || 'Alexandre Meirelles'} ({cycleData?.daily_hours || 3}h/dia • 1h30 + 1h30)
               </h2>
             </div>
 
             <button
               type="button"
               onClick={() => onNavigate('estrategia')}
-              className="text-xs font-mono font-bold text-[var(--notion-accent)] hover:underline flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-mono font-bold text-[var(--notion-accent)] hover:underline flex items-center gap-1 transition-colors cursor-pointer shrink-0"
             >
-              <span>Configurar {cycleData?.daily_hours || 3}h/dia</span>
+              <span>{cycleData?.daily_hours || 3}h/dia</span>
               <Sliders className="w-3.5 h-3.5" />
             </button>
           </div>

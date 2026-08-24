@@ -188,24 +188,60 @@ export const CAREERS_CATALOG = {
   }
 };
 
-// Gerador de Blocos para o Modelo Meirelles baseado em Horas e Carreira
-export function generateBlocksForCareer(careerId = 'atrfb', dailyHours = 3) {
+// Função de ordenação inteligente de disciplinas
+export function sortCareerSubjects(subjects, orderingMode = 'strategic_weight') {
+  if (orderingMode === 'interleaved') {
+    // Intercalação de Estímulo Cognitivo (Densa / Cálculo ↔ Leve / Leitura)
+    const heavyKeywords = ['tributário', 'dados', 'sql', 'aduaneira', 'contabilidade', 'lógico', 'estatística', 'cálculo', 'rdm', 'penal'];
+    const heavy = [];
+    const light = [];
+
+    subjects.forEach(s => {
+      const isHeavy = heavyKeywords.some(k => s.name.toLowerCase().includes(k));
+      if (isHeavy) heavy.push(s);
+      else light.push(s);
+    });
+
+    const interleaved = [];
+    const maxLen = Math.max(heavy.length, light.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (heavy[i]) interleaved.push(heavy[i]);
+      if (light[i]) interleaved.push(light[i]);
+    }
+    return interleaved;
+  }
+
+  // Padrão: Ordenação Estratégica por Peso (Wave 1 primeiro, depois Wave 2)
+  return [...subjects].sort((a, b) => {
+    const waveA = a.wave || 1;
+    const waveB = b.wave || 1;
+    if (waveA !== waveB) return waveA - waveB;
+    return 0;
+  });
+}
+
+// Gerador de Blocos para o Modelo Meirelles baseado em Horas, Carreira e Ordenação
+export function generateBlocksForCareer(careerId = 'atrfb', dailyHours = 3, orderingMode = 'strategic_weight') {
   const career = CAREERS_CATALOG[careerId] || CAREERS_CATALOG.atrfb;
-  const totalMinutes = dailyHours * 60;
+  const hours = parseInt(dailyHours, 10) || 3;
+  const totalMinutes = hours * 60;
 
-  // Se for 3h (180 min): divide em blocos de 60 a 90 min com divisão Teoria (50m) + Questões (30m) + Erros (10m)
-  // Se for 4h (240 min): divide em blocos de 60 a 80 min
-  const blockMinutes = dailyHours === 4 ? 80 : (dailyHours === 3 ? 90 : Math.round(totalMinutes / 3));
+  // Se for 3h (180 min): 2 blocos de 90 min (1h30 cada)
+  // Se for 4h (240 min): 3 blocos de 80 min cada
+  const blockMinutes = hours === 4 ? 80 : (hours === 3 ? 90 : Math.round(totalMinutes / 2));
 
-  return career.subjects.map((sub, idx) => ({
+  const sortedSubjects = sortCareerSubjects(career.subjects, orderingMode);
+
+  return sortedSubjects.map((sub, idx) => ({
     id: `b_${career.id}_${idx + 1}`,
     subject: sub.name,
     duration_minutes: blockMinutes,
     focus: sub.weight,
     color: sub.color,
-    theory_minutes: Math.round(blockMinutes * 0.55),
-    questions_count: blockMinutes >= 80 ? 20 : 15,
-    review_minutes: Math.round(blockMinutes * 0.15)
+    wave: sub.wave || 1,
+    theory_minutes: hours === 3 ? 55 : 50,
+    questions_count: hours === 3 ? 15 : 20,
+    review_minutes: hours === 3 ? 15 : 10
   }));
 }
 
@@ -286,6 +322,8 @@ const DEFAULT_STATE = {
     target_exam: 'Analista Tributário da Receita Federal (ATRFB)',
     daily_goal_minutes: 180,
     daily_hours_preset: 3,
+    target_exam_date: '2027-03-15',
+    ordering_mode: 'strategic_weight',
     streak_days: 1,
     total_xp: 0,
     theme: 'dark'
@@ -428,19 +466,59 @@ class LocalV2Database {
   }
 
   // User & Carreiras
-  getUser() { return this.state.user; }
+  getUser() { 
+    return {
+      ...this.state.user,
+      horizon: this.getExamHorizonInfo()
+    }; 
+  }
+
   getCareers() { return Object.values(CAREERS_CATALOG); }
   
+  getExamHorizonInfo() {
+    const examDateStr = this.state.user.target_exam_date || '2027-03-15';
+    const examDate = new Date(examDateStr);
+    const today = new Date();
+    
+    // Diferença em dias corridos
+    const diffMs = examDate.getTime() - today.getTime();
+    const daysRemaining = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+    
+    const dailyHours = this.state.user.daily_hours_preset || 3;
+    const totalAvailableHours = daysRemaining * dailyHours;
+    
+    const careerId = this.state.user.career_id || 'atrfb';
+    const career = CAREERS_CATALOG[careerId] || CAREERS_CATALOG.atrfb;
+    const blockMinutes = dailyHours === 4 ? 80 : 90;
+    const singleCycleHours = (career.subjects.length * blockMinutes) / 60;
+    
+    const estimatedCycleLoops = singleCycleHours > 0 ? parseFloat((totalAvailableHours / singleCycleHours).toFixed(1)) : 0;
+    
+    return {
+      examDate: examDateStr,
+      daysRemaining,
+      totalAvailableHours,
+      estimatedCycleLoops,
+      dailyHours,
+      orderingMode: this.state.user.ordering_mode || 'strategic_weight',
+      totalSubjects: career.subjects.length,
+      singleCycleHours: parseFloat(singleCycleHours.toFixed(1))
+    };
+  }
+
   setCareer(careerId) {
     const career = CAREERS_CATALOG[careerId];
     if (career) {
       this.state.user.career_id = career.id;
       this.state.user.target_exam = career.name;
+      const hours = this.state.user.daily_hours_preset || 3;
+      const mode = this.state.user.ordering_mode || 'strategic_weight';
+
       // Atualizar blocos dos modelos para a nova carreira
-      CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3);
-      CYCLE_MODELS.ebbinghaus.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 4);
-      CYCLE_MODELS.sessao_4_etapas.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }));
-      CYCLE_MODELS.maturacao.blocks = generateBlocksForCareer(career.id, this.state.user.daily_hours_preset || 3).slice(0, 3);
+      CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(career.id, hours, mode);
+      CYCLE_MODELS.ebbinghaus.blocks = generateBlocksForCareer(career.id, hours, mode).slice(0, 4);
+      CYCLE_MODELS.sessao_4_etapas.blocks = generateBlocksForCareer(career.id, hours, mode).slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }));
+      CYCLE_MODELS.maturacao.blocks = generateBlocksForCareer(career.id, hours, mode).slice(0, 3);
       
       // Resetar ponteiro de bloco ativo para 0
       Object.keys(this.state.cycle_models_state).forEach(k => {
@@ -448,17 +526,42 @@ class LocalV2Database {
       });
       this.save();
     }
-    return { user: this.state.user, cycle: this.getCycleModels() };
+    return { user: this.getUser(), cycle: this.getCycleModels() };
   }
 
-  generateCustomCycle(dailyHours = 3, careerId = null) {
+  setOrderingMode(mode = 'strategic_weight') {
+    this.state.user.ordering_mode = mode;
+    const hours = this.state.user.daily_hours_preset || 3;
+    const careerId = this.state.user.career_id || 'atrfb';
+
+    CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(careerId, hours, mode);
+    CYCLE_MODELS.ebbinghaus.blocks = generateBlocksForCareer(careerId, hours, mode).slice(0, 4);
+    this.save();
+    return this.getCycleModels();
+  }
+
+  setExamHorizon(targetDate) {
+    if (targetDate) {
+      this.state.user.target_exam_date = targetDate;
+      this.save();
+    }
+    return this.getExamHorizonInfo();
+  }
+
+  generateCustomCycle(dailyHours = 3, careerId = null, orderingMode = null, targetExamDate = null) {
     const targetCareer = careerId || this.state.user.career_id || 'atrfb';
     const hours = Math.max(1, Math.min(8, parseInt(dailyHours, 10) || 3));
+    const mode = orderingMode || this.state.user.ordering_mode || 'strategic_weight';
     
     this.state.user.daily_hours_preset = hours;
     this.state.user.daily_goal_minutes = hours * 60;
+    this.state.user.career_id = targetCareer;
+    this.state.user.ordering_mode = mode;
+    if (targetExamDate) {
+      this.state.user.target_exam_date = targetExamDate;
+    }
 
-    const newBlocks = generateBlocksForCareer(targetCareer, hours);
+    const newBlocks = generateBlocksForCareer(targetCareer, hours, mode);
     CYCLE_MODELS.meirelles.blocks = newBlocks;
     CYCLE_MODELS.ebbinghaus.blocks = newBlocks.slice(0, 4);
     CYCLE_MODELS.sessao_4_etapas.blocks = newBlocks.slice(0, 3).map(b => ({ ...b, duration_minutes: 120 }));
@@ -470,11 +573,19 @@ class LocalV2Database {
       daily_goal_minutes: hours * 60,
       career: CAREERS_CATALOG[targetCareer],
       blocks: newBlocks,
+      horizon: this.getExamHorizonInfo(),
       cycle: this.getCycleModels()
     };
   }
 
-  updateUser(updates) { this.state.user = { ...this.state.user, ...updates }; this.save(); return this.state.user; }
+  updateUser(updates) { 
+    this.state.user = { ...this.state.user, ...updates }; 
+    if (updates.daily_hours_preset) {
+      this.state.user.daily_goal_minutes = updates.daily_hours_preset * 60;
+    }
+    this.save(); 
+    return this.getUser(); 
+  }
 
   // Materiais & Grifos
   getMaterials() { return this.state.materials; }
@@ -560,14 +671,17 @@ class LocalV2Database {
   getCycleModels() {
     const userCareer = this.state.user.career_id || 'atrfb';
     const hours = this.state.user.daily_hours_preset || 3;
+    const mode = this.state.user.ordering_mode || 'strategic_weight';
 
-    // Assegurar blocos alinhados com a carreira ativa
-    CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(userCareer, hours);
+    // Assegurar blocos alinhados com a carreira ativa e ordenação selecionada
+    CYCLE_MODELS.meirelles.blocks = generateBlocksForCareer(userCareer, hours, mode);
 
     return {
       active_model_id: this.state.active_cycle_model_id,
       active_career_id: userCareer,
       daily_hours: hours,
+      ordering_mode: mode,
+      horizon: this.getExamHorizonInfo(),
       models: Object.values(CYCLE_MODELS).map(m => {
         const modelState = this.state.cycle_models_state[m.id] || { current_block_index: 0, total_completed_blocks: 0 };
         return {

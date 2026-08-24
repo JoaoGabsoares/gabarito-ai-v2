@@ -108,11 +108,27 @@ export const api = {
     });
     return res.json();
   },
-  generateCycle: async (dailyHours: number, careerId?: string): Promise<{ daily_hours: number; daily_goal_minutes: number; career: any; blocks: any[]; cycle: CycleModelsResponse }> => {
+  generateCycle: async (dailyHours: number, careerId?: string, orderingMode?: string, targetExamDate?: string): Promise<{ daily_hours: number; daily_goal_minutes: number; career: any; blocks: any[]; horizon: any; cycle: CycleModelsResponse }> => {
     const res = await fetch(`${BASE}/estrategia/gerar-ciclo`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dailyHours, careerId })
+      body: JSON.stringify({ dailyHours, careerId, orderingMode, targetExamDate })
+    });
+    return res.json();
+  },
+  setExamHorizon: async (targetDate: string): Promise<any> => {
+    const res = await fetch(`${BASE}/estrategia/configurar-horizonte`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetDate })
+    });
+    return res.json();
+  },
+  setOrderingMode: async (orderingMode: 'strategic_weight' | 'interleaved'): Promise<CycleModelsResponse> => {
+    const res = await fetch(`${BASE}/estrategia/ordenacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderingMode })
     });
     return res.json();
   },

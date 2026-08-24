@@ -3,17 +3,19 @@
     "name": "Concurseiro",
     "career_id": "atrfb",
     "target_exam": "🏛️ Receita Federal do Brasil (ATRFB)",
-    "daily_goal_minutes": 240,
+    "daily_goal_minutes": 180,
     "streak_days": 1,
-    "total_xp": 145,
+    "total_xp": 180,
     "theme": "dark",
-    "daily_hours_preset": 4
+    "daily_hours_preset": 3,
+    "ordering_mode": "interleaved",
+    "target_exam_date": "2027-03-15"
   },
   "active_cycle_model_id": "meirelles",
   "cycle_models_state": {
     "meirelles": {
       "current_block_index": 0,
-      "total_completed_blocks": 4
+      "total_completed_blocks": 5
     },
     "ebbinghaus": {
       "current_block_index": 0,
@@ -142,6 +144,13 @@
       "chosen_option": "E",
       "is_correct": false,
       "answered_at": "2026-08-24T15:18:44.491Z"
+    },
+    {
+      "id": "1787585785828",
+      "question_id": 101,
+      "chosen_option": "E",
+      "is_correct": false,
+      "answered_at": "2026-08-24T15:36:25.828Z"
     }
   ],
   "error_notebook": [

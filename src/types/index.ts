@@ -27,12 +27,26 @@ export interface CareerItem {
   subjects: CareerSubject[];
 }
 
+export interface ExamHorizonInfo {
+  examDate: string;
+  daysRemaining: number;
+  totalAvailableHours: number;
+  estimatedCycleLoops: number;
+  dailyHours: number;
+  orderingMode: 'strategic_weight' | 'interleaved';
+  totalSubjects: number;
+  singleCycleHours: number;
+}
+
 export interface UserProfile {
   name: string;
   career_id: string;
   target_exam: string;
   daily_goal_minutes: number;
   daily_hours_preset?: number;
+  target_exam_date?: string;
+  ordering_mode?: 'strategic_weight' | 'interleaved';
+  horizon?: ExamHorizonInfo;
   streak_days: number;
   total_xp: number;
   theme: 'dark' | 'light';
@@ -99,6 +113,7 @@ export interface CycleBlock {
   duration_minutes: number;
   focus: string;
   color: string;
+  wave?: number;
   theory_minutes?: number;
   questions_count?: number;
   review_minutes?: number;
@@ -139,6 +154,8 @@ export interface CycleModelsResponse {
   active_model_id: string;
   active_career_id?: string;
   daily_hours?: number;
+  ordering_mode?: 'strategic_weight' | 'interleaved';
+  horizon?: ExamHorizonInfo;
   models: CycleModelItem[];
   scheduled_reviews: ScheduledReviewItem[];
 }
