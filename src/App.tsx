@@ -1,4 +1,7 @@
 import React, { useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { PillarType } from './types';
 import { useStudyStore } from './store/useStudyStore';
 import { DesktopTitlebar } from './components/DesktopTitlebar';
@@ -24,7 +27,29 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     fetchUser();
-  }, []);
+
+    // Integração Nativa Capacitor (Android APK)
+    if (Capacitor.isNativePlatform()) {
+      // 1. Configurar Status Bar do Android
+      StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light }).catch(() => {});
+      StatusBar.setBackgroundColor({ color: isDark ? '#0F1117' : '#FFFFFF' }).catch(() => {});
+
+      // 2. Hardware Back Button no Android
+      const backListener = CapApp.addListener('backButton', ({ canGoBack }) => {
+        if (currentPillar !== 'workspace') {
+          setCurrentPillar('workspace');
+        } else if (canGoBack) {
+          window.history.back();
+        } else {
+          CapApp.exitApp();
+        }
+      });
+
+      return () => {
+        backListener.then(handle => handle.remove()).catch(() => {});
+      };
+    }
+  }, [currentPillar, isDark]);
 
   return (
     <div className={`flex flex-col h-full w-full overflow-hidden ${isDark ? 'dark' : ''} bg-[var(--notion-bg)] text-[var(--notion-text)]`}>

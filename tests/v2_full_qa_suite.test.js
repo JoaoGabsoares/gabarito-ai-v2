@@ -559,6 +559,37 @@ startxref
     assert.ok(dataQ.questions.length > 0, 'Deve ter questões disponíveis no banco');
   });
 
+  // ==============================================================
+  // MÓDULO 9: MOBILE APK (CAPACITOR) & SUPABASE NUVEM
+  // ==============================================================
+  console.log('\n--- 📱 MÓDULO 9: MOBILE APK (CAPACITOR) & SUPABASE-READY ---');
+
+  test('9.1. Integridade do Projeto Mobile Capacitor & Configuração', () => {
+    const configPath = path.join(__dirname, '..', 'capacitor.config.ts');
+    assert.ok(fs.existsSync(configPath), 'capacitor.config.ts deve existir');
+    const content = fs.readFileSync(configPath, 'utf8');
+    assert.ok(content.includes('br.com.gabaritoai.app'), 'App ID deve estar configurado');
+    assert.ok(content.includes('dist'), 'webDir deve apontar para dist');
+  });
+
+  test('9.2. Existência e Integridade do Esquema SQL Supabase-Ready', () => {
+    const schemaPath = path.join(__dirname, '..', 'server', 'data', 'supabase_schema.sql');
+    assert.ok(fs.existsSync(schemaPath), 'supabase_schema.sql deve existir');
+    const sql = fs.readFileSync(schemaPath, 'utf8');
+    assert.ok(sql.includes('CREATE TABLE IF NOT EXISTS public.profiles'), 'Deve conter tabela profiles');
+    assert.ok(sql.includes('CREATE TABLE IF NOT EXISTS public.gold_standards'), 'Deve conter tabela gold_standards');
+    assert.ok(sql.includes('ROW LEVEL SECURITY'), 'Deve conter políticas de segurança RLS');
+  });
+
+  test('9.3. Integridade da Pasta Nativa Android e Assets Sincronizados', () => {
+    const androidDir = path.join(__dirname, '..', 'android');
+    assert.ok(fs.existsSync(androidDir), 'Pasta nativa android deve existir');
+    const androidManifest = path.join(androidDir, 'app', 'src', 'main', 'AndroidManifest.xml');
+    assert.ok(fs.existsSync(androidManifest), 'AndroidManifest.xml deve existir');
+    const publicHtml = path.join(androidDir, 'app', 'src', 'main', 'assets', 'public', 'index.html');
+    assert.ok(fs.existsSync(publicHtml), 'Assets compilados devem estar sincronizados na pasta Android');
+  });
+
   console.log('\n╔═══════════════════════════════════════════════════════════════════╗');
   console.log(`║ 🎉 AUDITORIA CONCLUÍDA: ${passedTests}/${totalTests} TESTES APROVADOS COM SUCESSO!         ║`);
   console.log('╚═══════════════════════════════════════════════════════════════════╝\n');
