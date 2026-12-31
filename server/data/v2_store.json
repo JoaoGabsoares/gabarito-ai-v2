@@ -1,21 +1,21 @@
 {
   "user": {
-    "name": "Concurseiro",
-    "career_id": "atrfb",
-    "target_exam": "🏛️ Receita Federal do Brasil (ATRFB)",
-    "daily_goal_minutes": 180,
+    "name": "Candidato BACEN",
+    "career_id": "bacen_2027",
+    "target_exam": "🏛️ BACEN 2027 — Auditor (Perfil 3: Inteligência de Dados)",
+    "daily_goal_minutes": 270,
+    "daily_hours_preset": 4.5,
+    "target_exam_date": "2027-04-11",
+    "ordering_mode": "strategic_weight",
     "streak_days": 1,
-    "total_xp": 945,
-    "theme": "dark",
-    "daily_hours_preset": 3,
-    "ordering_mode": "interleaved",
-    "target_exam_date": "2027-03-15"
+    "total_xp": 0,
+    "theme": "dark"
   },
   "active_cycle_model_id": "meirelles",
   "cycle_models_state": {
     "meirelles": {
       "current_block_index": 0,
-      "total_completed_blocks": 14
+      "total_completed_blocks": 0
     },
     "ebbinghaus": {
       "current_block_index": 0,
@@ -27,7 +27,7 @@
     },
     "sessao_4_etapas": {
       "current_block_index": 0,
-      "current_stage": 2,
+      "current_stage": 1,
       "total_completed_sessions": 0
     },
     "maturacao": {
@@ -36,2704 +36,1399 @@
       "total_completed_blocks": 0
     }
   },
+  "bacen_plan": {
+    "routine_mode": "modo_janeiro",
+    "score_blueprint": {
+      "total_max": 140,
+      "target_rj_discursivas": 75,
+      "vacancies_rj": "5 vagas (3 AC, 1 PcD, 1 PPP) + CR",
+      "exam_date": "2027-04-11",
+      "stages": [
+        {
+          "label": "Objetiva · Módulo I (Gerais)",
+          "format": "30 questões (A–E)",
+          "points": 30,
+          "pct": "21,4%",
+          "cutoff": "Mín. 15 acertos (50%)"
+        },
+        {
+          "label": "Objetiva · Módulo II (Específicos)",
+          "format": "60 questões (A–E)",
+          "points": 60,
+          "pct": "42,9%",
+          "cutoff": "Mín. 30 acertos (50%)"
+        },
+        {
+          "label": "Discursiva (Só Específicos)",
+          "format": "2 questões × 30 linhas",
+          "points": 40,
+          "pct": "28,6%",
+          "cutoff": "Mín. 10 pts em CADA"
+        },
+        {
+          "label": "Avaliação de Títulos",
+          "format": "Pós (5) + Exp. (5)",
+          "points": 10,
+          "pct": "7,1%",
+          "cutoff": "Classificatório"
+        }
+      ]
+    },
+    "routines": {
+      "modo_janeiro": {
+        "id": "modo_janeiro",
+        "name": "Modo 1 — Janeiro (Sem Jiu-Jitsu)",
+        "period": "06/01 a 31/01/2027",
+        "dailyHours": 4.5,
+        "summary": "4h30 líquidas seg–sex (05:00–06:30 + 18:00–20:00 + 21:30–22:30). Pausa fixa às 20:50 (esposa + jantar) e descanso mínimo de 6h.",
+        "weekly_grid": [
+          {
+            "day": "Segunda",
+            "morning": "B4 — Estatística (do zero)",
+            "night1": "B6 — ML (conceitos, treino/teste, pré-proc.)",
+            "night2": "Português FGV (teoria curta + questões)"
+          },
+          {
+            "day": "Terça",
+            "morning": "B1 — SQL & Modelagem (ER/Dim + JOINs)",
+            "night1": "B3 — Eng. de Dados (ETL/ELT, arquiteturas)",
+            "night2": "Legislação & Ética (Lei 8.112 + Ética)"
+          },
+          {
+            "day": "Quarta",
+            "morning": "B4 — Estatística (do zero)",
+            "night1": "B6 — ML (métricas, overfitting, validação)",
+            "night2": "Português FGV (questões comentadas)"
+          },
+          {
+            "day": "Quinta",
+            "morning": "B1 — SQL & Arquitetura (Subqueries, DW, Lake)",
+            "night1": "B2 — Python/Pandas (questões FGV + lacunas)",
+            "night2": "Inglês FGV (1 texto + 4–5 questões)"
+          },
+          {
+            "day": "Sexta",
+            "morning": "B4 — Estatística (revisão + bateria FGV)",
+            "night1": "B7 — Governança / LGPD (ou reforço B1/B6)",
+            "night2": "RLM FGV (questões)"
+          },
+          {
+            "day": "Sábado",
+            "morning": "08:00–12:00: Núcleo Duro (2h B4 + 2h B1/B6)",
+            "night1": "14:00–17:30: Específicos Apoio + Português",
+            "night2": "Livre / Descanso"
+          },
+          {
+            "day": "Domingo",
+            "morning": "08:00–12:00: Diagnóstico / Bateria FGV",
+            "night1": "14:00–17:30: Correção + Caderno de Erros",
+            "night2": "Organizar semana"
+          }
+        ]
+      },
+      "modo_fev_abr": {
+        "id": "modo_fev_abr",
+        "name": "Modo 2 — Fev a Abr (Com Jiu-Jitsu Ter/Qui)",
+        "period": "01/02 a 10/04/2027",
+        "dailyHours": 4,
+        "summary": "Bloco 05:00–06:30 sagrado todo dia útil. Seg/Qua/Sex rotina noturna cheia; Ter/Qui Jiu-Jitsu 20:00–21:30 preservando sono. Deslocamento metrô = Anki + Inglês + LGPD.",
+        "weekly_grid": [
+          {
+            "day": "Segunda",
+            "morning": "B4 — Econometria / Causal / EVT",
+            "night1": "B6 — LLMs, RAG, Agentes & MLOps",
+            "night2": "Português FGV (questões)"
+          },
+          {
+            "day": "Terça",
+            "morning": "B1 — Lakehouse, Data Mesh, SQL Window",
+            "night1": "Metrô: Anki + Inglês / LGPD",
+            "night2": "🥋 Jiu-Jitsu 20:00–21:30 (sem sacrificar sono)"
+          },
+          {
+            "day": "Quarta",
+            "morning": "B4 — Séries Temporais / Sobrevivência",
+            "night1": "B3 — Spark, Kafka, Airflow, Cloud",
+            "night2": "Português FGV / Discursiva"
+          },
+          {
+            "day": "Quinta",
+            "morning": "B1 / B5 — DAX, KPIs & Auditoria SQL",
+            "night1": "Metrô: Anki + Caderno de Erros",
+            "night2": "🥋 Jiu-Jitsu 20:00–21:30 (sem sacrificar sono)"
+          },
+          {
+            "day": "Sexta",
+            "morning": "B6 — Revisão Erros ML / SHAP / Drift",
+            "night1": "B7 / B8 — DAMA, LGPD & Decisão Pública",
+            "night2": "Legislação / RLM FGV"
+          },
+          {
+            "day": "Sábado",
+            "morning": "08:00–12:00: Compensação Núcleo Duro + Provas FGV",
+            "night1": "14:00–17:30: 1 Discursiva manuscrita (30 linhas, 1h30)",
+            "night2": "Livre / Família"
+          },
+          {
+            "day": "Domingo",
+            "morning": "08:00–13:00: Simulado Completo FGV (90q)",
+            "night1": "14:00–17:30: Caderno de Erros + Flashcards",
+            "night2": "Ajuste de rota"
+          }
+        ]
+      }
+    },
+    "sprints": [
+      {
+        "id": "sprint_1",
+        "number": 1,
+        "title": "Base Cirúrgica I",
+        "period": "06/01 – 19/01 (2 sem.)",
+        "phase": "Fase 1: Base Cirúrgica 80/20",
+        "rhythm": "Modo Janeiro (4h30/dia)",
+        "focus": "B1: Modelagem ER/Dimensional, SQL até JOIN/Subquery. B4: Descritiva, Probabilidade, Bayes, Distribuições. B6: Supervisionado/Não-superv., pré-proc., métricas. Gerais: Português FGV + Lei 8.112 e Ética.",
+        "deliverable": "Resolver cvm2024_p7_tarde.pdf como diagnóstico inicial + abrir Caderno de Erros FGV.",
+        "targetPdfs": [
+          "cvm2024_p7_tarde.pdf"
+        ],
+        "status": "em_andamento"
+      },
+      {
+        "id": "sprint_2",
+        "number": 2,
+        "title": "Base Cirúrgica II",
+        "period": "20/01 – 02/02 (2 sem.)",
+        "phase": "Fase 1: Base Cirúrgica 80/20",
+        "rhythm": "Modo Janeiro (4h30/dia)",
+        "focus": "B1: DW, Data Lake, Lakehouse, Data Mesh, NoSQL, ACID, CTE e Window Functions. B3: ETL/ELT, Airflow, Kafka, Spark, Parquet. B4: Testes de hipóteses, p-valor, IC, Regressão Linear/Logística. B6: Ensembles, clustering, PCA, Data Leakage. Gerais: Leis 8.429 e 12.846.",
+        "deliverable": "Fechar 100% da Legislação/Ética + pagar GRU da inscrição (prazo 05/02).",
+        "targetPdfs": [
+          "cvm2024_p7_manha.pdf"
+        ],
+        "status": "planejada"
+      },
+      {
+        "id": "sprint_3",
+        "number": 3,
+        "title": "Diferenciais do Bacen + Discursivas",
+        "period": "03/02 – 16/02 (2 sem.)",
+        "phase": "Fase 2: Aprofundamento + Discursiva",
+        "rhythm": "Modo Fev–Abr (Volta Jiu-Jitsu)",
+        "focus": "B4: Séries Temporais (ARIMA), Painel, Sobrevivência (Kaplan-Meier/Cox), Inferência Causal (DiD/PSM/RDD), Valores Extremos (GEV/Pareto). B6: Deep Learning, LLMs, RAG, Agentes, MLOps/Drift/SHAP. B5: Power BI/DAX. B7: DAMA-DMBOK, LGPD, ISO 27001, IA Resp.",
+        "deliverable": "2 Discursivas manuscritas (30 linhas, caneta, 1h30) nos moldes TJ-RJ 2026 CD e IA.",
+        "targetPdfs": [
+          "tjrj2026_cd.pdf",
+          "tjrj2026_ia.pdf"
+        ],
+        "status": "planejada"
+      },
+      {
+        "id": "sprint_4",
+        "number": 4,
+        "title": "Fechamento do Edital",
+        "period": "17/02 – 02/03 (2 sem.)",
+        "phase": "Fase 2: Aprofundamento + Discursiva",
+        "rhythm": "Modo Fev–Abr (c/ Jiu-Jitsu)",
+        "focus": "B2: Python/Pandas/Sklearn, Git/Docker/K8s + poda cirúrgica em R (pipes/dplyr). B3: Observabilidade, DataOps, Cloud/Serverless. B8: Pesquisa Operacional, Multicritério, Políticas Públicas, Projetos. Gerais: RLM + Inglês técnico.",
+        "deliverable": "Resolver tjrj2026_cd.pdf e tjrj2026_ia.pdf na íntegra + 2 Discursivas (Lakehouse/Mesh e Inferência Causal).",
+        "targetPdfs": [
+          "tjrj2026_cd.pdf",
+          "tjrj2026_ia.pdf"
+        ],
+        "status": "planejada"
+      },
+      {
+        "id": "sprint_5",
+        "number": 5,
+        "title": "Bateria FGV + Discursiva",
+        "period": "03/03 – 16/03 (2 sem.)",
+        "phase": "Fase 2: Aprofundamento + Discursiva",
+        "rhythm": "Modo Fev–Abr (c/ Jiu-Jitsu)",
+        "focus": "70% prática FGV + 30% revisão cirúrgica dos tópicos < 70% de acerto no Caderno de Erros. Reforço pesado em Português FGV (20 q/sem).",
+        "deliverable": "Resolver mpees2026_cd.pdf e algo2026_cd.pdf na íntegra + 2 Discursivas (Modelagem/SQL e caso SFN/Pix).",
+        "targetPdfs": [
+          "mpees2026_cd.pdf",
+          "algo2026_cd.pdf"
+        ],
+        "status": "planejada"
+      },
+      {
+        "id": "sprint_6",
+        "number": 6,
+        "title": "Simulação Real de Guerra",
+        "period": "17/03 – 30/03 (2 sem.)",
+        "phase": "Fase 3: Reta Final & Simulados",
+        "rhythm": "Modo Fev–Abr (c/ Jiu-Jitsu)",
+        "focus": "Ataque exclusivo aos gargalos do Caderno de Erros + revisão de Inglês/RLM + epe2024_cd.pdf.",
+        "deliverable": "2 Simulados Completos (9h no domingo): 5h manhã (90q) + 4h tarde (2 discursivas de 30 linhas).",
+        "targetPdfs": [
+          "epe2024_cd.pdf"
+        ],
+        "status": "planejada"
+      },
+      {
+        "id": "sprint_7",
+        "number": 7,
+        "title": "Reta Final & Polimento",
+        "period": "31/03 – 10/04 (10 dias)",
+        "phase": "Fase 3: Reta Final & Simulados",
+        "rhythm": "Zero matéria nova · Descanso 09–10/04",
+        "focus": "Revisão de alta precisão: fórmulas estatísticas/métricas, SQL/DAX, artigos-chave (8.112/8.429/12.846/LGPD), dimensões DAMA, parâmetros RAG/ML.",
+        "deliverable": "1 Simulado Final (técnica de 2 passagens na objetiva) → 11/04: Dia D!",
+        "targetPdfs": [],
+        "status": "planejada"
+      }
+    ],
+    "stats_ladder": [
+      {
+        "id": "step_1",
+        "title": "Degrau 1 · Sprint 1 (06/01 – 19/01)",
+        "subtitle": "Fundamentos do Zero: Descritiva, Probabilidade & Distribuições",
+        "items": [
+          {
+            "id": "s1_1",
+            "label": "Estatística descritiva (média, mediana, variância, desvio-padrão, quartis, boxplot, correlação)",
+            "done": false
+          },
+          {
+            "id": "s1_2",
+            "label": "Probabilidade básica, condicional e Teorema de Bayes (cenários de fraude/risco)",
+            "done": false
+          },
+          {
+            "id": "s1_3",
+            "label": "Variáveis aleatórias e distribuições (Binomial, Poisson e Normal)",
+            "done": false
+          }
+        ]
+      },
+      {
+        "id": "step_2",
+        "title": "Degrau 2 · Sprint 2 (20/01 – 02/02)",
+        "subtitle": "Inferência & Regressão Linear",
+        "items": [
+          {
+            "id": "s2_1",
+            "label": "Amostragem, Teorema Central do Limite (TCL) e Intervalo de Confiança",
+            "done": false
+          },
+          {
+            "id": "s2_2",
+            "label": "Testes de hipóteses (p-valor, Erro Tipo I/II, poder, t, z, qui-quadrado, ANOVA)",
+            "done": false
+          },
+          {
+            "id": "s2_3",
+            "label": "Regressão linear simples/múltipla (MQO, R², VIF/multicolinearidade, heterocedasticidade)",
+            "done": false
+          }
+        ]
+      },
+      {
+        "id": "step_3",
+        "title": "Degrau 3 · Sprint 3 (03/02 – 16/02)",
+        "subtitle": "Econometria, Causalidade & Diferenciais BACEN",
+        "items": [
+          {
+            "id": "s3_1",
+            "label": "Regressão logística e interpretação de odds ratio / saída estatística",
+            "done": false
+          },
+          {
+            "id": "s3_2",
+            "label": "Séries temporais (estacionariedade, ACF/PACF, ARIMA) e Dados em Painel",
+            "done": false
+          },
+          {
+            "id": "s3_3",
+            "label": "Inferência causal (DiD, PSM, RDD), Sobrevivência (Kaplan-Meier/Cox) e Valores Extremos (GEV/Pareto)",
+            "done": false
+          }
+        ]
+      }
+    ],
+    "admin_checklist": [
+      {
+        "id": "adm_1",
+        "date": "04/01/2027",
+        "label": "Abrir inscrição no site da FGV (verificar isenção entre 04 e 06/01)",
+        "done": false
+      },
+      {
+        "id": "adm_2",
+        "date": "06/01/2027",
+        "label": "Adquirir curso pós-edital do Gran (Inteligência de Dados) e iniciar Sprint 1",
+        "done": false
+      },
+      {
+        "id": "adm_3",
+        "date": "Até 04/02/2027",
+        "label": "Conferir homologação da inscrição + separar diplomas/declarações de Títulos (até 10 pts)",
+        "done": false
+      },
+      {
+        "id": "adm_4",
+        "date": "Até 05/02/2027",
+        "label": "Efetuar pagamento da GRU da taxa de inscrição (R$ 100,00)",
+        "done": false
+      }
+    ]
+  },
   "scheduled_reviews": [],
   "materials": [
     {
       "id": 1,
-      "title": "500 Questoes Portugues FGV Receita Federal",
-      "subject": "Língua Portuguesa",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/500_Questoes_Portugues_FGV_Receita_Federal.pdf",
-      "fileName": "500_Questoes_Portugues_FGV_Receita_Federal.pdf",
-      "fileSize": 2961248,
-      "totalPages": 45,
+      "title": "Edital Oficial nº 01/2026 — Auditor BACEN (Perfil 3)",
+      "subject": "Edital & Estratégia",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/edital/edital_auditor_bacen_2026.pdf",
+      "fileName": "edital_auditor_bacen_2026.pdf",
+      "fileSize": 765179,
+      "totalPages": 58,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T16:13:13.966Z"
+      "lastStudiedAt": "2026-12-31T01:30:58.452Z"
     },
     {
       "id": 2,
-      "title": "Aula 01 Direito Tributario FGV",
-      "subject": "Direito Tributário",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/Aula_01_Direito_Tributario_FGV.pdf",
-      "fileName": "Aula_01_Direito_Tributario_FGV.pdf",
-      "fileSize": 3241907,
-      "totalPages": 45,
+      "title": "CVM 2024 — Ciência de Dados (Tarde · Diagnóstico Sprint 1)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/cvm2024_p7_tarde.pdf",
+      "fileName": "cvm2024_p7_tarde.pdf",
+      "fileSize": 1324445,
+      "totalPages": 24,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T13:21:42.486Z"
+      "lastStudiedAt": "2026-12-31T01:30:58.453Z"
     },
     {
       "id": 3,
-      "title": "Caderno Questoes Portugues FGV",
-      "subject": "Língua Portuguesa",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/conteudo_pdfs_estudo/Caderno_Questoes_Portugues_FGV.pdf",
-      "fileName": "Caderno_Questoes_Portugues_FGV.pdf",
-      "fileSize": 1666248,
-      "totalPages": 45,
+      "title": "CVM 2024 — Ciência de Dados (Manhã + Discursiva)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/cvm2024_p7_manha.pdf",
+      "fileName": "cvm2024_p7_manha.pdf",
+      "fileSize": 1251179,
+      "totalPages": 22,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T13:21:42.487Z"
+      "lastStudiedAt": "2026-12-31T01:30:58.453Z"
     },
     {
       "id": 4,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787586273397_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586273397_direito_tributario_aula01.pdf",
-      "totalPages": 1,
+      "title": "TJ-RJ 2026 — Cientista de Dados (Obj + Discursiva)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/tjrj2026_cd.pdf",
+      "fileName": "tjrj2026_cd.pdf",
+      "fileSize": 600794,
+      "totalPages": 20,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T15:44:34.032Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": []
+      "lastStudiedAt": "2026-12-31T01:30:58.454Z"
     },
     {
       "id": 5,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787586307189_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586307189_direito_tributario_aula01.pdf",
-      "totalPages": 1,
+      "title": "TJ-RJ 2026 — Analista de IA (Obj + Discursiva)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/tjrj2026_ia.pdf",
+      "fileName": "tjrj2026_ia.pdf",
+      "fileSize": 606012,
+      "totalPages": 20,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T15:45:07.198Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": []
+      "lastStudiedAt": "2026-12-31T01:30:58.454Z"
     },
     {
       "id": 6,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787586369732_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586369732_direito_tributario_aula01.pdf",
-      "totalPages": 1,
+      "title": "MPE-ES 2026 — Cientista de Dados e BI (Obj + Disc.)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/mpees2026_cd.pdf",
+      "fileName": "mpees2026_cd.pdf",
+      "fileSize": 1318678,
+      "totalPages": 28,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T15:46:10.117Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
+      "lastStudiedAt": "2026-12-31T01:30:58.453Z"
     },
     {
       "id": 7,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787586425149_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586425149_direito_tributario_aula01.pdf",
-      "totalPages": 1,
+      "title": "AL-GO 2026 — Analista de Ciência de Dados (Obj + Disc.)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/algo2026_cd.pdf",
+      "fileName": "algo2026_cd.pdf",
+      "fileSize": 683779,
+      "totalPages": 22,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T15:47:05.558Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
+      "lastStudiedAt": "2026-12-31T01:30:58.453Z"
     },
     {
       "id": 8,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787586753998_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787586753998_direito_tributario_aula01.pdf",
-      "totalPages": 1,
+      "title": "EPE 2024 — Ciência de Dados (Objetiva FGV)",
+      "subject": "Simulados FGV · Dados",
+      "relativePath": "conteudo_pdfs_estudo/bacen_2027/provas_fgv/epe2024_cd.pdf",
+      "fileName": "epe2024_cd.pdf",
+      "fileSize": 709413,
+      "totalPages": 18,
       "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T15:52:34.333Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787587409846_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787587409846_direito_tributario_aula01.pdf",
-      "totalPages": 1,
-      "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T16:03:30.302Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787587764300_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787587764300_direito_tributario_aula01.pdf",
-      "totalPages": 1,
-      "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T16:09:24.319Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787587796987_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787587796987_direito_tributario_aula01.pdf",
-      "totalPages": 1,
-      "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T16:09:57.005Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "title": "direito tributario aula01",
-      "subject": "Direito Tributário",
-      "fileName": "1787588014367_direito_tributario_aula01.pdf",
-      "filePath": "/home/joao/Área de trabalho/GABARITO_AI_V2/server/data/uploads/1787588014367_direito_tributario_aula01.pdf",
-      "totalPages": 1,
-      "currentPage": 1,
-      "lastStudiedAt": "2026-08-24T16:13:34.376Z",
-      "ai_knowledge": {
-        "subject": "Direito Tributário",
-        "title": "direito tributario aula01",
-        "summary": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.",
-        "topics": [
-          {
-            "title": "Estrutura Normativa de Direito Tributário",
-            "description": "Fundamentação legal e regras gerais da matéria aplicadas à prova."
-          },
-          {
-            "title": "Exceções e Casos Práticos",
-            "description": "Hipóteses especiais e prazos cobrados recorrentemente."
-          },
-          {
-            "title": "Jurisprudência Relevante & Súmulas",
-            "description": "Entendimento pacificado dos Tribunais Superiores."
-          }
-        ],
-        "banca_traps": [
-          {
-            "topic": "Interpretação Literal vs Teleológica",
-            "trap_description": "A banca costuma trocar termos restritivos como \"exclusivamente\" por \"preferencialmente\".",
-            "tip": "Foque nos prazos e nas ressalvas expressas no texto da lei."
-          },
-          {
-            "topic": "Competências e Atribuições",
-            "trap_description": "Atribuir competência privativa a outro ente federativo ou órgão.",
-            "tip": "Memorize o rol taxativo de competências constitucionais."
-          }
-        ],
-        "legal_references": [
-          "Constituição Federal art. 150",
-          "Código Tributário Nacional art. 97"
-        ],
-        "flashcards": [
-          {
-            "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-            "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-            "legal_ref": "CF/88"
-          },
-          {
-            "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-            "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-            "legal_ref": "Legislação Aplicável"
-          },
-          {
-            "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-            "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-            "legal_ref": "Súmula Vinculante"
-          }
-        ],
-        "questions": [
-          {
-            "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
-            "options": [
-              {
-                "id": "A",
-                "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-              },
-              {
-                "id": "B",
-                "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-              },
-              {
-                "id": "C",
-                "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-              },
-              {
-                "id": "D",
-                "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-              },
-              {
-                "id": "E",
-                "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-            "difficulty": "Média"
-          },
-          {
-            "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
-            "options": [
-              {
-                "id": "A",
-                "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-              },
-              {
-                "id": "B",
-                "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-              },
-              {
-                "id": "C",
-                "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-              },
-              {
-                "id": "D",
-                "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-              },
-              {
-                "id": "E",
-                "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-              }
-            ],
-            "correct_answer": "A",
-            "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-            "difficulty": "Média"
-          }
-        ],
-        "is_online": false
-      },
-      "chunks": [
-        {
-          "id": "chunk_0",
-          "page": 1,
-          "text": "Apostila abordando conceitos teóricos fundamentais de Direito Tributário, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora."
-        }
-      ]
+      "lastStudiedAt": "2026-12-31T01:30:58.453Z"
     }
   ],
   "highlights": [],
   "questions": [
     {
       "id": 1,
-      "subject": "Direito Tributário",
-      "topic": "Princípio da Anterioridade e Legalidade",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "topic": "Teorema de Bayes (Fraude/Risco)",
       "banca": "FGV",
-      "year": 2024,
-      "statement": "Sobre as limitações constitucionais ao poder de tributar, assinale a afirmativa correta quanto ao Princípio da Anterioridade Nonagesimal:",
+      "year": 2026,
+      "statement": "Em um sistema de monitoramento Pix, 1% das transações são fraudulentas. Um detector acerta 90% das fraudes reais (sensibilidade) e gera falso alarme em 5% das transações legítimas. Se uma transação gerou alerta, a probabilidade aproximada de ela ser realmente fraude é:",
       "options": [
-        "Aplica-se à fixação da base de cálculo do IPTU e do IPVA.",
-        "Não se aplica ao IPI, que se sujeita apenas à anterioridade de exercício.",
-        "Aplica-se às contribuições para a seguridade social, exigíveis após noventa dias da publicação da lei.",
-        "Aplica-se à redução ou extinção de tributos de forma obrigatória.",
-        "Não admite qualquer exceção expressa no texto constitucional."
+        "15,4%",
+        "50,0%",
+        "90,0%",
+        "95,0%",
+        "8,6%"
       ],
-      "correct_answer": "C",
-      "explanation": "Conforme art. 195, § 6º da CF/88, as contribuições sociais para a seguridade social submetem-se exclusivamente à anterioridade nonagesimal (noventena)."
+      "correct_answer": "A",
+      "explanation": "P(F|+) = (0,01 × 0,90) / (0,01 × 0,90 + 0,99 × 0,05) = 0,009 / (0,009 + 0,0495) = 0,009 / 0,0585 ≈ 15,38%. Clássica pegadinha da FGV (confundir sensibilidade 90% com precisão)."
     },
     {
       "id": 2,
-      "subject": "Direito Constitucional",
-      "topic": "Controle Concentrado de Constitucionalidade",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "topic": "Testes de Hipóteses & p-valor",
       "banca": "FGV",
-      "year": 2024,
-      "statement": "No âmbito do Supremo Tribunal Federal, a Ação Direta de Inconstitucionalidade (ADI):",
+      "year": 2026,
+      "statement": "Ao testar se uma nova regra de crédito reduziu a inadimplência (H0: diferença = 0), o analista obteve p-valor = 0,03 ao nível de significância α = 5%. A interpretação tecnicamente correta é:",
       "options": [
-        "Pode ser proposta por qualquer cidadão no pleno gozo de seus direitos políticos.",
-        "Produz decisão com eficácia erga omnes e efeito vinculante relativamente aos demais órgãos do Poder Judiciário e à administração pública.",
-        "Admite a intervenção de terceiros sob a forma de litisconsórcio passivo necessário.",
-        "Não admite modulação temporal de efeitos sob nenhum fundamento.",
-        "Pode ter como objeto ato normativo já expressamente revogado antes da propositura."
+        "Há 3% de probabilidade de que a hipótese nula H0 seja verdadeira.",
+        "Há 97% de probabilidade de que a nova regra tenha causado a redução.",
+        "Se H0 fosse verdadeira, a probabilidade de observar uma estatística tão ou mais extrema que a amostral seria de 3%, levando à rejeição de H0.",
+        "O erro Tipo II ocorreu com probabilidade exata de 3%.",
+        "Deve-se aceitar H0 porque p-valor é menor que 0,05."
       ],
-      "correct_answer": "B",
-      "explanation": "Conforme art. 102, § 2º da CF/88, as decisões definitivas de mérito em ADI possuem eficácia contra todos (erga omnes) e efeito vinculante."
+      "correct_answer": "C",
+      "explanation": "O p-valor NÃO é P(H0 verdadeira). Ele mede a probabilidade de observar os dados obtidos (ou mais extremos) supondo H0 verdadeira. Como 0,03 < 0,05, rejeita-se H0."
     },
     {
       "id": 3,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "topic": "Regressão Linear & Pressupostos",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "Um modelo MQO apresenta R² = 0,94, estatística F altamente significativa, porém coeficientes individuais com erros-padrão elevados e VIF = 18 para duas variáveis explicativas. Esse diagnóstico evidencia:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "Heterocedasticidade severa que enviesa diretamente os estimadores MQO.",
+        "Multicolinearidade forte, inflando a variância dos estimadores individuais sem enviesar as previsões.",
+        "Autocorrelação de primeira ordem nos resíduos (Durbin-Watson = 2).",
+        "Erro de especificação por omissão de termo quadrático.",
+        "Que o modelo deve ter o intercepto removido imediatamente."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 4
+      "correct_answer": "B",
+      "explanation": "VIF > 10 aliado a R² alto e testes t individuais fracos é assinatura clássica de multicolinearidade. Os estimadores continuam não enviesados, mas com variância inflada."
     },
     {
       "id": 4,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "topic": "Inferência Causal (DiD / EVT / Sobrevivência)",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "statement": "Para estimar o impacto causal de uma resolução do Banco Central comparando bancos afetados (tratamento) e não afetados (controle) antes e depois da norma via Diferenças-em-Diferenças (DiD), a premissa identificadora fundamental é:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Que ambos os grupos tenham exatamente a mesma média de inadimplência antes da intervenção.",
+        "Tendências paralelas: na ausência da intervenção, os dois grupos seguiriam trajetórias médias paralelas.",
+        "A alocação aleatória obrigatória dos bancos entre os grupos.",
+        "Que a série temporal de controle seja obrigatoriamente estacionária em variância.",
+        "Utilização exclusiva de distribuição de Pareto Generalizada (EVT)."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 4
+      "correct_answer": "B",
+      "explanation": "O DiD permite níveis iniciais diferentes (eliminados pelo efeito fixo de grupo), mas exige que, sem o choque regulatório, tratados e controles evoluiriam de forma paralela."
     },
     {
       "id": 5,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "topic": "SQL Window Functions",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Em um banco PostgreSQL, qual função de janela atribui a mesma posição a valores empatados e NÃO deixa lacunas (pulos) na numeração subsequente (ex.: 1, 1, 2, 3)?",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "ROW_NUMBER()",
+        "RANK()",
+        "DENSE_RANK()",
+        "NTILE(4)",
+        "PERCENT_RANK()"
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 5
+      "correct_answer": "C",
+      "explanation": "DENSE_RANK() mantém empates com o mesmo número sem pular (1, 1, 2). RANK() pula (1, 1, 3). ROW_NUMBER() numera sequencialmente sem empates (1, 2, 3)."
     },
     {
       "id": 6,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "topic": "Modelagem Dimensional & SCD",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "No desenho de um Data Warehouse de supervisão bancária, é necessário preservar todo o histórico de mudanças de classificação de risco de uma instituição financeira ao longo dos anos. Deve-se aplicar:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "SCD Tipo 0 (atributo fixo sem atualização).",
+        "SCD Tipo 1 (sobrescrita direta do atributo antigo).",
+        "SCD Tipo 2 (criação de novo registro com chave substituta e datas de vigência).",
+        "SCD Tipo 3 (manutenção apenas de uma coluna com o valor imediatamente anterior).",
+        "Snowflake exclusivamente sem tabela fato."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 5
+      "correct_answer": "C",
+      "explanation": "SCD Tipo 2 preserva histórico completo inserindo nova linha com surrogate key, data_inicio, data_fim e flag_ativo — essencial em trilhas de auditoria."
     },
     {
       "id": 7,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "topic": "DW vs Data Lake vs Lakehouse vs Data Mesh",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Sobre arquiteturas modernas de dados, assinale a afirmação correta:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "O Data Lakehouse combina armazenamento de objetos de baixo custo com camada de metadados aberta (Delta/Iceberg) que oferece transações ACID e governança sobre dados estruturados e não estruturados.",
+        "O Data Warehouse tradicional utiliza schema-on-read para armazenar vídeos e áudios brutos com baixo custo.",
+        "O Data Mesh exige centralização total de todos os pipelines em uma única equipe monolítica de TI.",
+        "O teorema CAP afirma que um sistema distribuído sempre garante Consistência, Disponibilidade e Tolerância a Partição simultaneamente.",
+        "Bancos NoSQL orientados a grafos são sempre mais eficientes que colunares para agregações analíticas OLAP em bilhões de linhas."
       ],
       "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 6
+      "explanation": "O Lakehouse une o baixo custo/flexibilidade do Data Lake à confiabilidade ACID e desempenho SQL do DW. Data Mesh é descentralizado por domínios."
     },
     {
       "id": 8,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "topic": "Data Leakage & Pré-processamento",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "statement": "Um cientista de dados aplicou StandardScaler e SMOTE no dataset inteiro ANTES de chamar train_test_split() e obteve AUC = 0,98 na validação. Em produção, o modelo degradou severamente. A causa provável é:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Underfitting causado por excesso de regularização L1 (Lasso).",
+        "Data leakage (vazamento de dados) porque estatísticas e amostras sintéticas do conjunto de teste contaminaram o treino.",
+        "Uso incorreto de regressão logística para problema de regressão contínua.",
+        "Eliminação do termo de viés (bias) em redes neurais profundas.",
+        "Conceito de drift sem nenhuma relação com pré-processamento."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 6
+      "correct_answer": "B",
+      "explanation": "Ajustar scalers, imputadores ou oversampling (SMOTE) antes da divisão treino/teste vaza informações do teste para o treino, inflando artificialmente a métrica."
     },
     {
       "id": 9,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "topic": "RAG (Chunking, Reranking & Grounding)",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Em uma aplicação RAG para consulta de resoluções do CMN, o sistema frequentemente perde contexto na fronteira dos parágrafos e traz trechos irrelevantes na posição intermediária do prompt. A dupla de ajustes mais indicada é:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "Aumentar chunk_size para 20.000 tokens com overlap zero e aumentar top-k para 30.",
+        "Aplicar chunking semântico com overlap adequado (10–20%), busca híbrida e reranking antes de reduzir top-k.",
+        "Remover todos os embeddings vetoriais e treinar o LLM do zero toda semana.",
+        "Desativar o system prompt para reduzir o consumo de memória GPU.",
+        "Aumentar a temperatura (temperature = 1.8) para melhorar a fidelidade factual."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 7
+      "correct_answer": "B",
+      "explanation": "Overlap evita corte abrupto de artigos; busca híbrida + reranking melhora a precisão dos trechos recuperados, reduzindo top-k e mitigando \"lost in the middle\"."
     },
     {
       "id": 10,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "topic": "MLOps, Drift & Explicabilidade",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "statement": "Um modelo de risco de crédito em produção manteve a distribuição das variáveis de entrada X inalterada, mas a relação P(Y|X) mudou após um choque macroeconômico súbito. Esse fenômeno é classificado como:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Data Drift (covariate shift).",
+        "Concept Drift.",
+        "Data Leakage.",
+        "Multicolinearidade perfeita.",
+        "Overfitting de hiperparâmetro k no k-means."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 7
+      "correct_answer": "B",
+      "explanation": "Data Drift muda P(X) (distribuição das features). Concept Drift muda P(Y|X) (o próprio significado/relação entre entrada e alvo)."
     },
     {
       "id": 11,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B3 · Engenharia, Integração & Processamento de Dados",
+      "topic": "Apache Spark & Parquet",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "No Apache Spark, qual característica permite que o otimizador Catalyst reorganize e combine transformações (como filter e select) antes de disparar o processamento distribuído?",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "Eager evaluation com escrita síncrona em disco a cada passo.",
+        "Lazy evaluation (avaliação preguiçosa) sobre DAGs, disparada apenas por actions como count() ou write().",
+        "Shuffle obrigatório em todas as operações de map().",
+        "Uso exclusivo do formato JSON não compactado.",
+        "Armazenamento orientado a linhas no HDFS sem cache."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 8
+      "correct_answer": "B",
+      "explanation": "No Spark, transformations são lazy (apenas montam o plano lógico/DAG). Só uma action dispara a execução, permitindo predicate pushdown e menos shuffle."
     },
     {
       "id": 12,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "subject": "B3 · Engenharia, Integração & Processamento de Dados",
+      "topic": "Apache Airflow & Kafka",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "Uma DAG do Apache Airflow reprocessou o dia 10/01 após uma falha de rede e duplicou linhas no Data Lakehouse. A propriedade de engenharia de dados que evita esse problema em reexecuções é:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Acoplamento forte entre produtores e consumidores.",
+        "Idempotência das tarefas (reexecutar a mesma janela produz exatamente o mesmo estado final).",
+        "Aumento do número de consumer groups no Kafka acima do número de partições.",
+        "Desativação de logs e retries.",
+        "Conversão obrigatória de ELT para processamento manual."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 8
+      "correct_answer": "B",
+      "explanation": "Tarefas idempotentes (ex.: overwrite de partição diária ou MERGE por chave primária) garantem segurança em backfills e retries no Airflow."
     },
     {
       "id": 13,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B7 · Governança (DAMA), Qualidade, LGPD & IA Responsável",
+      "topic": "LGPD no Setor Público",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "À luz da LGPD (Lei nº 13.709/2018), no tratamento de dados pessoais por órgãos públicos (como o Banco Central) para execução de políticas públicas e competências legais:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "O consentimento expresso e assinado do titular é indispensável em 100% dos casos.",
+        "Dispensa-se o consentimento quando o tratamento for necessário para execução de políticas públicas ou obrigação legal, mantendo-se transparência e finalidade.",
+        "Dados anonimizados continuam integralmente submetidos à LGPD em qualquer situação.",
+        "Dados pseudonimizados perdem a proteção da lei mesmo que o controlador detenha a chave de reidentificação.",
+        "Não existe direito à revisão de decisões automatizadas no texto legal."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 9
+      "correct_answer": "B",
+      "explanation": "Arts. 7º, III e 23 da LGPD dispensam consentimento para execução de políticas públicas e obrigação legal. Atenção: anonimizado sai da lei; pseudonimizado CONTINUA dado pessoal."
     },
     {
       "id": 14,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "subject": "B7 · Governança (DAMA), Qualidade, LGPD & IA Responsável",
+      "topic": "DAMA-DMBOK Papéis de Governança",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "No framework DAMA-DMBOK, o papel responsável pela execução operacional da qualidade, curadoria do dicionário de dados e resolução diária de inconsistências nos metadados é o:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Data Owner (Proprietário dos Dados).",
+        "Data Steward (Curador de Dados).",
+        "Product Owner de Infraestrutura.",
+        "Scrum Master.",
+        "Encarregado de Manutenção de Hardware."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 9
+      "correct_answer": "B",
+      "explanation": "Data Owner tem responsabilidade executiva e decisão de acesso/negócio. Data Steward atua na curadoria operacional diária da qualidade e dos metadados."
     },
     {
       "id": 15,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "Língua Portuguesa (FGV)",
+      "topic": "Reescrita & Semântica FGV",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Em \"Ainda que os modelos sejam precisos, a governança é indispensável\", a substituição do conectivo sublinhado que PRESERVA o sentido concessivo e a correção gramatical é:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "Porquanto os modelos sejam precisos...",
+        "Conquanto os modelos sejam precisos...",
+        "Desde que os modelos são precisos...",
+        "Posto que os modelos sejam imprecisos...",
+        "Por conseguinte os modelos sejam precisos..."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 10
+      "correct_answer": "B",
+      "explanation": "\"Conquanto\" é conjunção subordinativa concessiva (equivalente a \"ainda que\", \"embora\"), regendo o verbo no subjuntivo. \"Porquanto\" tem valor causal/explicativo."
     },
     {
       "id": 16,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "Língua Portuguesa (FGV)",
+      "topic": "Morfologia Aplicada (Valor do SE / QUE)",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "statement": "Assinale a alternativa em que a palavra \"como\" expressa valor semântico de CONFORMIDADE (e não de causa ou comparação):",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Como choveu muito, a auditoria presencial foi adiada.",
+        "O algoritmo respondeu tão rápido como o servidor antigo.",
+        "Conforme os registros foram auditados, como determina a resolução vigente.",
+        "Ela atua como especialista em séries temporais.",
+        "Como não havia dados rotulados, usou-se clustering."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 10
+      "correct_answer": "C",
+      "explanation": "Em \"como determina a resolução vigente\", \"como\" equivale a \"conforme\" / \"segundo\" (conformativa). Nas opções A e E tem valor causal; em B, comparativo."
     },
     {
       "id": 17,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "Legislação & Ética (Leis 8.112, 8.429, 12.846)",
+      "topic": "Improbidade Administrativa (Lei 8.429/92 atualizada)",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Após as alterações promovidas pela Lei nº 14.230/2021 na Lei de Improbidade Administrativa (Lei nº 8.429/1992), a configuração de ato de improbidade administrativa exige:",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "Culpa grave ou dolo eventual em qualquer modalidade.",
+        "Apenas culpa simples nos atos que causam prejuízo ao erário.",
+        "Exclusivamente dolo (vontade livre e consciente de alcançar o resultado ilícito), extinguindo a modalidade culposa.",
+        "Mera ilegalidade formal sem comprovação de intenção.",
+        "Autorização prévia do Conselho Monetário Nacional."
       ],
-      "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 11
+      "correct_answer": "C",
+      "explanation": "A Lei 14.230/2021 extinguiu a improbidade culposa: todas as modalidades (arts. 9º, 10 e 11) exigem dolo específico."
     },
     {
       "id": 18,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "subject": "Legislação & Ética (Leis 8.112, 8.429, 12.846)",
+      "topic": "Lei Anticorrupção (Lei 12.846/13)",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "Sobre a responsabilização de pessoas jurídicas prevista na Lei Anticorrupção (Lei nº 12.846/2013), assinale a afirmativa correta:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "É subjetiva, dependendo da comprovação de dolo dos sócios majoritários.",
+        "É objetiva nos âmbitos administrativo e civil, independentemente de culpa ou dolo da pessoa jurídica.",
+        "A celebração de acordo de leniência extingue integralmente a obrigação de reparar o dano.",
+        "Aplica-se apenas a sociedades de economia mista federais.",
+        "Isenta a pessoa jurídica da multa caso os dirigentes sejam demitidos."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 11
+      "correct_answer": "B",
+      "explanation": "A Lei 12.846/2013 estabelece responsabilidade OBJETIVA administrativa e civil das pessoas jurídicas. O acordo de leniência NÃO exime da reparação integral do dano."
     },
     {
       "id": 19,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
+      "subject": "B2 · Programação & Eng. de Software (Python, Git, Docker)",
+      "topic": "Python / Pandas",
+      "banca": "FGV",
       "year": 2026,
-      "statement": "Considerando os conceitos e normas de Direito Tributário abordados no documento \"direito tributario aula01\", assinale a alternativa CORRETA:",
+      "statement": "Em um DataFrame Pandas chamado df com colunas [\"banco\", \"valor\"], qual comando retorna a soma de \"valor\" por \"banco\" ordenando do maior para o menor?",
       "options": [
-        {
-          "id": "A",
-          "text": "A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa."
-        },
-        {
-          "id": "B",
-          "text": "É permitida a inovação discricionária do agente público sem respaldo na lei instituidora."
-        },
-        {
-          "id": "C",
-          "text": "Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção."
-        },
-        {
-          "id": "D",
-          "text": "A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita."
-        },
-        {
-          "id": "E",
-          "text": "Não há incidência de controle de legalidade sobre os atos normativos decorrentes."
-        }
+        "df.groupby(\"banco\")[\"valor\"].sum().sort_values(ascending=False)",
+        "df.sort(\"banco\").groupby(\"valor\").count()",
+        "df.loc[\"banco\", \"valor\"].mean()",
+        "df.merge(\"banco\", how=\"sum\")",
+        "df.fillna(\"banco\").sum()"
       ],
       "correct_answer": "A",
-      "explanation": "A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.",
-      "difficulty": "Média",
-      "material_id": 12
+      "explanation": "groupby(\"banco\")[\"valor\"].sum() agrega por banco e .sort_values(ascending=False) ordena decrescente."
     },
     {
       "id": 20,
-      "subject": "Direito Tributário",
-      "banca": "FGV (IA ConcursaAI)",
-      "year": 2026,
-      "statement": "A respeito das pegadinhas clássicas da banca examinadora sobre o tema de \"direito tributario aula01\", assinale a orientação adequada:",
+      "subject": "B2 · Programação & Eng. de Software (Python, Git, Docker)",
+      "topic": "Docker vs Máquina Virtual & Git",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "Em relação à conteinerização com Docker comparada a máquinas virtuais tradicionais (VMs), é correto afirmar que:",
       "options": [
-        {
-          "id": "A",
-          "text": "Deve-se atentar às exceções expressas que afastam a incidência da regra geral."
-        },
-        {
-          "id": "B",
-          "text": "As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição."
-        },
-        {
-          "id": "C",
-          "text": "Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto."
-        },
-        {
-          "id": "D",
-          "text": "A interpretação analógica é admitida para criar obrigações restritivas de direitos."
-        },
-        {
-          "id": "E",
-          "text": "Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade."
-        }
+        "Cada contêiner executa seu próprio kernel de sistema operacional completo via hipervisor.",
+        "Contêineres compartilham o kernel do sistema operacional hospedeiro, sendo mais leves e de inicialização mais rápida que VMs.",
+        "Não é possível versionar a definição de uma imagem Docker em repositórios Git.",
+        "O comando git merge apaga permanentemente o histórico de todos os commits anteriores.",
+        "Kubernetes não oferece suporte a escalonamento automático de contêineres."
       ],
-      "correct_answer": "A",
-      "explanation": "Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.",
-      "difficulty": "Média",
-      "material_id": 12
-    }
-  ],
-  "answers": [
-    {
-      "id": "1787577749343",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T13:22:29.343Z"
-    },
-    {
-      "id": "1787578004031",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T13:26:44.031Z"
-    },
-    {
-      "id": "1787578103161",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T13:28:23.161Z"
-    },
-    {
-      "id": "1787584225612",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:10:25.612Z"
-    },
-    {
-      "id": "1787584724491",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:18:44.491Z"
-    },
-    {
-      "id": "1787585785828",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:36:25.828Z"
-    },
-    {
-      "id": "1787586255348",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:44:15.348Z"
-    },
-    {
-      "id": "1787586289389",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:44:49.389Z"
-    },
-    {
-      "id": "1787586353546",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:45:53.546Z"
-    },
-    {
-      "id": "1787586407140",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:46:47.140Z"
-    },
-    {
-      "id": "1787586727207",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T15:52:07.207Z"
-    },
-    {
-      "id": "1787587397148",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T16:03:17.148Z"
-    },
-    {
-      "id": "1787587754182",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T16:09:14.182Z"
-    },
-    {
-      "id": "1787587787826",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T16:09:47.826Z"
-    },
-    {
-      "id": "1787588004382",
-      "question_id": 101,
-      "chosen_option": "E",
-      "is_correct": false,
-      "answered_at": "2026-08-24T16:13:24.382Z"
-    }
-  ],
-  "error_notebook": [
-    {
-      "id": "1787577749344",
-      "question_id": 101,
-      "subject": "Direito Constitucional",
-      "statement": "A ADI não admite intervenção de terceiros.",
-      "chosen_option": "E",
       "correct_answer": "B",
-      "explanation": "Conforme art. 7º da Lei 9.868/99.",
-      "status": "revisar",
-      "repetitions": 0,
-      "next_review_at": "2026-08-25T13:22:29.344Z"
+      "explanation": "Contêineres isolam processos em user-space compartilhando o kernel do host, o que os torna muito mais leves e rápidos que VMs."
+    },
+    {
+      "id": 21,
+      "subject": "B5 · Análise, BI & Visualização (Power BI, DAX, KPIs)",
+      "topic": "Power BI & DAX (Medidas vs Colunas Calculadas)",
+      "banca": "FGV",
+      "year": 2026,
+      "statement": "No Power BI com linguagem DAX, qual é a principal diferença entre uma Medida e uma Coluna Calculada?",
+      "options": [
+        "A Medida é materializada em memória linha a linha durante o carregamento e consome RAM fixa.",
+        "A Coluna Calculada responde dinamicamente apenas aos filtros aplicados pelo usuário nos visuais.",
+        "A Medida é avaliada em tempo de consulta conforme o contexto de filtro do visual, economizando memória; a Coluna Calculada é calculada linha a linha no refresh.",
+        "A função CALCULATE não pode modificar contextos de filtro em medidas DAX.",
+        "Medidas não podem ser exibidas em cartões ou gráficos de barras."
+      ],
+      "correct_answer": "C",
+      "explanation": "Colunas calculadas consomem memória RAM/disco (avaliadas no contexto de linha no refresh). Medidas avaliam dinamicamente no contexto de filtro da consulta."
+    },
+    {
+      "id": 22,
+      "subject": "B8 · Inteligência de Decisão & Setor Público",
+      "topic": "Eficácia vs Eficiência vs Efetividade",
+      "banca": "FGV",
+      "year": 2025,
+      "statement": "Um programa do setor público atingiu 100% da meta de fiscalizações planejadas com 20% menos custo orçamentário, porém não reduziu a taxa de fraudes financeiras na sociedade. Segundo a gestão pública, o programa apresentou:",
+      "options": [
+        "Alta efetividade e baixa eficiência.",
+        "Alta eficácia e alta eficiência, mas baixa efetividade.",
+        "Baixa eficácia e alta efetividade.",
+        "Apenas efetividade operacional.",
+        "Nenhuma das três dimensões."
+      ],
+      "correct_answer": "B",
+      "explanation": "Eficácia = atingir a meta (100% fiscalizações). Eficiência = otimizar recursos (-20% custo). Efetividade = impacto real na sociedade (não reduziu fraudes)."
+    },
+    {
+      "id": 23,
+      "subject": "Língua Inglesa Técnica (FGV)",
+      "topic": "Compreensão de Texto Econômico/IA",
+      "banca": "FGV",
+      "year": 2026,
+      "statement": "Read the excerpt: \"Central banks must balance the efficiency gains of AI-driven supervision against the opacity of black-box models, ensuring accountability remains anchored in human oversight.\" According to the text, human oversight is required to:",
+      "options": [
+        "Replace all statistical models with manual spreadsheets.",
+        "Guarantee accountability despite the lack of transparency in opaque AI models.",
+        "Eliminate efficiency gains in financial supervision.",
+        "Conceal model decisions from regulated institutions.",
+        "Accelerate the deployment of unverified black-box systems."
+      ],
+      "correct_answer": "B",
+      "explanation": "O trecho afirma que a supervisão humana (\"human oversight\") é necessária para manter a responsabilização (\"accountability\") diante da opacidade dos modelos caixa-preta."
+    },
+    {
+      "id": 24,
+      "subject": "Raciocínio Lógico-Matemático (RLM)",
+      "topic": "Equivalência & Negação Lógica",
+      "banca": "FGV",
+      "year": 2026,
+      "statement": "A negação lógica correta da proposição \"Se o modelo apresenta data leakage, então a métrica de teste está inflada\" é:",
+      "options": [
+        "Se o modelo não apresenta data leakage, então a métrica de teste não está inflada.",
+        "O modelo apresenta data leakage e a métrica de teste NÃO está inflada.",
+        "O modelo não apresenta data leakage ou a métrica de teste está inflada.",
+        "Se a métrica de teste não está inflada, então o modelo não apresenta data leakage.",
+        "O modelo não apresenta data leakage e a métrica de teste não está inflada."
+      ],
+      "correct_answer": "B",
+      "explanation": "Regra do MANÉ: negação de \"P → Q\" é \"P ∧ ¬Q\" (Mantém a primeira E Nega a segunda)."
     }
   ],
+  "answers": [],
+  "error_notebook": [],
   "flashcards": [
     {
-      "id": "1787586274032prjn",
-      "material_id": 4,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b4_1",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Fórmula do Teorema de Bayes",
+      "back": "P(A|B) = [P(B|A) · P(A)] / P(B). Essencial para fraude/risco quando a taxa base P(A) é muito baixa.",
+      "legal_ref": "B4 · Probabilidade",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:44:34.032Z",
-      "created_at": "2026-08-24T15:44:34.032Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586274032n3d6",
-      "material_id": 4,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b4_2",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "O que é (e o que NÃO é) o p-valor?",
+      "back": "É a probabilidade de observar um resultado tão ou mais extremo supondo H0 verdadeira. NÃO é P(H0 verdadeira).",
+      "legal_ref": "B4 · Inferência",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:44:34.032Z",
-      "created_at": "2026-08-24T15:44:34.032Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "178758627403233ru",
-      "material_id": 4,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b4_3",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Diferença entre Erro Tipo I (α) e Erro Tipo II (β)",
+      "back": "Tipo I (α): rejeitar H0 sendo verdadeira (falso positivo). Tipo II (β): não rejeitar H0 sendo falsa (falso negativo). Poder = 1 − β.",
+      "legal_ref": "B4 · Testes de Hipóteses",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:44:34.032Z",
-      "created_at": "2026-08-24T15:44:34.032Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586307198brab",
-      "material_id": 5,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b4_4",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Multicolinearidade (VIF > 10): qual o efeito no MQO?",
+      "back": "NÃO enviesa os coeficientes nem as previsões, mas INFLA os erros-padrão (t baixo com R² alto e F significativo).",
+      "legal_ref": "B4 · Econometria",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:45:07.198Z",
-      "created_at": "2026-08-24T15:45:07.198Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586307198mh1h",
-      "material_id": 5,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b4_5",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Heterocedasticidade vs Autocorrelação nos resíduos",
+      "back": "Heterocedasticidade: variância não constante (corrigida com erros robustos White). Autocorrelação: resíduos correlacionados no tempo (Durbin-Watson / Newey-West).",
+      "legal_ref": "B4 · Econometria",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:45:07.198Z",
-      "created_at": "2026-08-24T15:45:07.198Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586307198xe8m",
-      "material_id": 5,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b4_6",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Premissa central do DiD (Diferenças-em-Diferenças)",
+      "back": "Tendências Paralelas (sem o tratamento, tratado e controle evoluiriam na mesma inclinação). Permite níveis iniciais distintos.",
+      "legal_ref": "B4 · Inferência Causal",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:45:07.198Z",
-      "created_at": "2026-08-24T15:45:07.198Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586370117bp3l",
-      "material_id": 6,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b4_7",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "PSM vs RDD na inferência causal",
+      "back": "PSM: pareia tratados e controles por escore de propensão (observáveis + suporte comum). RDD: explora descontinuidade em um cutoff/limiar regulatório (LATE).",
+      "legal_ref": "B4 · Inferência Causal",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:46:10.117Z",
-      "created_at": "2026-08-24T15:46:10.117Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586370117g241",
-      "material_id": 6,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b4_8",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Kaplan-Meier vs Modelo de Cox (Sobrevivência)",
+      "back": "Kaplan-Meier: estimador não paramétrico da curva de sobrevivência com dados censurados. Cox: semiparamétrico de riscos proporcionais com covariáveis.",
+      "legal_ref": "B4 · Sobrevivência",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:46:10.117Z",
-      "created_at": "2026-08-24T15:46:10.117Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586370117rj8w",
-      "material_id": 6,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b4_9",
+      "subject": "B4 · Probabilidade, Estatística & Econometria",
+      "front": "Teoria de Valores Extremos (EVT): GEV vs GPD (POT)",
+      "back": "GEV (Blocos Máximos): modela máximos por período (Gumbel/Fréchet/Weibull). GPD/Pareto (POT — Peaks Over Threshold): modela excessos acima de um limiar.",
+      "legal_ref": "B4 · Valores Extremos (Bacen!)",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:46:10.117Z",
-      "created_at": "2026-08-24T15:46:10.117Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586425558z62h",
-      "material_id": 7,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b1_1",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "front": "ROW_NUMBER() vs RANK() vs DENSE_RANK()",
+      "back": "ROW_NUMBER: 1,2,3 (sem empate). RANK: 1,1,3 (pula). DENSE_RANK: 1,1,2 (não pula).",
+      "legal_ref": "B1 · SQL Window Functions",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:47:05.558Z",
-      "created_at": "2026-08-24T15:47:05.558Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "17875864255589pt2",
-      "material_id": 7,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b1_2",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "front": "Star Schema vs Snowflake Schema",
+      "back": "Star: dimensões desnormalizadas (menos JOINs, consulta mais rápida). Snowflake: dimensões normalizadas (menos redundância, mais JOINs).",
+      "legal_ref": "B1 · Modelagem Dimensional",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:47:05.558Z",
-      "created_at": "2026-08-24T15:47:05.558Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586425558ojo2",
-      "material_id": 7,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b1_3",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "front": "SCD Tipo 1 vs Tipo 2 vs Tipo 3",
+      "back": "Tipo 1: sobrescreve (sem histórico). Tipo 2: nova linha + vigência (histórico total). Tipo 3: coluna \"valor anterior\" (1 mudança).",
+      "legal_ref": "B1 · DW / Auditoria",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:47:05.558Z",
-      "created_at": "2026-08-24T15:47:05.558Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586754333od51",
-      "material_id": 8,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b1_4",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "front": "Data Lake vs Data Lakehouse vs Data Mesh",
+      "back": "Lake: schema-on-read bruto. Lakehouse: Lake + metadados ACID (Delta/Iceberg). Mesh: arquitetura descentralizada por domínios (\"dados como produto\").",
+      "legal_ref": "B1 · Arquitetura Moderna",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:52:34.334Z",
-      "created_at": "2026-08-24T15:52:34.334Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586754334boy1",
-      "material_id": 8,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b1_5",
+      "subject": "B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)",
+      "front": "Teorema CAP (Bancos Distribuídos)",
+      "back": "Diante de partição de rede (P), o sistema escolhe entre Consistência (CP) ou Disponibilidade (AP). Nunca os 3 juntos durante partição.",
+      "legal_ref": "B1 · NoSQL & Distribuídos",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:52:34.334Z",
-      "created_at": "2026-08-24T15:52:34.334Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787586754334poye",
-      "material_id": 8,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b6_1",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "front": "Por que usar PR-AUC em vez de ROC-AUC em fraudes?",
+      "back": "Sob classes muito desbalanceadas (< 1%), ROC-AUC fica otimista pelo excesso de Verdadeiros Negativos. PR-AUC foca em Precision e Recall da classe rara.",
+      "legal_ref": "B6 · Métricas",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T15:52:34.334Z",
-      "created_at": "2026-08-24T15:52:34.334Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587410302l7yn",
-      "material_id": 9,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b6_2",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "front": "Onde aplicar StandardScaler e SMOTE para evitar Data Leakage?",
+      "back": "EXCLUSIVAMENTE dentro do conjunto de treino (em cada fold da validação cruzada via Pipeline). Jamais no dataset inteiro antes do split.",
+      "legal_ref": "B6 · Validação",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:03:30.302Z",
-      "created_at": "2026-08-24T16:03:30.302Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "17875874103020rn1",
-      "material_id": 9,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b6_3",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "front": "Componentes essenciais de um RAG sem alucinação",
+      "back": "Chunking semântico (300–800 tokens) + overlap (10–20%) + busca híbrida (BM25 + vetorial) + reranking + top-k enxuto + grounding/citações + metadados.",
+      "legal_ref": "B6 · IA Generativa",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:03:30.302Z",
-      "created_at": "2026-08-24T16:03:30.302Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587410302o9hp",
-      "material_id": 9,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b6_4",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "front": "Data Drift vs Concept Drift",
+      "back": "Data Drift (covariate shift): muda distribuição P(X). Concept Drift: muda a relação P(Y|X) entre features e alvo.",
+      "legal_ref": "B6 · MLOps",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:03:30.303Z",
-      "created_at": "2026-08-24T16:03:30.303Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587764320vlz7",
-      "material_id": 10,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b6_5",
+      "subject": "B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)",
+      "front": "SHAP vs LIME (Explicabilidade)",
+      "back": "SHAP: valores de Shapley (teoria dos jogos), aditivo, consistente, local e global. LIME: modelo substituto linear local, mais instável.",
+      "legal_ref": "B6 · XAI",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:24.320Z",
-      "created_at": "2026-08-24T16:09:24.320Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587764320hu21",
-      "material_id": 10,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b3_1",
+      "subject": "B3 · Engenharia, Integração & Processamento de Dados",
+      "front": "Apache Spark: o que é lazy evaluation e por que ajuda?",
+      "back": "Transformações só montam o DAG; a execução ocorre apenas em uma action (count/write). Permite otimização Catalyst, predicate pushdown e menos shuffle.",
+      "legal_ref": "B3 · Big Data",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:24.320Z",
-      "created_at": "2026-08-24T16:09:24.320Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587764320n8go",
-      "material_id": 10,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b3_2",
+      "subject": "B3 · Engenharia, Integração & Processamento de Dados",
+      "front": "O que garante reexecução segura no Airflow?",
+      "back": "DAGs e tarefas idempotentes (ex.: overwrite por partição ou MERGE/upsert em vez de append simples).",
+      "legal_ref": "B3 · Orquestração",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:24.320Z",
-      "created_at": "2026-08-24T16:09:24.320Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787587797005jp7u",
-      "material_id": 11,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b3_3",
+      "subject": "B3 · Engenharia, Integração & Processamento de Dados",
+      "front": "Por que Parquet é melhor que CSV para Analytics?",
+      "back": "Formato colunar, compressão superior, preservação de tipos/esquema e leitura apenas das colunas necessárias (projection pushdown).",
+      "legal_ref": "B3 · Armazenamento",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:57.005Z",
-      "created_at": "2026-08-24T16:09:57.005Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "17875877970050e10",
-      "material_id": 11,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_b5_1",
+      "subject": "B5 · Análise, BI & Visualização (Power BI, DAX, KPIs)",
+      "front": "CALCULATE no DAX (Power BI)",
+      "back": "Função mais poderosa do DAX: avalia uma expressão em um contexto de filtro modificado (adicionando, substituindo ou removendo filtros).",
+      "legal_ref": "B5 · DAX",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:57.005Z",
-      "created_at": "2026-08-24T16:09:57.005Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "178758779700537s6",
-      "material_id": 11,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_b7_1",
+      "subject": "B7 · Governança (DAMA), Qualidade, LGPD & IA Responsável",
+      "front": "Data Owner vs Data Steward (DAMA-DMBOK)",
+      "back": "Owner: executivo/negócio, responde por políticas e acessos. Steward: operacional, cuida da qualidade diária, catálogo e metadados.",
+      "legal_ref": "B7 · DAMA-DMBOK",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:09:57.005Z",
-      "created_at": "2026-08-24T16:09:57.005Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787588014376esij",
-      "material_id": 12,
-      "subject": "Direito Tributário",
-      "front": "Qual é o princípio orientador basilar abordado em \"direito tributario aula01\"?",
-      "back": "O princípio da legalidade estrita e vinculação às normas regulamentares.",
-      "legal_ref": "CF/88",
+      "id": "fc_b7_2",
+      "subject": "B7 · Governança (DAMA), Qualidade, LGPD & IA Responsável",
+      "front": "LGPD: Anonimização vs Pseudonimização",
+      "back": "Anonimização: irreversível (sai do escopo da LGPD). Pseudonimização: reversível com informação adicional separada (CONTINUA sendo dado pessoal).",
+      "legal_ref": "B7 · LGPD art. 12 / art. 13",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:13:34.376Z",
-      "created_at": "2026-08-24T16:13:34.376Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "1787588014376u7i9",
-      "material_id": 12,
-      "subject": "Direito Tributário",
-      "front": "Quais são as principais exceções destacadas na doutrina sobre este tema?",
-      "back": "As hipóteses expressas de urgência, relevância e mitigação por lei complementar.",
-      "legal_ref": "Legislação Aplicável",
+      "id": "fc_g4_1",
+      "subject": "Legislação & Ética (Leis 8.112, 8.429, 12.846)",
+      "front": "Lei 8.429/92 após Lei 14.230/21: existe improbidade culposa?",
+      "back": "NÃO! Todas as modalidades de improbidade (arts. 9º, 10 e 11) exigem exclusivamente DOLO específico.",
+      "legal_ref": "Lei 8.429/92",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:13:34.376Z",
-      "created_at": "2026-08-24T16:13:34.376Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     },
     {
-      "id": "17875880143767vaf",
-      "material_id": 12,
-      "subject": "Direito Tributário",
-      "front": "Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?",
-      "back": "Aplica-se a eficácia plena e imediata com observância do devido processo legal.",
-      "legal_ref": "Súmula Vinculante",
+      "id": "fc_g4_2",
+      "subject": "Legislação & Ética (Leis 8.112, 8.429, 12.846)",
+      "front": "Natureza da responsabilidade na Lei 12.846/13 (Anticorrupção)",
+      "back": "Responsabilidade OBJETIVA administrativa e civil da pessoa jurídica (independe de culpa/dolo). Leniência não exime reparação integral do dano.",
+      "legal_ref": "Lei 12.846/13",
       "repetitions": 0,
       "interval": 1,
-      "next_review_at": "2026-08-25T16:13:34.377Z",
-      "created_at": "2026-08-24T16:13:34.377Z"
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
+    },
+    {
+      "id": "fc_g1_1",
+      "subject": "Língua Portuguesa (FGV)",
+      "front": "Conjunções FGV: \"conquanto\" vs \"porquanto\"",
+      "back": "Conquanto = concessão (= embora, ainda que, + subjuntivo). Porquanto = causa/explicação (= porque, já que).",
+      "legal_ref": "G1 · Português FGV",
+      "repetitions": 0,
+      "interval": 1,
+      "next_review_at": "2026-12-31T01:30:58.455Z",
+      "created_at": "2026-12-31T01:30:58.455Z"
     }
   ],
   "study_logs": [],
   "gold_standard_essays": [
     {
-      "id": "gold_atrfb_1",
-      "career_id": "atrfb",
-      "theme_id": "red_atrfb_1",
-      "title": "Suspensão da Exigibilidade do Crédito Tributário e Efeitos da Moratória (Art. 151 CTN)",
-      "area": "Direito Tributário",
+      "id": "gold_bacen_1",
+      "career_id": "bacen_2027",
+      "theme_id": "red_bacen_1",
+      "title": "Detecção de Fraudes no Pix: Classes Desbalanceadas, Métricas, SHAP e LGPD",
+      "area": "B6 + B7 · ML & Governança",
       "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
-      "essay_text": "A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada por parte da Fazenda Pública, sem, contudo, extinguir o liame obrigacional tributário.\n\nNos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus), contemplando: a moratória (inciso I); o depósito do seu montante integral em dinheiro (inciso II), o qual, conforme a Súmula 112 do STJ, não admite substituição por fiança ou títulos; as reclamações e os recursos nos processos administrativos tributários (inciso III); a concessão de medida liminar em mandado de segurança (inciso IV); a concessão de medida liminar ou tutela antecipada em outras espécies de ação judicial (inciso V); e o parcelamento (inciso VI).\n\nQuanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual por lei da pessoa política competente (art. 152 do CTN). Se concedida em caráter individual mediante despacho da autoridade administrativa, não gera direito adquirido e pode ser revogada de ofício caso constatado dolo ou simulação do beneficiário.\n\nPor fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de Certidão Positiva com Efeitos de Negativa (CPD-EN), ex vi do artigo 206 do CTN, garantindo a continuidade das operações empresariais e a participação em certames licitatórios.",
+      "score": "20/20 · 100/100 (Padrão FGV)",
+      "author_type": "Checklist Técnico FGV · Estilo TJ-RJ 2026 (CD)",
+      "essay_text": "(a) Em detecção de fraudes no Pix (classe positiva rara, < 1%), a acurácia global é enganosa: um classificador trivial que prediz \"legítima\" para todas as transações atinge > 99% de acurácia com zero detecção. Devem-se priorizar Recall (sensibilidade para não perder fraudes), Precision (reduzir bloqueios indevidos de clientes legítimos), F1-Score e, sobretudo, a PR-AUC (Precision-Recall AUC), mais informativa que a ROC-AUC sob desbalanceamento severo.\n\n(b) Para mitigar o desbalanceamento sem vazamento de dados (data leakage), a técnica deve ocorrer exclusivamente dentro do conjunto de treino (em cada fold da validação cruzada). O SMOTE gera amostras sintéticas por interpolação entre vizinhos da classe minoritária; o Undersampling reduz a classe majoritária (risco de perda de informação); já Class Weights penalizam erros na classe minoritária diretamente na função de perda, preservando a distribuição original e evitando inflar a base.\n\n(c) Para explicabilidade (XAI), o SHAP fundamenta-se nos valores de Shapley da teoria dos jogos, oferecendo atribuições consistentes, aditivas e exatas em escopo local (por transação bloqueada) e global. O LIME aproxima o modelo localmente via modelo substituto linear, podendo apresentar instabilidade entre execuções. A Feature Importance nativa indica apenas relevância global agregada, sem explicar a direção do efeito em cada caso.\n\n(d) Sob a LGPD (Lei nº 13.709/2018), incluir identificadores diretos como CPF e nome do usuário como features viola os princípios da necessidade/minimização (art. 6º, III) e da segurança/prevenção, elevando o risco de discriminação indireta e reidentificação. No setor público, o tratamento dispensa consentimento quando amparado em execução de políticas públicas ou obrigação legal (arts. 7º e 23), exigindo pseudonimização/anonimização, transparência e revisão de decisões automatizadas (art. 20).",
       "structure_breakdown": [
         {
           "paragraph": 1,
           "type": "Introdução / Tese",
-          "text": "A suspensão da exigibilidade do crédito tributário é instituto de direito material que impede temporariamente a prática de atos de cobrança e execução forçada...",
-          "explanation": "Apresenta a natureza jurídica precisa do instituto e delimita o efeito impeditivo de cobrança sem extinção do crédito."
+          "text": "(a) Em detecção de fraudes no Pix (classe positiva rara, < 1%), a acurácia global é enganosa...",
+          "explanation": "Responde ao item (a) direto ao ponto, definindo paradoxo da acurácia e indicando PR-AUC, F1, Precision e Recall."
         },
         {
           "paragraph": 2,
           "type": "Desenvolvimento 1",
-          "text": "Nos termos do artigo 151 do Código Tributário Nacional (CTN), as hipóteses de suspensão constituem rol taxativo (numerus clausus)...",
-          "explanation": "Enumera de forma exaustiva o rol taxativo com citação dos incisos I a VI e jurisprudência vinculante da Súmula 112 do STJ."
+          "text": "(b) Para mitigar o desbalanceamento sem vazamento de dados (data leakage)...",
+          "explanation": "Item (b): compara SMOTE, Undersampling e Class Weights reforçando o ajuste estrito dentro do fold de treino."
         },
         {
           "paragraph": 3,
           "type": "Desenvolvimento 2",
-          "text": "Quanto à moratória, trata-se de dilação legal do prazo para pagamento, concedida em caráter geral ou individual...",
-          "explanation": "Aprofunda o instituto específico da moratória (geral vs individual) e a ausência de direito adquirido no despacho concessivo."
+          "text": "(c) Para explicabilidade (XAI), o SHAP fundamenta-se nos valores de Shapley...",
+          "explanation": "Item (c): diferencia SHAP (local/global consistente), LIME (surrogate local instável) e Feature Importance."
         },
         {
           "paragraph": 4,
           "type": "Conclusão / Remédio",
-          "text": "Por fim, sob a perspectiva da regularidade fiscal do contribuinte, a suspensão da exigibilidade assegura o direito à expedição de CPD-EN...",
-          "explanation": "Conclusão prática com solução de conformidade tributária citando o art. 206 do CTN e certidões fiscais."
+          "text": "(d) Sob a LGPD (Lei nº 13.709/2018), incluir identificadores diretos como CPF...",
+          "explanation": "Item (d): conecta minimização, arts. 7º/23/20 da LGPD, anonimização vs pseudonimização e fairness."
         }
       ],
       "legal_citations": [
-        "CTN art. 151 (I a VI)",
-        "CTN art. 152",
-        "CTN art. 206 (CPD-EN)",
-        "Súmula 112 do STJ"
+        "PR-AUC vs ROC-AUC",
+        "SMOTE / Class Weights (sem data leakage)",
+        "SHAP vs LIME",
+        "LGPD (arts. 6º III, 7º, 20 e 23)"
       ],
       "gold_tips": [
-        "Iniciar definindo a natureza jurídica do instituto antes de citar incisos.",
-        "Sempre explicitar que o rol do art. 151 do CTN é taxativo (numerus clausus).",
-        "Citar a Súmula 112 do STJ para o depósito em dinheiro.",
-        "Concluir com o efeito prático sobre as certidões fiscais (art. 206 CTN)."
+        "Responda explicitamente com rótulos (a), (b), (c), (d) — a correção FGV é por checklist.",
+        "Nunca esqueça de avisar que SMOTE/scaler devem rodar APENAS no fold de treino (anti-leakage).",
+        "Cite a dispensa de consentimento no setor público com base nos arts. 7º e 23 da LGPD."
       ]
     },
     {
-      "id": "gold_atrfb_2",
-      "career_id": "atrfb",
-      "theme_id": "red_atrfb_2",
-      "title": "Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback no Comércio Exterior",
-      "area": "Legislação Aduaneira",
+      "id": "gold_bacen_2",
+      "career_id": "bacen_2027",
+      "theme_id": "red_bacen_2",
+      "title": "Arquitetura de RAG sobre Normativos do SFN/CMN e Segurança em Nuvem (IaaS/PaaS)",
+      "area": "B6 + B7 · IA Generativa & Segurança",
       "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
-      "essay_text": "Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação, voltados ao fomento econômico e à inserção competitiva do Brasil no comércio internacional.\n\nO regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009 (Regulamento Aduaneiro), permite a entrada no território aduaneiro de bens estrangeiros destinados a permanecer no país por prazo fixado e com finalidade específica, mediante suspensão total dos tributos incidentes (para utilização sem agregação de valor ou eventos culturais/científicos) ou com suspensão proporcional, nos casos de utilização econômica para prestação de serviços ou produção de bens, calculada à razão de 1% ao mês sobre os tributos originalmente devidos.\n\nPor sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966 e pela Portaria SECEX nº 44/2020, visa ao incentivo direto às exportações nacionais. Opera em três modalidades fundamentais: suspensão (desoneração condicionada ao compromisso de exportação), isenção (aquisição de insumos para reposição de estoque já utilizado em mercadoria exportada) e restituição (devolução dos tributos recolhidos).\n\nConclui-se que, enquanto a Admissão Temporária foca na permanência transitória e posterior reexportação do próprio bem importado, o Drawback incide sobre insumos destinados à transformação, beneficiamento ou montagem para posterior exportação de produto manufaturado, sendo ambos fiscalizados pela Secretaria Especial da Receita Federal do Brasil.",
+      "score": "20/20 · 100/100 (Padrão FGV)",
+      "author_type": "Checklist Técnico FGV · Estilo TJ-RJ 2026 (IA)",
+      "essay_text": "(a) Em um sistema RAG sobre normativos do SFN/CMN, utilizar chunk_size excessivo (ex.: 5.000 tokens) com chunk_overlap=0 dilui a semântica do embedding e quebra artigos ou parágrafos no meio. Deve-se adotar segmentação estrutural por artigo/seção (chunk_size entre 300 e 800 tokens) com overlap de 10% a 20% para preservar continuidade normativa, além de busca híbrida (vetorial por cosseno + BM25 lexical para números de resoluções) seguida de reranking (cross-encoder).\n\n(b) Recuperar k elevado (ex.: k=15) insere trechos irrelevantes na janela de contexto do LLM, agravando o fenômeno \"lost in the middle\", aumentando latência, custo de tokens e risco de alucinação ou mistura de normativos revogados. A correção consiste em reduzir top-k (ex.: k=3 a 5 após reranking) e filtrar metadados de vigência e órgão emissor antes da geração.\n\n(c) Para garantir grounding e segurança, o prompt de sistema deve impor resposta estritamente baseada nos trechos recuperados, com citação verificável do normativo/artigo e recusa explícita quando não houver evidência. Devem-se aplicar guardrails contra prompt injection (sanitização de entrada, separação entre instruções e contexto recuperado), DLP para bloquear PII/sigilo e avaliação contínua (fidelidade, relevância do contexto e taxa de alucinação).\n\n(d) No modelo de responsabilidade compartilhada em nuvem (IaaS/PaaS), cabem ao Banco Central: (1) gestão de identidades e acessos (IAM, MFA e menor privilégio); (2) criptografia dos dados em trânsito e em repouso com gestão própria de chaves (KMS/BYOK) e proteção dos embeddings; e (3) configuração de rede/segurança lógica (isolamento VPC, logs de auditoria e patching do sistema operacional em IaaS).",
       "structure_breakdown": [
         {
           "paragraph": 1,
           "type": "Introdução / Tese",
-          "text": "Os regimes aduaneiros especiais constituem exceções à regra geral de tributação na importação...",
-          "explanation": "Enquadra os regimes aduaneiros especiais como exceções de política tributária e fomento econômico."
+          "text": "(a) Em um sistema RAG sobre normativos do SFN/CMN, utilizar chunk_size excessivo...",
+          "explanation": "Corrige chunking, overlap e introduz busca híbrida + reranking."
         },
         {
           "paragraph": 2,
           "type": "Desenvolvimento 1",
-          "text": "O regime de Admissão Temporária, regulamentado pelo Decreto nº 6.759/2009...",
-          "explanation": "Disseca a Admissão Temporária (suspensão total vs proporcional a 1% ao mês) com fundamentação no RA."
+          "text": "(b) Recuperar k elevado (ex.: k=15) insere trechos irrelevantes...",
+          "explanation": "Explica impacto de k alto na janela de contexto (\"lost in the middle\"), custo e metadados de vigência."
         },
         {
           "paragraph": 3,
           "type": "Desenvolvimento 2",
-          "text": "Por sua vez, o regime de Drawback, disciplinado pelo Decreto-Lei nº 37/1966...",
-          "explanation": "Apresenta a tríplice modalidade do Drawback (suspensão, isenção e restituição)."
+          "text": "(c) Para garantir grounding e segurança, o prompt de sistema deve impor...",
+          "explanation": "Grounding, citações, guardrails contra prompt injection e métricas de avaliação RAG."
         },
         {
           "paragraph": 4,
           "type": "Conclusão / Remédio",
-          "text": "Conclui-se que, enquanto a Admissão Temporária foca na permanência transitória...",
-          "explanation": "Sintetiza a distinção ontológica entre bem final x insumo e reafirma a competência da RFB."
+          "text": "(d) No modelo de responsabilidade compartilhada em nuvem...",
+          "explanation": "Lista 3 responsabilidades concretas do cliente em IaaS/PaaS para dados sigilosos."
         }
       ],
       "legal_citations": [
-        "Decreto nº 6.759/2009 (Regulamento Aduaneiro arts. 353 a 378)",
-        "Decreto-Lei nº 37/1966 art. 78",
-        "Portaria SECEX nº 44/2020"
+        "chunk_size / chunk_overlap",
+        "Busca Híbrida (BM25 + Vetorial) + Reranking",
+        "Grounding & Prompt Injection",
+        "Responsabilidade Compartilhada IaaS (IAM, KMS, Logs)"
       ],
       "gold_tips": [
-        "Mencione a alíquota de 1% ao mês na suspensão proporcional da Admissão Temporária.",
-        "Diferencie com clareza o destino: o próprio bem reexportado vs insumo incorporado a produto exportado.",
-        "Cite as 3 modalidades do Drawback: suspensão, isenção e restituição."
+        "Use exatamente os termos chunking, overlap, top-k, reranking, grounding e \"lost in the middle\".",
+        "Lembre de citar metadados de vigência para evitar que o RAG cite resolução revogada do CMN.",
+        "Em IaaS, o provedor protege A nuvem; o órgão protege o que está NA nuvem."
       ]
     },
     {
-      "id": "gold_atrfb_3",
-      "career_id": "atrfb",
-      "theme_id": "red_atrfb_3",
-      "title": "Imunidade Tributária Recíproca das Empresas Estatais Prestadoras de Serviços Públicos",
-      "area": "Direito Tributário & Constitucional",
+      "id": "gold_bacen_3",
+      "career_id": "bacen_2027",
+      "theme_id": "red_bacen_3",
+      "title": "Migração para Lakehouse & Data Mesh com Kafka, Spark, Airflow e DAMA-DMBOK",
+      "area": "B1 + B3 + B7 · Arquitetura & Engenharia",
       "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso ATRFB",
-      "essay_text": "A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea \"a\" da Constituição Federal de 1988, veda expressamente à União, aos Estados, ao Distrito Federal e aos Municípios instituir impostos sobre o patrimônio, a renda ou os serviços uns dos outros, constituindo garantia pétrea do pacto federativo.\n\nNo que tange às empresas públicas e sociedades de economia mista, a jurisprudência consolidada do Supremo Tribunal Federal (STF) estabeleceu distinção basilar quanto à incidência subjetiva da referida exoneração constitucional. As empresas estatais delegatárias e prestadoras de serviços públicos essenciais em regime de exclusividade e não concorrencial (a exemplo da Empresa Brasileira de Correios e Telégrafos - ECT e da Infraero) fazem jus à extensão da imunidade recíproca, porquanto desempenham funções típicas de Estado sem finalidade primordial de distribuição de lucros.\n\nDiversamente, as estatais que exercem atividade econômica de produção ou comercialização de bens em regime concorrencial (art. 173, § 1º, II e § 2º da CF/88), tais como a Petrobras e o Banco do Brasil, submetem-se ao regime jurídico próprio das empresas privadas, restando vedada a fruição de privilégios fiscais não extensíveis ao setor privado.\n\nDessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos: a prestação de serviço público próprio do Estado, a ausência de concorrência com o mercado privado e a inocorrência de intuito especulativo de lucratividade.",
+      "score": "20/20 · 100/100 (Padrão FGV)",
+      "author_type": "Espelho Técnico FGV · Blocos 1, 3 e 7",
+      "essay_text": "(a) O Data Warehouse (DW) impõe esquema na escrita (schema-on-write), ideal para BI estruturado, porém custoso para dados semi/não estruturados. O Data Lake adota schema-on-read sobre armazenamento de objetos, elevando flexibilidade, mas sujeito a virar \"data swamp\" sem governança. O Lakehouse unifica ambos adicionando camadas de metadados abertas (Delta Lake/Iceberg) com transações ACID, versionamento e performance SQL diretamente no lake. Já o Data Mesh é abordagem sociotécnica descentralizada: domínios tratam dados como produto, com infraestrutura self-service e governança federada.\n\n(b) A arquitetura híbrida combina ingestão em streaming via Apache Kafka (tópicos particionados com múltiplos consumer groups para escalabilidade e desacoplamento) e processamento distribuído em Apache Spark (execução in-memory, lazy evaluation e minimização de shuffle), gravando em formato colunar compactado Parquet (camadas Bronze/Silver/Gold). O Apache Airflow orquestra pipelines batch por meio de DAGs idempotentes, retries controlados e alertas de SLA.\n\n(c) Conforme o DAMA-DMBOK, a qualidade deve ser monitorada continuamente nas seis dimensões essenciais: completude (ausência de nulos críticos), acurácia (aderência à realidade), consistência (coerência entre sistemas), unicidade (sem duplicidade de chaves), tempestividade (disponibilidade no prazo regulatório) e validade (aderência a formatos e domínios).\n\n(d) Na governança federada, o Data Owner detém responsabilidade executiva, aprova acessos e define regras de negócio do domínio; o Data Steward operacionaliza catálogo, dicionário, qualidade e linhagem de ponta a ponta (lineage), assegurando rastreabilidade auditável dos relatórios do Banco Central.",
       "structure_breakdown": [
         {
           "paragraph": 1,
           "type": "Introdução / Tese",
-          "text": "A imunidade tributária recíproca, albergada no artigo 150, inciso VI, alínea \"a\" da CF/88...",
-          "explanation": "Fundamenta a imunidade recíproca como garantia basilar do pacto federativo."
+          "text": "(a) O Data Warehouse (DW) impõe esquema na escrita...",
+          "explanation": "Compara com precisão DW, Data Lake, Lakehouse (ACID/Delta/Iceberg) e Data Mesh."
         },
         {
           "paragraph": 2,
           "type": "Desenvolvimento 1",
-          "text": "No que tange às empresas públicas e sociedades de economia mista...",
-          "explanation": "Analisa a jurisprudência do STF sobre estatais prestadoras de serviço em monopólio/não concorrencial."
+          "text": "(b) A arquitetura híbrida combina ingestão em streaming via Apache Kafka...",
+          "explanation": "Integra Kafka, Spark (in-memory, lazy evaluation, Parquet) e Airflow (DAGs idempotentes)."
         },
         {
           "paragraph": 3,
           "type": "Desenvolvimento 2",
-          "text": "Diversamente, as estatais que exercem atividade econômica...",
-          "explanation": "Contrapõe o art. 173, § 2º da CF/88 com a vedação de privilégios para estatais concorrenciais."
+          "text": "(c) Conforme o DAMA-DMBOK, a qualidade deve ser monitorada...",
+          "explanation": "Enumera e define as 6 dimensões de qualidade DAMA-DMBOK."
         },
         {
           "paragraph": 4,
           "type": "Conclusão / Remédio",
-          "text": "Dessarte, a extensão da imunidade recíproca às empresas estatais subordina-se à conjugação de três vetores estritos...",
-          "explanation": "Sistematiza os 3 critérios cumulativos exigidos pela corte suprema."
+          "text": "(d) Na governança federada, o Data Owner detém responsabilidade executiva...",
+          "explanation": "Diferencia Data Owner vs Data Steward e destaca linhagem auditável."
         }
       ],
       "legal_citations": [
-        "CF/88 art. 150, VI, \"a\"",
-        "CF/88 art. 150, § 2º e § 3º",
-        "CF/88 art. 173, § 1º, II e § 2º",
-        "STF RE 601.392 / RE 627.051"
+        "Lakehouse (ACID / Delta / Iceberg)",
+        "Data Mesh (4 princípios)",
+        "Kafka / Spark (lazy evaluation, Parquet) / Airflow (idempotência)",
+        "DAMA-DMBOK (Data Owner vs Steward)"
       ],
       "gold_tips": [
-        "Cite expressamente o RE da ECT (Correios) e o precedente vinculante do STF.",
-        "Contrapunha o regime do art. 175 (serviço público) com o art. 173 (atividade econômica em concorrência).",
-        "Estruture a conclusão com os 3 requisitos objetivos do STF."
+        "Destaque que Data Mesh é paradigma organizacional/sociotécnico, não apenas software.",
+        "No Spark, sempre cite execução em memória, lazy evaluation e minimização de shuffle.",
+        "Diferencie com nitidez Data Owner (executivo/negócio) de Data Steward (operacional/qualidade)."
       ]
     },
     {
-      "id": "gold_dados_1",
-      "career_id": "atrfb",
-      "theme_id": "red_dados_1",
-      "title": "Auditoria Contínua com SQL e Detecção de Inconsistências Fiscais em Documentos Eletrônicos (NF-e)",
-      "area": "Fluência em Dados / TI",
+      "id": "gold_bacen_4",
+      "career_id": "bacen_2027",
+      "theme_id": "red_bacen_4",
+      "title": "Inferência Causal na Avaliação de Política Regulatória do Bacen (Open Finance / Juros)",
+      "area": "B4 + B8 · Econometria & Decisão",
       "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / Especialista em Auditoria de Dados",
-      "essay_text": "Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado de dados dos Documentos Fiscais Eletrônicos (DF-e) armazenados em bancos de dados relacionais e data lakes fiscais.\n\nA identificação de fraudes, tais como empresas \"noteiras\", cancelamentos extemporâneos e subfaturamento em operações interestaduais com alíquotas diferenciadas de ICMS/IPI, exige consultas analíticas robustas em SQL. Através de cláusulas de agregação (`GROUP BY`, `HAVING`), junções internas e externas (`JOIN`) e funções analíticas de janela (`OVER (PARTITION BY ... ORDER BY ...)`), o auditor fiscal consegue rastrear discrepâncias volumétricas entre valores faturados e fluxos financeiros declarados no SPED.\n\nAdemais, a aplicação combinada de algoritmos de detecção de anomalias (como a Lei de Benford e clustering por densidade em Python) permite priorizar alvos de fiscalização de maior risco e materialidade, reduzindo a subjetividade do lançamento de ofício.\n\nConclui-se que o domínio da linguagem SQL associado ao conhecimento normativo tributário potencializa a recuperação do crédito tributário e assegura a higidez do Sistema Público de Escrituração Digital (SPED).",
+      "score": "20/20 · 100/100 (Padrão FGV)",
+      "author_type": "Espelho Técnico FGV · Blocos 4 e 8",
+      "essay_text": "(a) Sem um experimento aleatório controlado (RCT), comparar diretamente instituições aderentes e não aderentes ao Open Finance via regressão MQO simples gera viés de seleção e endogeneidade: bancos mais digitais já possuem maior crescimento de crédito e menor inadimplência por fatores não observáveis, confundindo correlação com causalidade.\n\n(b) Entre os métodos quase-experimentais, recomendam-se: (i) Diferenças-em-Diferenças (DiD), explorando dados em painel antes e após a norma para eliminar efeitos fixos não observáveis constantes no tempo; (ii) Propensity Score Matching (PSM), pareando tratados e controles com probabilidade semelhante de adesão com base em covariáveis observáveis; ou (iii) Regressão em Descontinuidade (RDD), quando a regra regulatória impõe um limiar objetivo (cutoff) de porte ou capitalização.\n\n(c) As premissas identificadoras são cruciais: no DiD exige-se a hipótese de tendências paralelas (verificada visual e estatisticamente em períodos pré-tratamento via event-study/placebo), além da ausência de efeitos de antecipação ou spillover (SUTVA). No PSM exigem-se ignorabilidade condicional (não há confundidores não observados) e suporte comum. No RDD exige-se continuidade das variáveis de resultado potenciais no cutoff e ausência de manipulação precisa da running variable.\n\n(d) Para apoiar a tomada de decisão pública, o efeito causal estimado (ATT/LATE) deve ser traduzido nos 3 Es: eficácia (atingimento da meta regulatória, ex.: aumento da portabilidade), eficiência (benefício gerado frente ao custo de conformidade) e efetividade (impacto final sustentável no bem-estar do consumidor e na concorrência do SFN).",
       "structure_breakdown": [
         {
           "paragraph": 1,
           "type": "Introdução / Tese",
-          "text": "Na moderna administração tributária, a auditoria digital contínua fundamenta-se no cruzamento automatizado...",
-          "explanation": "Apresenta a transição da auditoria tradicional para a auditoria contínua orientada a dados."
+          "text": "(a) Sem um experimento aleatório controlado (RCT)...",
+          "explanation": "Define viés de seleção e endogeneidade na avaliação observacional."
         },
         {
           "paragraph": 2,
           "type": "Desenvolvimento 1",
-          "text": "A identificação de fraudes, tais como empresas noteiras...",
-          "explanation": "Detalha a aplicação prática de queries SQL complexas (Window functions, JOINs, agregadores)."
+          "text": "(b) Entre os métodos quase-experimentais, recomendam-se...",
+          "explanation": "Apresenta DiD, PSM e RDD ajustados a cenários reais do Bacen."
         },
         {
           "paragraph": 3,
           "type": "Desenvolvimento 2",
-          "text": "Ademais, a aplicação combinada de algoritmos de detecção de anomalias...",
-          "explanation": "Integra métodos estatísticos avançados (Lei de Benford e ML) na priorização fiscal."
+          "text": "(c) As premissas identificadoras são cruciais...",
+          "explanation": "Cita tendências paralelas (DiD), suporte comum (PSM) e continuidade no cutoff (RDD)."
         },
         {
           "paragraph": 4,
           "type": "Conclusão / Remédio",
-          "text": "Conclui-se que o domínio da linguagem SQL associado ao conhecimento normativo...",
-          "explanation": "Fechamento vinculando TI ao cumprimento da missão institucional da Receita Federal."
+          "text": "(d) Para apoiar a tomada de decisão pública...",
+          "explanation": "Conecta o efeito causal aos indicadores de eficácia, eficiência e efetividade."
         }
       ],
       "legal_citations": [
-        "Ajuste SINIEF 07/2005 (NF-e)",
-        "Decreto nº 6.022/2007 (SPED)",
-        "CTN art. 195 (Deveres Instrumentais de Fiscalização)"
+        "Viés de Seleção & Endogeneidade",
+        "DiD (Tendências Paralelas)",
+        "PSM (Suporte Comum) & RDD (Cutoff)",
+        "Eficácia, Eficiência e Efetividade"
       ],
       "gold_tips": [
-        "Mencione comandos reais de SQL (ex: Window Functions, GROUP BY, HAVING).",
-        "Cite técnicas analíticas consolidadas em auditoria como a Lei de Benford.",
-        "Conecte a tecnologia com a eficácia do lançamento tributário de ofício."
+        "Em DiD, citar \"tendências paralelas\" e \"teste de placebo / event-study\" garante ponto cheio.",
+        "Lembre que RDD identifica efeito local (LATE) próximo ao limiar regulatório.",
+        "Feche sempre ligando estatística à decisão de política pública (3 Es)."
       ]
     },
     {
-      "id": "gold_marinha_1",
-      "career_id": "marinha_rm2",
-      "theme_id": "red_marinha_1",
-      "title": "A Importância da Hierarquia e da Disciplina Militar no Cumprimento das Missões Navais",
-      "area": "Formação Militar-Naval",
-      "banca": "DEnsM",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Oficial da Reserva da Marinha / 1º Lugar Concurso SMV",
-      "essay_text": "A hierarquia e a disciplina militar constituem a base institucional indisponível e perene das Forças Armadas brasileiras, consagradas expressamente no artigo 142 da Constituição Federal de 1988 e no artigo 14 da Lei nº 6.880/1980 (Estatuto dos Militares).\n\nA hierarquia militar consubstancia-se na ordenação da autoridade em níveis escalonados, por postos e graduações, culminando no Presidente da República como Comandante Supremo. Por sua vez, a disciplina militar traduz-se na rigorosa e voluntária observância e no acatamento integral das leis, dos regulamentos, das ordens e dos costumes que fundamentam a vida na caserna e a bordo dos navios da Marinha do Brasil.\n\nNo âmbito naval, a manutenção do estado de prontidão e a eficácia das operações em tempo de paz e de crise dependem diretamente do estrito cumprimento dos deveres previstos no Regulamento Disciplinar da Marinha (RDM - Decreto nº 88.545/1983). O espírito de corpo, a obediência às ordens superiores e o respeito aos pares e subordinados viabilizam a segurança das fainas marinheiras e o sucesso estratégico das missões.\n\nPortanto, longe de representarem mera rigidez formal, a hierarquia e a disciplina asseguram a coesão, a honra e a capacidade operacional indispensáveis à defesa da soberania nacional nas Águas Jurisdicionais Brasileiras (Amazônia Azul).",
+      "id": "gold_bacen_5",
+      "career_id": "bacen_2027",
+      "theme_id": "red_bacen_5",
+      "title": "Modelagem Dimensional (Star Schema + SCD) e Auditoria Analítica com SQL",
+      "area": "B1 · Modelagem & SQL Avançado",
+      "banca": "FGV",
+      "score": "20/20 · 100/100 (Padrão FGV)",
+      "author_type": "Espelho Técnico FGV · Estilo CVM 2024 / AL-GO 2026",
+      "essay_text": "(a) No Star Schema para auditoria de transações financeiras, a Tabela Fato (fato_transacao) registra o grão atômico (uma linha por liquidação) contendo chaves substitutas (surrogate keys) e métricas aditivas (valor_transacao, tarifa). As dimensões desnormalizadas conectam-se diretamente em estrela: dim_tempo, dim_instituicao, dim_cliente (origem/destino) e dim_canal, minimizando JOINs e otimizando consultas OLAP (slice, dice, roll-up e drill-down).\n\n(b) Para lidar com mudanças cadastrais (ex.: alteração de faixa de renda ou segmento do cliente), empregam-se Slowly Changing Dimensions (SCD): Tipo 1 sobrescreve o valor sem preservar histórico (útil para correção de erro); Tipo 2 insere novo registro com nova surrogate key, dt_inicio, dt_fim e flag_ativo, preservando integralmente o histórico temporal exigido em auditoria; Tipo 3 mantém apenas o valor anterior em coluna adicional.\n\n(c) Para detectar picos anômalos por conta em janela móvel sem perder linhas de detalhe, usa-se CTE (WITH) aliada a Window Functions:\nWITH base AS (SELECT id_conta, dt_tx, valor, AVG(valor) OVER (PARTITION BY id_conta ORDER BY dt_tx ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS media_7tx, LAG(dt_tx) OVER (PARTITION BY id_conta ORDER BY dt_tx) AS tx_anterior FROM fato_transacao)\nSELECT * FROM base WHERE valor > 3 * media_7tx;\n\n(d) Para escalabilidade, recomenda-se particionamento da Tabela Fato por dt_tx (partition pruning), armazenamento colunar/clusterizado por id_conta, índices B-tree ou cobridores em colunas de filtro seletivas e atualização periódica das estatísticas do otimizador de consultas.",
       "structure_breakdown": [
         {
           "paragraph": 1,
           "type": "Introdução / Tese",
-          "text": "A hierarquia e a disciplina militar constituem a base institucional indisponível...",
-          "explanation": "Fundamenta os pilares militares na CF/88 e no Estatuto dos Militares (Lei 6.880/80)."
+          "text": "(a) No Star Schema para auditoria de transações financeiras...",
+          "explanation": "Define grão atômico, chaves substitutas, fatos aditivos e dimensões em estrela."
         },
         {
           "paragraph": 2,
           "type": "Desenvolvimento 1",
-          "text": "A hierarquia militar consubstancia-se na ordenação da autoridade...",
-          "explanation": "Define os conceitos doutrinários de hierarquia (postos/graduações) e disciplina (acatamento)."
+          "text": "(b) Para lidar com mudanças cadastrais...",
+          "explanation": "Contrasta SCD Tipos 1, 2 e 3, destacando Tipo 2 para trilhas de auditoria."
         },
         {
           "paragraph": 3,
           "type": "Desenvolvimento 2",
-          "text": "No âmbito naval, a manutenção do estado de prontidão...",
-          "explanation": "Aplica a teoria à prática naval citando o RDM, fainas a bordo e prontidão."
+          "text": "(c) Para detectar picos anômalos por conta em janela móvel...",
+          "explanation": "Escreve query SQL real com CTE + AVG/LAG OVER (PARTITION BY ... ORDER BY ...)."
         },
         {
           "paragraph": 4,
           "type": "Conclusão / Remédio",
-          "text": "Portanto, longe de representarem mera rigidez formal...",
-          "explanation": "Encerra destacando a defesa da Amazônia Azul e soberania nacional."
+          "text": "(d) Para escalabilidade, recomenda-se particionamento...",
+          "explanation": "Conclui com partition pruning, índices, armazenamento colunar e estatísticas do otimizador."
         }
       ],
       "legal_citations": [
-        "CF/88 art. 142",
-        "Lei nº 6.880/1980 (Estatuto dos Militares arts. 14 a 17)",
-        "Decreto nº 88.545/1983 (RDM)"
+        "Star Schema (grão atômico / surrogate keys)",
+        "SCD Tipos 1, 2 e 3",
+        "SQL CTE + Window Functions (OVER PARTITION BY / LAG)",
+        "Partition Pruning & Índices Colunares"
       ],
       "gold_tips": [
-        "Inicie citando o art. 142 da CF/88 e o art. 14 da Lei 6.880/80.",
-        "Diferencie hierarquia (ordenação de postos) de disciplina (acatamento voluntário das ordens).",
-        "Use termos náuticos e de tradição naval (fainas, prontidão, Amazônia Azul)."
+        "Sempre explicite o grão da Tabela Fato — é o primeiro critério corrigido pela FGV.",
+        "Escreva o SQL com sintaxe válida e sem confundir GROUP BY com Window Function.",
+        "Justifique SCD Tipo 2 pela necessidade de rastreabilidade histórica em fiscalizações."
       ]
-    },
-    {
-      "id": "gold_custom_1787586746877",
-      "career_id": "atrfb",
-      "theme_id": null,
-      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
-      "area": "Direito Tributário",
-      "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
-      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-      "structure_breakdown": [
-        {
-          "paragraph": 1,
-          "type": "Introdução / Tese",
-          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
-          "explanation": "Apresentação direta do tema e tese jurídica."
-        },
-        {
-          "paragraph": 2,
-          "type": "Desenvolvimento 1",
-          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-          "explanation": "Fundamentação legal e jurisprudencial estrita."
-        },
-        {
-          "paragraph": 3,
-          "type": "Conclusão / Remédio",
-          "text": "",
-          "explanation": "Solução técnica e fechamento formal."
-        }
-      ],
-      "legal_citations": [
-        "CTN art. 135, III",
-        "Súmula 430 STJ",
-        "Súmula 435 STJ"
-      ],
-      "gold_tips": [
-        "Utilize conectivos interparágrafos",
-        "Fundamente com artigo de lei e súmula vinculante"
-      ],
-      "created_at": "2026-08-24T15:52:26.877Z"
-    },
-    {
-      "id": "gold_custom_1787587409227",
-      "career_id": "atrfb",
-      "theme_id": null,
-      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
-      "area": "Direito Tributário",
-      "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
-      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-      "structure_breakdown": [
-        {
-          "paragraph": 1,
-          "type": "Introdução / Tese",
-          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
-          "explanation": "Apresentação direta do tema e tese jurídica."
-        },
-        {
-          "paragraph": 2,
-          "type": "Desenvolvimento 1",
-          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-          "explanation": "Fundamentação legal e jurisprudencial estrita."
-        },
-        {
-          "paragraph": 3,
-          "type": "Conclusão / Remédio",
-          "text": "",
-          "explanation": "Solução técnica e fechamento formal."
-        }
-      ],
-      "legal_citations": [
-        "CTN art. 135, III",
-        "Súmula 430 STJ",
-        "Súmula 435 STJ"
-      ],
-      "gold_tips": [
-        "Utilize conectivos interparágrafos",
-        "Fundamente com artigo de lei e súmula vinculante"
-      ],
-      "created_at": "2026-08-24T16:03:29.227Z"
-    },
-    {
-      "id": "gold_custom_1787587763693",
-      "career_id": "atrfb",
-      "theme_id": null,
-      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
-      "area": "Direito Tributário",
-      "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
-      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-      "structure_breakdown": [
-        {
-          "paragraph": 1,
-          "type": "Introdução / Tese",
-          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
-          "explanation": "Apresentação direta do tema e tese jurídica."
-        },
-        {
-          "paragraph": 2,
-          "type": "Desenvolvimento 1",
-          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-          "explanation": "Fundamentação legal e jurisprudencial estrita."
-        },
-        {
-          "paragraph": 3,
-          "type": "Conclusão / Remédio",
-          "text": "",
-          "explanation": "Solução técnica e fechamento formal."
-        }
-      ],
-      "legal_citations": [
-        "CTN art. 135, III",
-        "Súmula 430 STJ",
-        "Súmula 435 STJ"
-      ],
-      "gold_tips": [
-        "Utilize conectivos interparágrafos",
-        "Fundamente com artigo de lei e súmula vinculante"
-      ],
-      "created_at": "2026-08-24T16:09:23.693Z"
-    },
-    {
-      "id": "gold_custom_1787587796333",
-      "career_id": "atrfb",
-      "theme_id": null,
-      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
-      "area": "Direito Tributário",
-      "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
-      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-      "structure_breakdown": [
-        {
-          "paragraph": 1,
-          "type": "Introdução / Tese",
-          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
-          "explanation": "Apresentação direta do tema e tese jurídica."
-        },
-        {
-          "paragraph": 2,
-          "type": "Desenvolvimento 1",
-          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-          "explanation": "Fundamentação legal e jurisprudencial estrita."
-        },
-        {
-          "paragraph": 3,
-          "type": "Conclusão / Remédio",
-          "text": "",
-          "explanation": "Solução técnica e fechamento formal."
-        }
-      ],
-      "legal_citations": [
-        "CTN art. 135, III",
-        "Súmula 430 STJ",
-        "Súmula 435 STJ"
-      ],
-      "gold_tips": [
-        "Utilize conectivos interparágrafos",
-        "Fundamente com artigo de lei e súmula vinculante"
-      ],
-      "created_at": "2026-08-24T16:09:56.334Z"
-    },
-    {
-      "id": "gold_custom_1787588013771",
-      "career_id": "atrfb",
-      "theme_id": null,
-      "title": "Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)",
-      "area": "Direito Tributário",
-      "banca": "FGV",
-      "score": "100/100 (Nota Máxima)",
-      "author_type": "Espelho Oficial FGV / 1º Lugar Concurso",
-      "essay_text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-      "structure_breakdown": [
-        {
-          "paragraph": 1,
-          "type": "Introdução / Tese",
-          "text": "A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de a",
-          "explanation": "Apresentação direta do tema e tese jurídica."
-        },
-        {
-          "paragraph": 2,
-          "type": "Desenvolvimento 1",
-          "text": "tos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.",
-          "explanation": "Fundamentação legal e jurisprudencial estrita."
-        },
-        {
-          "paragraph": 3,
-          "type": "Conclusão / Remédio",
-          "text": "",
-          "explanation": "Solução técnica e fechamento formal."
-        }
-      ],
-      "legal_citations": [
-        "CTN art. 135, III",
-        "Súmula 430 STJ",
-        "Súmula 435 STJ"
-      ],
-      "gold_tips": [
-        "Utilize conectivos interparágrafos",
-        "Fundamente com artigo de lei e súmula vinculante"
-      ],
-      "created_at": "2026-08-24T16:13:33.771Z"
     }
   ]
 }

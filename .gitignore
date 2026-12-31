@@ -5,4 +5,8 @@ dist/
 *.log
 server/data/uploads/*
 !server/data/uploads/.gitkeep
+.firebaserc
+*.tmp
+.gcloudignore.local
+
 
