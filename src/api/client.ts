@@ -1,13 +1,17 @@
-import { 
-  UserProfile, 
-  MaterialItem, 
-  MaterialHighlight, 
-  QuestionItem, 
-  ErrorItem, 
+import {
+  UserProfile,
+  MaterialItem,
+  MaterialHighlight,
+  QuestionItem,
+  ErrorItem,
   CycleModelsResponse,
   UploadPdfResponse,
   ChatPdfResponse,
-  GoldStandardEssay
+  GoldStandardEssay,
+  BacenPlan,
+  DashboardStats,
+  CareerItem,
+  GeneratedFlashcard
 } from '../types';
 
 const BASE = '/api';
@@ -26,11 +30,11 @@ export const api = {
     });
     return res.json();
   },
-  getCareers: async (): Promise<{ careers: any[] }> => {
+  getCareers: async (): Promise<{ careers: CareerItem[] }> => {
     const res = await fetch(`${BASE}/user/careers`);
     return res.json();
   },
-  setCareer: async (careerId: string): Promise<{ user: UserProfile; cycle: CycleModelsResponse }> => {
+  setCareer: async (careerId = 'bacen_2027'): Promise<{ user: UserProfile; cycle: CycleModelsResponse }> => {
     const res = await fetch(`${BASE}/user/career`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -39,7 +43,65 @@ export const api = {
     return res.json();
   },
 
-  // Pilar 1: Estudo & PDFs com Cérebro IA (ConcursaAI)
+  // Plano Mestre BACEN 2027
+  getBacenPlan: async (): Promise<BacenPlan> => {
+    const res = await fetch(`${BASE}/bacen/plan`);
+    return res.json();
+  },
+  setRoutineMode: async (mode: 'modo_janeiro' | 'modo_fev_abr'): Promise<BacenPlan> => {
+    const res = await fetch(`${BASE}/bacen/routine-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode })
+    });
+    return res.json();
+  },
+  updateSprintStatus: async (sprintId: string, status?: 'planejada' | 'em_andamento' | 'concluida'): Promise<BacenPlan> => {
+    const res = await fetch(`${BASE}/bacen/sprints/${encodeURIComponent(sprintId)}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    });
+    return res.json();
+  },
+  toggleLadderItem: async (stepId: string, itemId: string): Promise<BacenPlan> => {
+    const res = await fetch(`${BASE}/bacen/ladder/${encodeURIComponent(stepId)}/toggle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ itemId })
+    });
+    return res.json();
+  },
+  toggleAdminChecklist: async (itemId: string): Promise<BacenPlan> => {
+    const res = await fetch(`${BASE}/bacen/checklist/${encodeURIComponent(itemId)}/toggle`, {
+      method: 'POST'
+    });
+    return res.json();
+  },
+
+  // Dashboard Stats & Backup JSON
+  getDashboardStats: async (): Promise<DashboardStats> => {
+    const res = await fetch(`${BASE}/dashboard/stats`);
+    return res.json();
+  },
+  exportState: async (): Promise<any> => {
+    const res = await fetch(`${BASE}/state/export`);
+    return res.json();
+  },
+  importState: async (payload: any): Promise<{ success: boolean; user: UserProfile; stats: DashboardStats }> => {
+    const res = await fetch(`${BASE}/state/import`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: 'Falha ao importar backup' }));
+      throw new Error(err.error || 'Falha ao importar backup');
+    }
+    return res.json();
+  },
+
+  // Pilar 1: Estudo & PDFs
   getMaterials: async (): Promise<{ materials: MaterialItem[] }> => {
     const res = await fetch(`${BASE}/estudo/materials`);
     return res.json();
@@ -115,14 +177,36 @@ export const api = {
     return res.json();
   },
 
-  // Pilar 3: Revisão & Flashcards Anki
+  // Pilar 3: Revisão & Flashcards Anki (Modo Metrô)
   getErrors: async (): Promise<{ errors: ErrorItem[] }> => {
     const res = await fetch(`${BASE}/revisao/erros`);
     return res.json();
   },
-  getFlashcards: async (subject?: string): Promise<{ flashcards: any[] }> => {
+  addManualError: async (data: { question_id: number; subject: string; statement: string; chosen_option?: string; correct_answer: string; explanation: string }): Promise<ErrorItem> => {
+    const res = await fetch(`${BASE}/revisao/erros`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.json();
+  },
+  masterError: async (errorId: string): Promise<{ error: ErrorItem; total_xp: number }> => {
+    const res = await fetch(`${BASE}/revisao/erros/${encodeURIComponent(errorId)}/master`, {
+      method: 'POST'
+    });
+    return res.json();
+  },
+  getFlashcards: async (subject?: string): Promise<{ flashcards: GeneratedFlashcard[] }> => {
     const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
     const res = await fetch(`${BASE}/revisao/flashcards${query}`);
+    return res.json();
+  },
+  reviewFlashcard: async (id: string, quality: 'again' | 'good'): Promise<{ flashcard: GeneratedFlashcard; total_xp: number }> => {
+    const res = await fetch(`${BASE}/revisao/flashcards/${encodeURIComponent(id)}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quality })
+    });
     return res.json();
   },
 
@@ -184,17 +268,13 @@ export const api = {
     return res.json();
   },
 
-  // Redação & Peça Discursiva (com Benchmark Padrão Ouro)
-  getRedacaoInfo: async (careerId?: string): Promise<{ career_id: string; career_name: string; banca: string; redacao: any }> => {
-    const query = careerId ? `?careerId=${encodeURIComponent(careerId)}` : '';
-    const res = await fetch(`${BASE}/user/redacao${query}`);
+  // Discursivas FGV BACEN 2027 (Padrão Ouro)
+  getRedacaoInfo: async (): Promise<{ career_id: string; career_name: string; banca: string; redacao: any }> => {
+    const res = await fetch(`${BASE}/user/redacao`);
     return res.json();
   },
-  getGoldStandards: async (careerId?: string, themeId?: string): Promise<{ gold_standards: GoldStandardEssay[] }> => {
-    const params = new URLSearchParams();
-    if (careerId) params.append('careerId', careerId);
-    if (themeId) params.append('themeId', themeId);
-    const query = params.toString() ? `?${params.toString()}` : '';
+  getGoldStandards: async (themeId?: string): Promise<{ gold_standards: GoldStandardEssay[] }> => {
+    const query = themeId ? `?themeId=${encodeURIComponent(themeId)}` : '';
     const res = await fetch(`${BASE}/user/redacao/gold-standards${query}`);
     return res.json();
   },
@@ -206,12 +286,12 @@ export const api = {
     });
     return res.json();
   },
-  evaluateRedacao: async (data: { themeTitle: string; themeArea?: string; essayText: string; careerId?: string; goldEssayId?: string }): Promise<any> => {
+  evaluateRedacao: async (data: { themeTitle: string; themeArea?: string; essayText: string; goldEssayId?: string }): Promise<any> => {
     const res = await fetch(`${BASE}/estudo/avaliar-redacao`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
     return res.json();
-  },
+  }
 };

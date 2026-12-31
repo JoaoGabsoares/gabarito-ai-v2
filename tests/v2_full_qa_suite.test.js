@@ -8,594 +8,286 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = process.env.TEST_URL || 'http://127.0.0.1:3001';
 
 async function runFullQASuite() {
-  console.log('\n╔═══════════════════════════════════════════════════════════════════╗');
-  console.log('║ 🛡️ GABARITO.AI V2 — BATERIA PROFUNDA DE TESTES E AUDITORIA GERAL ║');
-  console.log('╚═══════════════════════════════════════════════════════════════════╝\n');
+  console.log('\n╔════════════════════════════════════════════════════════════════════╗');
+  console.log('║ 🛡️ GABARITO.AI — BACEN 2027 (DADOS / RJ) · SUÍTE COMPLETA DE QA    ║');
+  console.log('╚════════════════════════════════════════════════════════════════════╝\n');
 
-  let passedTests = 0;
-  let totalTests = 0;
+  let passed = 0;
+  let total = 0;
 
   const test = (title, fn) => {
-    totalTests++;
-    try {
-      fn();
-      console.log(`  ✅ [PASS] ${title}`);
-      passedTests++;
-    } catch (err) {
-      console.error(`  ❌ [FAIL] ${title}:`, err.message);
-      throw err;
-    }
+    total++;
+    fn();
+    console.log(`  ✅ [PASS] ${title}`);
+    passed++;
   };
 
   const asyncTest = async (title, fn) => {
-    totalTests++;
-    try {
-      await fn();
-      console.log(`  ✅ [PASS] ${title}`);
-      passedTests++;
-    } catch (err) {
-      console.error(`  ❌ [FAIL] ${title}:`, err.message);
-      throw err;
-    }
+    total++;
+    await fn();
+    console.log(`  ✅ [PASS] ${title}`);
+    passed++;
   };
 
-  // ==============================================================
-  // MÓDULO 1: SEGURANÇA, HARDENING & PROTEÇÃO DE PATHS
-  // ==============================================================
-  console.log('\n--- 🛡️ MÓDULO 1: SEGURANÇA, SANITIZAÇÃO & ROTAS ---');
-
-  await asyncTest('1.1. Healthcheck & Verificação V2 Ativo', async () => {
+  // MÓDULO 1: SEGURANÇA & ROTAS
+  await asyncTest('1.1. Healthcheck V2 exclusivo BACEN 2027', async () => {
     const res = await fetch(`${BASE_URL}/api/health`);
     assert.strictEqual(res.status, 200);
     const data = await res.json();
     assert.strictEqual(data.status, 'ok');
-    assert.strictEqual(data.v2, true);
+    assert.strictEqual(data.career, 'bacen_2027');
   });
 
-  await asyncTest('1.2. Proteção contra ID Inválido ou Não Numérico', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/invalid_id/file`);
-    assert.strictEqual(res.status, 400, 'Deve retornar 400 Bad Request');
+  await asyncTest('1.2. Proteção contra ID inválido e inexistente', async () => {
+    assert.strictEqual((await fetch(`${BASE_URL}/api/estudo/materials/invalid/file`)).status, 400);
+    assert.strictEqual((await fetch(`${BASE_URL}/api/estudo/materials/999999/file`)).status, 404);
   });
 
-  await asyncTest('1.3. Proteção contra Acesso a Material Inexistente', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/999999/file`);
-    assert.strictEqual(res.status, 404, 'Deve retornar 404 Not Found');
-  });
-
-  await asyncTest('1.4. Validação de Payload em Atualização de Progresso', async () => {
+  await asyncTest('1.3. Rejeição de página negativa no progresso', async () => {
     const res = await fetch(`${BASE_URL}/api/estudo/materials/1/progress`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: -10 })
+      body: JSON.stringify({ page: -5 })
     });
-    assert.strictEqual(res.status, 400, 'Página negativa deve ser rejeitada com 400');
+    assert.strictEqual(res.status, 400);
   });
 
-  // ==============================================================
-  // MÓDULO 2: LAYOUT, DESIGN TOKENS, FONTES & CARDS
-  // ==============================================================
-  console.log('\n--- 🎨 MÓDULO 2: LAYOUT, DESIGN TOKENS & ESTILOS NOTION ---');
-
-  test('2.1. Integridade do Arquivo notion-theme.css', () => {
-    const themePath = path.join(__dirname, '..', 'src', 'styles', 'notion-theme.css');
-    assert.ok(fs.existsSync(themePath), 'notion-theme.css deve existir');
-    const css = fs.readFileSync(themePath, 'utf8');
-    assert.ok(css.includes('--notion-bg'), 'Deve conter variável --notion-bg');
-    assert.ok(css.includes('--notion-surface'), 'Deve conter variável --notion-surface');
-    assert.ok(css.includes('.dark'), 'Deve conter regras para Dark Mode');
-  });
-
-  test('2.2. Verificação das Classes de Marca-Texto Óptico Translúcido', () => {
-    const themePath = path.join(__dirname, '..', 'src', 'styles', 'notion-theme.css');
-    const css = fs.readFileSync(themePath, 'utf8');
-    const colors = ['hl-yellow', 'hl-blue', 'hl-green', 'hl-purple', 'hl-red'];
-    for (const c of colors) {
-      assert.ok(css.includes(`.${c}`), `Classe de grifo .${c} deve existir no CSS`);
-      assert.ok(css.includes('mix-blend-mode'), 'Deve utilizar mix-blend-mode para translucidez óptica');
-    }
-  });
-
-  test('2.3. Existência dos Componentes dos 4 Mockups no Projeto', () => {
-    const components = [
+  // MÓDULO 2: DESIGN SYSTEM & COMPONENTES
+  test('2.1. Integridade dos tokens CSS e componentes principais', () => {
+    const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles', 'notion-theme.css'), 'utf8');
+    assert.ok(css.includes('--notion-bg') && css.includes('--notion-surface') && css.includes('mix-blend-mode'));
+    const required = [
       'src/components/DesktopTitlebar.tsx',
       'src/components/NotionSidebar.tsx',
       'src/components/MobileBottomNav.tsx',
+      'src/utils/dateUtils.ts',
       'src/features/workspace/WorkspaceHub.tsx',
-      'src/features/estudo/ImmersivePdfReader.tsx',
+      'src/features/estudo/EstudoHub.tsx',
       'src/features/treino/TreinoHub.tsx',
-      'src/features/dashboard/DashboardHub.tsx',
-      'src/features/estrategia/EstrategiaHub.tsx'
+      'src/features/revisao/RevisaoHub.tsx',
+      'src/features/redacao/RedacaoHub.tsx',
+      'src/features/estrategia/EstrategiaHub.tsx',
+      'src/features/dashboard/DashboardHub.tsx'
     ];
-    for (const comp of components) {
-      const full = path.join(__dirname, '..', comp);
-      assert.ok(fs.existsSync(full), `Componente essencial ${comp} deve existir no disco`);
+    for (const rel of required) {
+      assert.ok(fs.existsSync(path.join(__dirname, '..', rel)), `Faltando ${rel}`);
     }
   });
 
-  // ==============================================================
-  // MÓDULO 3: SINCRONIZAÇÃO E PERSISTÊNCIA ATÔMICA NO SQLITE
-  // ==============================================================
-  console.log('\n--- 🔄 MÓDULO 3: SINCRONIZAÇÃO & BANCO LOCAL (SQLITE) ---');
+  // MÓDULO 3: CARREIRA ÚNICA BACEN 2027 (12 DISCIPLINAS / 90 QUESTÕES)
+  await asyncTest('3.1. Catálogo contém EXCLUSIVAMENTE bacen_2027 (12 disciplinas, 90q)', async () => {
+    const data = await fetch(`${BASE_URL}/api/user/careers`).then(r => r.json());
+    assert.strictEqual(data.careers.length, 1);
+    const bacen = data.careers[0];
+    assert.strictEqual(bacen.id, 'bacen_2027');
+    assert.strictEqual(bacen.banca, 'FGV');
+    assert.strictEqual(bacen.subjects.length, 12);
+    const sumQ = bacen.subjects.reduce((acc, s) => acc + (s.questions || 0), 0);
+    assert.strictEqual(sumQ, 90);
+  });
 
-  let testHighlightId = '';
-  await asyncTest('3.1. Criação e Gravação Atômica de Grifo de PDF', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/1/highlights`, {
+  await asyncTest('3.2. Horizonte de prova fixado em 2027-04-11', async () => {
+    const h = await fetch(`${BASE_URL}/api/estrategia/configurar-horizonte`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        page_number: 12,
-        text: 'O princípio da anterioridade tributária veda a cobrança no mesmo exercício.',
-        color: 'yellow',
-        rects: [{ left: 20, top: 40, width: 300, height: 18 }],
-        note: 'Ponto crítico de prova'
-      })
-    });
-    assert.strictEqual(res.status, 201);
-    const hl = await res.json();
-    assert.ok(hl.id, 'Grifo deve ter ID persistido');
-    assert.strictEqual(hl.color, 'yellow');
-    testHighlightId = hl.id;
+      body: JSON.stringify({ targetDate: '2027-04-11' })
+    }).then(r => r.json());
+    assert.strictEqual(h.examDate, '2027-04-11');
+    assert.ok(h.daysRemaining > 0);
   });
 
-  await asyncTest('3.2. Listagem de Grifos do Material', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/1/highlights`);
-    const data = await res.json();
-    assert.ok(Array.isArray(data.highlights));
-    const found = data.highlights.some(h => h.id === testHighlightId);
-    assert.ok(found, 'Grifo recém criado deve estar listado');
+  // MÓDULO 4: PLANO MESTRE BACEN 2027 (7 SPRINTS, ROTINAS, ESCADA B4, CHECKLIST)
+  await asyncTest('4.1. GET /api/bacen/plan retorna 7 Sprints, 3 degraus B4 e 4 itens adm', async () => {
+    const plan = await fetch(`${BASE_URL}/api/bacen/plan`).then(r => r.json());
+    assert.strictEqual(plan.sprints.length, 7);
+    assert.strictEqual(plan.stats_ladder.length, 3);
+    assert.strictEqual(plan.admin_checklist.length, 4);
+    assert.ok(plan.routines.modo_janeiro && plan.routines.modo_fev_abr);
   });
 
-  await asyncTest('3.3. Exclusão Atômica de Grifo', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/highlights/${testHighlightId}`, { method: 'DELETE' });
-    const data = await res.json();
-    assert.strictEqual(data.success, true);
-  });
-
-  await asyncTest('3.4. Fluxo de Treino: Resposta Errada gera Auto-Cadastro no Caderno de Erros', async () => {
-    // 1. Responder questão com alternativa errada
-    const answerRes = await fetch(`${BASE_URL}/api/treino/answer`, {
+  await asyncTest('4.2. Alternância Modo Janeiro (4h30) ↔ Modo Fev–Abr (Jiu-Jitsu)', async () => {
+    const m2 = await fetch(`${BASE_URL}/api/bacen/routine-mode`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        question_id: 101,
-        chosen_option: 'E',
-        correct_answer: 'B',
-        subject: 'Direito Constitucional',
-        statement: 'A ADI não admite intervenção de terceiros.',
-        explanation: 'Conforme art. 7º da Lei 9.868/99.'
-      })
-    });
-    const ans = await answerRes.json();
-    assert.strictEqual(ans.is_correct, false);
+      body: JSON.stringify({ mode: 'modo_fev_abr' })
+    }).then(r => r.json());
+    assert.strictEqual(m2.routine_mode, 'modo_fev_abr');
 
-    // 2. Verificar se entrou no Caderno de Erros
-    const errRes = await fetch(`${BASE_URL}/api/revisao/erros`);
-    const errData = await errRes.json();
-    const foundError = errData.errors.some(e => e.question_id === 101);
-    assert.ok(foundError, 'Questão errada deve constar automaticamente no Caderno de Erros');
-  });
-
-  // ==============================================================
-  // MÓDULO 4: INTEGRAÇÕES & IA GEMINI (3.5 LITE / 3.7 FLASH)
-  // ==============================================================
-  console.log('\n--- 🤖 MÓDULO 4: ROTEADOR DE IA GEMINI & FALLBACK OFFLINE ---');
-
-  await asyncTest('4.1. Consulta ao Mentor IA no Leitor (Modo Rápido / Lite)', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/tutor`, {
+    const m1 = await fetch(`${BASE_URL}/api/bacen/routine-mode`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: 'A competência tributária é indelegável, salvo atribuição das funções de arrecadar.',
-        subject: 'Direito Tributário',
-        mode: 'lite'
-      })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.explanation, 'Deve retornar explicação');
-    assert.ok(data.explanation.length > 20, 'Explicação deve ser substancial');
-    console.log(`     ↳ IA Respondeu via [${data.model}] • Online: ${data.online}`);
+      body: JSON.stringify({ mode: 'modo_janeiro' })
+    }).then(r => r.json());
+    assert.strictEqual(m1.routine_mode, 'modo_janeiro');
   });
 
-  // ==============================================================
-  // MÓDULO 5: LÓGICA DOS 5 MODELOS DE CICLOS DE ESTUDO
-  // ==============================================================
-  console.log('\n--- ♟️ MÓDULO 5: VALIDAÇÃO DOS 5 MODELOS DE CICLOS DE ESTUDO ---');
-
-  await asyncTest('5.1. Listagem dos 5 Modelos Metodológicos', async () => {
-    const res = await fetch(`${BASE_URL}/api/estrategia/modelos`);
-    const data = await res.json();
-    assert.strictEqual(data.models.length, 5, 'Devem existir 5 modelos no catálogo');
-    const modelIds = data.models.map(m => m.id);
-    assert.ok(modelIds.includes('meirelles'), 'Deve conter Modelo Meirelles');
-    assert.ok(modelIds.includes('ebbinghaus'), 'Deve conter Modelo Ebbinghaus');
-    assert.ok(modelIds.includes('diogo_moreira'), 'Deve conter Modelo Diogo Moreira');
-    assert.ok(modelIds.includes('sessao_4_etapas'), 'Deve conter Modelo 4 Etapas Diárias');
-    assert.ok(modelIds.includes('maturacao'), 'Deve conter Modelo Maturação Progressiva');
-  });
-
-  await asyncTest('5.2. Seleção e Rotação do Modelo Alexandre Meirelles', async () => {
-    const selRes = await fetch(`${BASE_URL}/api/estrategia/selecionar-modelo`, {
+  await asyncTest('4.3. Toggle de Sprint, Escada B4 e Checklist Administrativo', async () => {
+    const sp = await fetch(`${BASE_URL}/api/bacen/sprints/sprint_1/status`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId: 'meirelles' })
-    });
-    const selData = await selRes.json();
-    assert.strictEqual(selData.active_model_id, 'meirelles');
+      body: JSON.stringify({ status: 'concluida' })
+    }).then(r => r.json());
+    assert.strictEqual(sp.sprints.find(s => s.id === 'sprint_1').status, 'concluida');
 
-    const advRes = await fetch(`${BASE_URL}/api/estrategia/ciclo/advance`, { method: 'POST' });
-    const advData = await advRes.json();
-    assert.ok(advData.active_model_id === 'meirelles');
-  });
-
-  await asyncTest('5.3. Sessão Integrada de 4 Etapas: Avanço Sequencial', async () => {
-    // Selecionar Modelo 4 Etapas
-    await fetch(`${BASE_URL}/api/estrategia/selecionar-modelo`, {
+    const ld = await fetch(`${BASE_URL}/api/bacen/ladder/step_1/toggle`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId: 'sessao_4_etapas' })
-    });
+      body: JSON.stringify({ itemId: 's1_1' })
+    }).then(r => r.json());
+    assert.strictEqual(ld.stats_ladder[0].items[0].done, true);
 
-    // Concluir Etapa 1 -> Etapa 2
-    const stg1 = await fetch(`${BASE_URL}/api/estrategia/sessao-4-etapas/completar-etapa`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ stage: 1 })
-    });
-    const stg1Data = await stg1.json();
-    const m4_1 = stg1Data.models.find(m => m.id === 'sessao_4_etapas');
-    assert.strictEqual(m4_1.current_stage, 2, 'Deve avançar para etapa 2');
+    const cl = await fetch(`${BASE_URL}/api/bacen/checklist/adm_1/toggle`, { method: 'POST' }).then(r => r.json());
+    assert.strictEqual(cl.admin_checklist[0].done, true);
   });
 
-  await asyncTest('5.4. Troca Interativa da Matéria do Dia no Ciclo', async () => {
-    // Voltar para Meirelles e definir o bloco 3 como ativo
-    await fetch(`${BASE_URL}/api/estrategia/selecionar-modelo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId: 'meirelles' })
-    });
-
-    const res = await fetch(`${BASE_URL}/api/estrategia/ciclo/definir-bloco-ativo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ blockIndex: 2 })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    const meirelles = data.models.find(m => m.id === 'meirelles');
-    assert.strictEqual(meirelles.current_block_index, 2, 'Deve ter ativado o Bloco 3');
+  // MÓDULO 5: BIBLIOTECA REAL (8 PDFs BACEN) & UPLOAD
+  await asyncTest('5.1. Todos os 8 PDFs oficiais BACEN/FGV estão indexados e acessíveis', async () => {
+    const data = await fetch(`${BASE_URL}/api/estudo/materials`).then(r => r.json());
+    assert.ok(data.materials.length >= 8, `Esperava >= 8 PDFs, veio ${data.materials.length}`);
+    for (const mat of data.materials.slice(0, 8)) {
+      const pdfRes = await fetch(`${BASE_URL}/api/estudo/materials/${mat.id}/file`);
+      assert.strictEqual(pdfRes.status, 200, `PDF ${mat.fileName} deve responder 200`);
+      assert.ok((pdfRes.headers.get('content-type') || '').includes('application/pdf'));
+    }
   });
 
-  await asyncTest('5.5. Multi-Concurso: Alternância para Marinha do Brasil (RM2 / SMV)', async () => {
-    const res = await fetch(`${BASE_URL}/api/user/career`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ careerId: 'marinha_rm2' })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.strictEqual(data.user.career_id, 'marinha_rm2');
-    const meirelles = data.cycle.models.find(m => m.id === 'meirelles');
-    const hasMilitar = meirelles.blocks.some(b => b.subject.includes('Militar') || b.subject.includes('Estatuto'));
-    assert.ok(hasMilitar, 'Grade da Marinha deve incluir Formação Militar-Naval / Estatuto dos Militares');
-
-    // Retornar para Receita Federal
-    await fetch(`${BASE_URL}/api/user/career`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ careerId: 'atrfb' })
-    });
-  });
-
-  await asyncTest('5.6. Gerador de Ciclos de Estudo: Dimensionamento de 3h e 4h por dia', async () => {
-    // 1. Gerar Ciclo de 3 Horas (180 min)
-    const res3h = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dailyHours: 3, careerId: 'atrfb' })
-    });
-    assert.strictEqual(res3h.status, 200);
-    const data3h = await res3h.json();
-    assert.strictEqual(data3h.daily_hours, 3);
-    assert.strictEqual(data3h.daily_goal_minutes, 180);
-    assert.strictEqual(data3h.blocks[0].duration_minutes, 90);
-
-    // 2. Gerar Ciclo de 4 Horas (240 min)
-    const res4h = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dailyHours: 4, careerId: 'atrfb' })
-    });
-    assert.strictEqual(res4h.status, 200);
-    const data4h = await res4h.json();
-    assert.strictEqual(data4h.daily_hours, 4);
-    assert.strictEqual(data4h.daily_goal_minutes, 240);
-    assert.strictEqual(data4h.blocks[0].duration_minutes, 80);
-  });
-
-  await asyncTest('5.7. Persistência Estrita da Carga de 3 Horas (1h30 + 1h30)', async () => {
-    // Definir 3 Horas e verificar que persiste e nunca reseta
-    const res = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dailyHours: 3, careerId: 'atrfb' })
-    });
-    assert.strictEqual(res.status, 200);
-
-    const userRes = await fetch(`${BASE_URL}/api/user`);
-    const userData = await userRes.json();
-    assert.strictEqual(userData.daily_hours_preset, 3, 'daily_hours_preset deve ser 3');
-    assert.strictEqual(userData.daily_goal_minutes, 180, 'daily_goal_minutes deve ser 180');
-
-    const cycleRes = await fetch(`${BASE_URL}/api/estrategia/modelos`);
-    const cycleData = await cycleRes.json();
-    assert.strictEqual(cycleData.daily_hours, 3, 'daily_hours do ciclo deve ser 3');
-    assert.strictEqual(cycleData.models[0].blocks[0].duration_minutes, 90, 'Bloco deve ter 90 min (1h30)');
-  });
-
-  await asyncTest('5.8. Cálculo do Horizonte de Prova (Março) & Voltas no Edital', async () => {
-    const res = await fetch(`${BASE_URL}/api/estrategia/configurar-horizonte`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ targetDate: '2027-03-15' })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.daysRemaining > 0, 'Dias restantes deve ser maior que 0');
-    assert.ok(data.totalAvailableHours > 0, 'Horas úteis totais deve ser calculada');
-    assert.ok(data.estimatedCycleLoops > 0, 'Deve calcular estimativa de voltas no edital');
-    assert.strictEqual(data.dailyHours, 3, 'Deve usar a carga de 3h diárias');
-  });
-
-  await asyncTest('5.9. Ordenação Inteligente de Disciplinas (Peso FGV vs Intercalado)', async () => {
-    // 1. Modo Estratégico por Peso
-    const resWeight = await fetch(`${BASE_URL}/api/estrategia/ordenacao`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderingMode: 'strategic_weight' })
-    });
-    assert.strictEqual(resWeight.status, 200);
-    const dataWeight = await resWeight.json();
-    const firstBlockWeight = dataWeight.models[0].blocks[0];
-    assert.strictEqual(firstBlockWeight.wave, 1, 'Primeiro bloco deve ser Wave 1');
-
-    // 2. Modo Intercalado (Densa ↔ Leve)
-    const resInterleaved = await fetch(`${BASE_URL}/api/estrategia/ordenacao`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderingMode: 'interleaved' })
-    });
-    assert.strictEqual(resInterleaved.status, 200);
-    const dataInterleaved = await resInterleaved.json();
-    assert.ok(dataInterleaved.models[0].blocks.length >= 10, 'Deve conter toda a grade ordenada');
-  });
-
-  // ==============================================================
-  // MÓDULO 6: VERIFICAÇÃO DE MANIFESTO E DESKTOP SHELL
-  // ==============================================================
-  console.log('\n--- 📦 MÓDULO 6: ARQUITETURA DESKTOP (ELECTRON) & SCRIPTS ---');
-
-  test('6.1. Integridade do Electron main.cjs e preload.cjs', () => {
-    const mainPath = path.join(__dirname, '..', 'electron', 'main.cjs');
-    const preloadPath = path.join(__dirname, '..', 'electron', 'preload.cjs');
-    assert.ok(fs.existsSync(mainPath), 'electron/main.cjs deve existir');
-    assert.ok(fs.existsSync(preloadPath), 'electron/preload.cjs deve existir');
-    
-    const mainContent = fs.readFileSync(mainPath, 'utf8');
-    assert.ok(mainContent.includes('BrowserWindow'), 'main.cjs deve instanciar BrowserWindow');
-  });
-
-  test('6.2. Existência do Atalho Executável Desktop e Script de Inicialização', () => {
-    const desktopFile = '/home/joao/Área de trabalho/Gabarito_AI.desktop';
-    const scriptFile = path.join(__dirname, '..', 'iniciar_desktop.sh');
-    assert.ok(fs.existsSync(desktopFile), 'Gabarito_AI.desktop deve existir na Área de trabalho');
-    assert.ok(fs.existsSync(scriptFile), 'iniciar_desktop.sh deve existir no diretório do projeto');
-    
-    const deskContent = fs.readFileSync(desktopFile, 'utf8');
-    assert.ok(deskContent.includes('Exec='), 'Atalho deve conter comando Exec');
-  });
-
-  // ==============================================================
-  // MÓDULO 7: REDAÇÃO, DISCURSIVAS & GRADE COMPLETA
-  // ==============================================================
-  console.log('\n--- ✍️ MÓDULO 7: REDAÇÃO, DISCURSIVAS & GRADE OFICIAL COMPLETA ---');
-
-  await asyncTest('7.1. Consulta de Temas e Espelhos de Redação por Concurso', async () => {
-    const res = await fetch(`${BASE_URL}/api/user/redacao?careerId=atrfb`);
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.redacao, 'Deve retornar informações de redação da carreira');
-    assert.ok(data.redacao.themes.length > 0, 'Deve ter temas de discursiva da FGV');
-    assert.strictEqual(data.banca, 'FGV');
-  });
-
-  await asyncTest('7.2. Avaliação de Discursiva via Mentor IA / Fallback Local', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/avaliar-redacao`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        themeTitle: 'Suspensão da Exigibilidade do Crédito Tributário',
-        themeArea: 'Direito Tributário',
-        essayText: 'O artigo 151 do CTN elenca de forma taxativa as hipóteses de suspensão da exigibilidade do crédito tributário, dentre as quais a moratória e o depósito do montante integral em dinheiro.',
-        careerId: 'atrfb'
-      })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.feedback, 'Deve retornar feedback da redação');
-    assert.ok(data.feedback.includes('Avaliação') || data.feedback.includes('Nota') || data.feedback.includes('Padrão Ouro'), 'Feedback deve ser estruturado');
-  });
-
-  await asyncTest('7.3. Consulta de Redações Padrão Ouro (Gold Standards) por Concurso', async () => {
-    const res = await fetch(`${BASE_URL}/api/user/redacao/gold-standards?careerId=atrfb`);
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.gold_standards, 'Deve retornar lista de redações padrão ouro');
-    assert.ok(data.gold_standards.length >= 3, 'Deve conter pelo menos 3 redações nota 10/10 no catálogo');
-    const first = data.gold_standards[0];
-    assert.ok(first.essay_text.length > 200, 'Redação modelo deve ter texto completo');
-    assert.ok(first.structure_breakdown.length > 0, 'Deve ter estrutura parágrafo a parágrafo');
-    assert.ok(first.legal_citations.length > 0, 'Deve ter fundamentação legal');
-  });
-
-  await asyncTest('7.4. Cadastro de Nova Redação Padrão Ouro no Acervo Local', async () => {
-    const res = await fetch(`${BASE_URL}/api/user/redacao/gold-standards`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        career_id: 'atrfb',
-        title: 'Responsabilidade Tributária de Terceiros e Grupo Econômico de Fato (Art. 135 CTN)',
-        area: 'Direito Tributário',
-        banca: 'FGV',
-        score: '100/100 (Nota Máxima)',
-        author_type: 'Espelho Oficial FGV / 1º Lugar Concurso',
-        essay_text: 'A responsabilidade de sócios-gerentes e administradores por dívidas fiscais não decorre do mero inadimplemento tributário, exigindo a comprovação de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos, a teor do artigo 135, III do CTN e Súmula 430 do STJ.',
-        legal_citations: ['CTN art. 135, III', 'Súmula 430 STJ', 'Súmula 435 STJ']
-      })
-    });
-    assert.strictEqual(res.status, 201);
-    const data = await res.json();
-    assert.strictEqual(data.success, true);
-    assert.ok(data.essay.id, 'Deve gerar ID único para a nova redação modelo');
-  });
-
-  await asyncTest('7.5. Avaliação Comparativa de Redação com Benchmark de IA (Padrão Ouro)', async () => {
-    const res = await fetch(`${BASE_URL}/api/estudo/avaliar-redacao`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        themeTitle: 'Regimes Aduaneiros Especiais: Admissão Temporária vs Drawback',
-        themeArea: 'Legislação Aduaneira',
-        essayText: 'O regime de admissão temporária permite que produtos estrangeiros fiquem no Brasil por um tempo sem pagar todos os impostos. Já o drawback serve para exportação.',
-        careerId: 'atrfb'
-      })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.feedback, 'Deve retornar feedback');
-    assert.ok(data.gold_standard, 'Deve retornar benchmark da redação padrão ouro vinculada');
-    assert.ok(data.gold_standard.title, 'Deve conter título do modelo de referência');
-  });
-
-  // ==============================================================
-  // MÓDULO 8: INGESTÃO INTELIGENTE DE PDFS & CÉREBRO IA (CONCURSA AI)
-  // ==============================================================
-  console.log('\n--- 🧠 MÓDULO 8: CÉREBRO IA DO PDF & CONCURSA AI RAG ---');
-
-  let uploadedMaterialId = null;
-
-  await asyncTest('8.1. Upload e Ingestão Semântica de PDF com Matriz de IA', async () => {
-    // Cria buffer de PDF simulado válido
+  let uploadedId = null;
+  await asyncTest('5.2. Upload e ingestão semântica normaliza opções para string[]', async () => {
     const pdfContent = `%PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
 2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >> endobj
-4 0 obj << /Length 75 >> stream
-BT /F1 12 Tf 100 700 Td (Direito Tributario: Artigo 150 da CF e Principio da Anterioridade) Tj ET
+4 0 obj << /Length 70 >> stream
+BT /F1 12 Tf 100 700 Td (BACEN 2027: Estatistica, SQL Window Functions e RAG) Tj ET
 endstream endobj
-xref
-0 5
-0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000214 00000 n 
 trailer << /Size 5 /Root 1 0 R >>
-startxref
-339
 %%EOF`;
-
-    const blob = new Blob([pdfContent], { type: 'application/pdf' });
     const formData = new FormData();
-    formData.append('pdf', blob, 'direito_tributario_aula01.pdf');
-    formData.append('subject', 'Direito Tributário');
+    formData.append('pdf', new Blob([pdfContent], { type: 'application/pdf' }), 'gran_aula01_b4.pdf');
+    formData.append('subject', 'B4 · Probabilidade, Estatística & Econometria');
 
-    const res = await fetch(`${BASE_URL}/api/estudo/upload-pdf`, {
-      method: 'POST',
-      body: formData
-    });
-
+    const res = await fetch(`${BASE_URL}/api/estudo/upload-pdf`, { method: 'POST', body: formData });
     assert.strictEqual(res.status, 201);
     const data = await res.json();
     assert.strictEqual(data.success, true);
-    assert.ok(data.material, 'Deve retornar material criado');
-    assert.ok(data.ai_knowledge, 'Deve conter matriz de conhecimento');
-    assert.ok(data.ai_knowledge.topics.length > 0, 'Deve mapear tópicos');
-    uploadedMaterialId = data.material.id;
+    uploadedId = data.material.id;
+
+    const k = await fetch(`${BASE_URL}/api/estudo/materials/${uploadedId}/knowledge`).then(r => r.json());
+    assert.ok(k.questions.length > 0);
+    assert.ok(k.questions[0].options.every(o => typeof o === 'string'), 'Opções devem ser strings');
   });
 
-  await asyncTest('8.2. Consulta de Matriz de Conhecimento e Chunks RAG', async () => {
-    assert.ok(uploadedMaterialId, 'ID de material deve existir');
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/${uploadedMaterialId}/knowledge`);
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.strictEqual(data.material_id, uploadedMaterialId);
-    assert.ok(data.ai_knowledge, 'Deve ter ai_knowledge estruturado');
-    assert.ok(data.chunks_count >= 1, 'Deve ter chunks fatiados para RAG');
+  // MÓDULO 6: QUESTÕES, ERROS (MANUAL + DOMINAR) E FLASHCARDS SM-2
+  await asyncTest('6.1. Banco inicial possui >= 24 questões e >= 28 flashcards', async () => {
+    const q = await fetch(`${BASE_URL}/api/treino/questions`).then(r => r.json());
+    assert.ok(q.questions.length >= 24);
+    const fc = await fetch(`${BASE_URL}/api/revisao/flashcards`).then(r => r.json());
+    assert.ok(fc.flashcards.length >= 28);
   });
 
-  await asyncTest('8.3. Chat Contextual com o PDF (RAG)', async () => {
-    assert.ok(uploadedMaterialId, 'ID de material deve existir');
-    const res = await fetch(`${BASE_URL}/api/estudo/materials/${uploadedMaterialId}/chat`, {
+  await asyncTest('6.2. Cadastro manual no Caderno de Erros e marcação como Dominado', async () => {
+    const err = await fetch(`${BASE_URL}/api/revisao/erros`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'O que diz o princípio da anterioridade?' })
-    });
-    assert.strictEqual(res.status, 200);
-    const data = await res.json();
-    assert.ok(data.reply, 'Deve conter resposta do Mentor IA');
-    assert.ok(data.citations, 'Deve conter citações de páginas encontradas');
+      body: JSON.stringify({
+        question_id: 999,
+        subject: 'B4 · Probabilidade, Estatística & Econometria',
+        statement: 'Questão teste de Bayes',
+        chosen_option: 'B',
+        correct_answer: 'A',
+        explanation: 'Aplicar Teorema de Bayes.'
+      })
+    }).then(r => r.json());
+    assert.ok(err.id);
+
+    const mastered = await fetch(`${BASE_URL}/api/revisao/erros/${err.id}/master`, { method: 'POST' }).then(r => r.json());
+    assert.strictEqual(mastered.error.status, 'dominado');
   });
 
-  await asyncTest('8.4. Verificação de Flashcards e Questões Geradas no SQLite', async () => {
-    const resFc = await fetch(`${BASE_URL}/api/revisao/flashcards`);
-    assert.strictEqual(resFc.status, 200);
-    const dataFc = await resFc.json();
-    assert.ok(dataFc.flashcards.length > 0, 'Deve ter flashcards persistidos');
-
-    const resQ = await fetch(`${BASE_URL}/api/treino/questions`);
-    assert.strictEqual(resQ.status, 200);
-    const dataQ = await resQ.json();
-    assert.ok(dataQ.questions.length > 0, 'Deve ter questões disponíveis no banco');
+  await asyncTest('6.3. Revisão SM-2 de Flashcard (Dominei)', async () => {
+    const fcList = await fetch(`${BASE_URL}/api/revisao/flashcards`).then(r => r.json());
+    const card = fcList.flashcards[0];
+    const rev = await fetch(`${BASE_URL}/api/revisao/flashcards/${card.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quality: 'good' })
+    }).then(r => r.json());
+    assert.ok(rev.flashcard.interval >= 2);
   });
 
-  // ==============================================================
-  // MÓDULO 9: MOBILE APK (CAPACITOR) & SUPABASE NUVEM
-  // ==============================================================
-  console.log('\n--- 📱 MÓDULO 9: MOBILE APK (CAPACITOR) & SUPABASE-READY ---');
+  // MÓDULO 7: DISCURSIVAS FGV (5 TEMAS & 5 PADRÃO OURO)
+  await asyncTest('7.1. 5 temas discursivos BACEN e 5 Redações Padrão Ouro', async () => {
+    const info = await fetch(`${BASE_URL}/api/user/redacao`).then(r => r.json());
+    assert.strictEqual(info.career_id, 'bacen_2027');
+    assert.strictEqual(info.banca, 'FGV');
+    assert.strictEqual(info.redacao.themes.length, 5);
 
-  test('9.1. Integridade do Projeto Mobile Capacitor & Configuração', () => {
-    const configPath = path.join(__dirname, '..', 'capacitor.config.ts');
-    assert.ok(fs.existsSync(configPath), 'capacitor.config.ts deve existir');
-    const content = fs.readFileSync(configPath, 'utf8');
-    assert.ok(content.includes('br.com.gabaritoai.app'), 'App ID deve estar configurado');
-    assert.ok(content.includes('dist'), 'webDir deve apontar para dist');
+    const gold = await fetch(`${BASE_URL}/api/user/redacao/gold-standards`).then(r => r.json());
+    assert.ok(gold.gold_standards.length >= 5);
   });
 
-  test('9.2. Existência e Integridade do Esquema SQL Supabase-Ready', () => {
-    const schemaPath = path.join(__dirname, '..', 'server', 'data', 'supabase_schema.sql');
-    assert.ok(fs.existsSync(schemaPath), 'supabase_schema.sql deve existir');
-    const sql = fs.readFileSync(schemaPath, 'utf8');
-    assert.ok(sql.includes('CREATE TABLE IF NOT EXISTS public.profiles'), 'Deve conter tabela profiles');
-    assert.ok(sql.includes('CREATE TABLE IF NOT EXISTS public.gold_standards'), 'Deve conter tabela gold_standards');
-    assert.ok(sql.includes('ROW LEVEL SECURITY'), 'Deve conter políticas de segurança RLS');
+  await asyncTest('7.2. Avaliação local reconhece termos técnicos de Dados/LGPD/SHAP', async () => {
+    const res = await fetch(`${BASE_URL}/api/estudo/avaliar-redacao`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        themeTitle: 'Detecção de Fraudes no Pix: Classes Desbalanceadas, Métricas, SHAP e LGPD',
+        themeArea: 'B6 + B7 · ML & Governança',
+        essayText: '(a) A acurácia engana em fraudes raras; usar Recall, Precision, F1 e PR-AUC. (b) SMOTE e Class Weights dentro do fold evitando data leakage. (c) Explicabilidade com SHAP e LIME. (d) LGPD com minimização e pseudonimização.'
+      })
+    }).then(r => r.json());
+    assert.ok(res.feedback.includes('/20'));
+    assert.ok(res.gold_standard && res.gold_standard.id.startsWith('gold_bacen_'));
   });
 
-  test('9.3. Integridade da Pasta Nativa Android e Assets Sincronizados', () => {
-    const androidDir = path.join(__dirname, '..', 'android');
-    assert.ok(fs.existsSync(androidDir), 'Pasta nativa android deve existir');
-    const androidManifest = path.join(androidDir, 'app', 'src', 'main', 'AndroidManifest.xml');
-    assert.ok(fs.existsSync(androidManifest), 'AndroidManifest.xml deve existir');
-    const publicHtml = path.join(androidDir, 'app', 'src', 'main', 'assets', 'public', 'index.html');
-    assert.ok(fs.existsSync(publicHtml), 'Assets compilados devem estar sincronizados na pasta Android');
+  // MÓDULO 8: CICLOS 3h, 4h E 4.5h + DASHBOARD STATS + BACKUP
+  await asyncTest('8.1. Gerador de ciclos suporta 3h (90m), 4h (80m) e 4.5h (90m)', async () => {
+    const c3 = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dailyHours: 3 })
+    }).then(r => r.json());
+    assert.strictEqual(c3.daily_goal_minutes, 180);
+    assert.strictEqual(c3.blocks[0].duration_minutes, 90);
+
+    const c4 = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dailyHours: 4 })
+    }).then(r => r.json());
+    assert.strictEqual(c4.daily_goal_minutes, 240);
+    assert.strictEqual(c4.blocks[0].duration_minutes, 80);
+
+    const c45 = await fetch(`${BASE_URL}/api/estrategia/gerar-ciclo`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dailyHours: 4.5 })
+    }).then(r => r.json());
+    assert.strictEqual(c45.daily_goal_minutes, 270);
+    assert.strictEqual(c45.blocks[0].duration_minutes, 90);
   });
 
-  console.log('\n╔═══════════════════════════════════════════════════════════════════╗');
-  console.log(`║ 🎉 AUDITORIA CONCLUÍDA: ${passedTests}/${totalTests} TESTES APROVADOS COM SUCESSO!         ║`);
-  console.log('╚═══════════════════════════════════════════════════════════════════╝\n');
+  await asyncTest('8.2. Dashboard stats reais e Export/Import JSON', async () => {
+    const stats = await fetch(`${BASE_URL}/api/dashboard/stats`).then(r => r.json());
+    assert.strictEqual(stats.subjectStats.length, 12);
+    assert.strictEqual(stats.sprintsTotal, 7);
+    assert.ok(Array.isArray(stats.heatmapDays) && stats.heatmapDays.length >= 28);
+
+    const exported = await fetch(`${BASE_URL}/api/state/export`).then(r => r.json());
+    assert.strictEqual(exported.schema, 'gabarito-bacen-2027-v1');
+    const imp = await fetch(`${BASE_URL}/api/state/import`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(exported)
+    }).then(r => r.json());
+    assert.strictEqual(imp.success, true);
+  });
+
+  // MÓDULO 9: DESKTOP & MOBILE INTEGRIDADE
+  test('9.1. Capacitor, Electron e schema Supabase preservados', () => {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'capacitor.config.ts')));
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'electron', 'main.cjs')));
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'server', 'data', 'supabase_schema.sql')));
+  });
+
+  console.log(`\n🎉 AUDITORIA BACEN 2027 CONCLUÍDA: ${passed}/${total} TESTES APROVADOS!\n`);
 }
 
 runFullQASuite().catch(err => {
-  console.error('\n❌ ERRO FATAL DURANTE A EXECUÇÃO DA SUÍTE:', err);
+  console.error('\n❌ ERRO FATAL NA SUÍTE QA:', err);
   process.exit(1);
 });

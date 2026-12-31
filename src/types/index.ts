@@ -1,18 +1,23 @@
-export type PillarType = 
+export type PillarType =
   | 'workspace'
-  | 'estudo' 
-  | 'treino' 
-  | 'revisao' 
-  | 'estrategia' 
+  | 'estudo'
+  | 'treino'
+  | 'revisao'
+  | 'estrategia'
   | 'redacao'
-  | 'dashboard' 
-  | 'flashcards' 
+  | 'dashboard'
+  | 'flashcards'
   | 'configuracoes';
 
 export interface CareerSubject {
   id: string;
+  code?: string;
+  module?: 'Gerais' | 'Específicos' | string;
   name: string;
   weight: string;
+  questions?: number;
+  level?: string;
+  strategy?: string;
   color: string;
   wave?: number;
 }
@@ -23,6 +28,9 @@ export interface CareerItem {
   shortName: string;
   role: string;
   banca: string;
+  edital?: string;
+  location?: string;
+  examDate?: string;
   totalQuestions?: number;
   subjects: CareerSubject[];
 }
@@ -52,6 +60,120 @@ export interface UserProfile {
   theme: 'dark' | 'light';
 }
 
+export interface BacenScoreStage {
+  label: string;
+  format: string;
+  points: number;
+  pct: string;
+  cutoff: string;
+}
+
+export interface BacenWeeklyDay {
+  day: string;
+  morning: string;
+  night1: string;
+  night2: string;
+}
+
+export interface BacenRoutineMode {
+  id: 'modo_janeiro' | 'modo_fev_abr';
+  name: string;
+  period: string;
+  dailyHours: number;
+  summary: string;
+  weekly_grid: BacenWeeklyDay[];
+}
+
+export interface BacenSprint {
+  id: string;
+  number: number;
+  title: string;
+  period: string;
+  phase: string;
+  rhythm: string;
+  focus: string;
+  deliverable: string;
+  targetPdfs: string[];
+  status: 'planejada' | 'em_andamento' | 'concluida';
+}
+
+export interface StatsLadderItem {
+  id: string;
+  label: string;
+  done: boolean;
+}
+
+export interface StatsLadderStep {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: StatsLadderItem[];
+}
+
+export interface AdminChecklistItem {
+  id: string;
+  date: string;
+  label: string;
+  done: boolean;
+}
+
+export interface BacenPlan {
+  routine_mode: 'modo_janeiro' | 'modo_fev_abr';
+  score_blueprint: {
+    total_max: number;
+    target_rj_discursivas: number;
+    vacancies_rj: string;
+    exam_date: string;
+    stages: BacenScoreStage[];
+  };
+  routines: {
+    modo_janeiro: BacenRoutineMode;
+    modo_fev_abr: BacenRoutineMode;
+  };
+  sprints: BacenSprint[];
+  stats_ladder: StatsLadderStep[];
+  admin_checklist: AdminChecklistItem[];
+  horizon?: ExamHorizonInfo;
+  career?: CareerItem;
+}
+
+export interface SubjectStat {
+  id: string;
+  code?: string;
+  module?: string;
+  name: string;
+  questionsCount: number;
+  bankQuestions: number;
+  flashcardsCount: number;
+  level?: string;
+  wave?: number;
+  color: string;
+  answered: number;
+  correct: number;
+  accuracy: number | null;
+}
+
+export interface DashboardStats {
+  monthLabel: string;
+  total_xp: number;
+  streak_days: number;
+  totalAnswered: number;
+  totalCorrect: number;
+  overallAccuracy: number | null;
+  materialsCount: number;
+  flashcardsCount: number;
+  pendingErrors: number;
+  masteredErrors: number;
+  sprintsCompleted: number;
+  sprintsTotal: number;
+  ladderDone: number;
+  ladderTotal: number;
+  checklistDone: number;
+  checklistTotal: number;
+  subjectStats: SubjectStat[];
+  heatmapDays: { day: number; count: number }[];
+}
+
 export interface PdfTopic {
   title: string;
   description: string;
@@ -71,12 +193,15 @@ export interface GeneratedFlashcard {
   legal_ref?: string;
   subject?: string;
   material_id?: number;
+  repetitions?: number;
+  interval?: number;
+  next_review_at?: string;
 }
 
 export interface GeneratedQuestion {
   id?: number;
   statement: string;
-  options: { id: string; text: string }[];
+  options: (string | { id: string; text: string })[];
   correct_answer: string;
   explanation: string;
   difficulty?: string;
@@ -101,7 +226,8 @@ export interface MaterialItem {
   id: number;
   title: string;
   subject: string;
-  filePath: string;
+  filePath?: string;
+  relativePath?: string;
   fileName: string;
   fileSize?: number;
   totalPages: number;
@@ -152,7 +278,7 @@ export interface QuestionItem {
   banca: string;
   year: number;
   statement: string;
-  options: string[];
+  options: (string | { id: string; text: string })[];
   correct_answer: string;
   explanation: string;
 }
@@ -172,11 +298,17 @@ export interface ErrorItem {
 
 export interface CycleBlock {
   id: string;
+  subject_id?: string;
+  code?: string;
+  module?: string;
   subject: string;
   duration_minutes: number;
   focus: string;
   color: string;
   wave?: number;
+  level?: string;
+  questions_weight?: number;
+  strategy?: string;
   theory_minutes?: number;
   questions_count?: number;
   review_minutes?: number;
@@ -199,6 +331,7 @@ export interface CycleModelItem {
   focus: string;
   blocks: CycleBlock[];
   stages?: FourStepStage[];
+  phases?: { phase: number; name: string; active: boolean; subjects: string[] }[];
   current_block_index: number;
   total_completed_blocks: number;
   current_stage?: number;
@@ -248,15 +381,13 @@ export interface RedacaoEvaluationResult {
   feedback: string;
   online: boolean;
   model: string;
-  gold_standard_comparison?: {
-    gold_essay_id?: string;
-    gold_essay_title?: string;
-    estimated_score?: number;
-    score_gap?: number;
-    missing_points?: string[];
-    structure_feedback?: string;
-    exemplar_rewrite_snippet?: string;
-  };
+  gold_standard?: {
+    id: string;
+    title: string;
+    score: string;
+    author_type: string;
+    legal_citations: string[];
+  } | null;
 }
 
 export interface StructureBreakdown {
@@ -273,8 +404,8 @@ export interface GoldStandardEssay {
   title: string;
   area: string;
   banca: string;
-  score: string; // Ex: '100/100 (Nota Máxima)'
-  author_type: string; // Ex: 'Espelho Oficial FGV / 1º Lugar Concurso'
+  score: string;
+  author_type: string;
   essay_text: string;
   structure_breakdown: StructureBreakdown[];
   legal_citations: string[];

@@ -7,7 +7,13 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import multer from 'multer';
 import pdfParse from 'pdf-parse';
-import { db, CYCLE_MODELS } from './database.js';
+import {
+  db,
+  DATA_DIR,
+  PROJECT_ROOT,
+  BACEN_CAREER_ID,
+  resolveMaterialPath
+} from './database.js';
 import { GoogleGenAI } from '@google/genai';
 
 dotenv.config();
@@ -22,20 +28,20 @@ app.use(compression());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Configuração de Uploads de PDFs
-const uploadsDir = path.join(__dirname, 'data', 'uploads');
+// Configuração de Uploads de PDFs (respeita DATA_DIR com fallback /tmp em Cloud Run)
+const uploadsDir = path.join(DATA_DIR, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDir),
-  filename: (req, file, cb) => {
+  destination: (_req, _file, cb) => cb(null, uploadsDir),
+  filename: (_req, file, cb) => {
     const cleanName = file.originalname.replace(/[^a-zA-Z0-9_.-]/g, '_');
     cb(null, `${Date.now()}_${cleanName}`);
   }
 });
-const upload = multer({ 
+const upload = multer({
   storage,
   limits: { fileSize: 50 * 1024 * 1024 } // 50MB
 });
@@ -46,13 +52,31 @@ if (process.env.GEMINI_API_KEY) {
   aiClient = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 }
 
+function isAllowedPdfPath(resolvedPath) {
+  const normalized = path.resolve(resolvedPath);
+  const allowedRoots = [
+    path.resolve(PROJECT_ROOT),
+    path.resolve(DATA_DIR),
+    path.resolve('/tmp')
+  ];
+  return (
+    normalized.toLowerCase().endsWith('.pdf') &&
+    allowedRoots.some(root => normalized === root || normalized.startsWith(`${root}${path.sep}`))
+  );
+}
+
 // 1. Healthcheck
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', v2: true, timestamp: new Date().toISOString() });
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    v2: true,
+    career: BACEN_CAREER_ID,
+    timestamp: new Date().toISOString()
+  });
 });
 
-// 2. User & Carreiras
-app.get('/api/user', (req, res) => {
+// 2. User & Carreira (100% BACEN 2027)
+app.get('/api/user', (_req, res) => {
   res.json(db.getUser());
 });
 
@@ -60,19 +84,76 @@ app.put('/api/user', (req, res) => {
   res.json(db.updateUser(req.body));
 });
 
-app.get('/api/user/careers', (req, res) => {
+app.get('/api/user/careers', (_req, res) => {
   res.json({ careers: db.getCareers() });
 });
 
-app.post('/api/user/career', (req, res) => {
-  const { careerId } = req.body;
-  res.json(db.setCareer(careerId));
+app.post('/api/user/career', (_req, res) => {
+  res.json(db.setCareer());
+});
+
+// ============================================================
+// PLANO MESTRE BACEN 2027 (Sprints, Rotinas, Escada B4, Checklist)
+// ============================================================
+app.get('/api/bacen/plan', (_req, res) => {
+  res.json(db.getBacenPlan());
+});
+
+app.post('/api/bacen/routine-mode', (req, res) => {
+  const { mode } = req.body || {};
+  res.json(db.setRoutineMode(mode));
+});
+
+app.post('/api/bacen/sprints/:id/status', (req, res) => {
+  const { status } = req.body || {};
+  const updated = db.updateSprintStatus(req.params.id, status || null);
+  if (!updated) {
+    return res.status(404).json({ error: 'Sprint não encontrada.' });
+  }
+  res.json(updated);
+});
+
+app.post('/api/bacen/ladder/:stepId/toggle', (req, res) => {
+  const { itemId } = req.body || {};
+  const updated = db.toggleLadderItem(req.params.stepId, itemId);
+  if (!updated) {
+    return res.status(404).json({ error: 'Item da Escada B4 não encontrado.' });
+  }
+  res.json(updated);
+});
+
+app.post('/api/bacen/checklist/:id/toggle', (req, res) => {
+  const updated = db.toggleAdminChecklist(req.params.id);
+  if (!updated) {
+    return res.status(404).json({ error: 'Item do checklist administrativo não encontrado.' });
+  }
+  res.json(updated);
+});
+
+// Dashboard Stats Reais
+app.get('/api/dashboard/stats', (_req, res) => {
+  res.json(db.getDashboardStats());
+});
+
+// Backup / Restauração JSON (Desktop <-> Cloud Run / Celular)
+app.get('/api/state/export', (_req, res) => {
+  res.setHeader('Content-Disposition', 'attachment; filename="gabarito-bacen-2027-backup.json"');
+  res.json(db.exportState());
+});
+
+app.post('/api/state/import', (req, res) => {
+  try {
+    const result = db.importState(req.body);
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Falha ao importar backup.' });
+  }
 });
 
 // ============================================================
 // PILAR 1: ESTUDO & PDFS
 // ============================================================
-app.get('/api/estudo/materials', (req, res) => {
+app.get('/api/estudo/materials', (_req, res) => {
   res.json({ materials: db.getMaterials() });
 });
 
@@ -83,13 +164,12 @@ app.get('/api/estudo/materials/:id/file', (req, res) => {
   }
 
   const mat = db.getMaterialById(materialId);
-  if (!mat || !mat.filePath || typeof mat.filePath !== 'string') {
+  if (!mat) {
     return res.status(404).json({ error: 'Material não cadastrado no banco local.' });
   }
 
-  // Prevenção estrita contra Path Traversal
-  const resolvedPath = path.resolve(mat.filePath);
-  if (!fs.existsSync(resolvedPath) || !resolvedPath.endsWith('.pdf')) {
+  const resolvedPath = resolveMaterialPath(mat);
+  if (!resolvedPath || !isAllowedPdfPath(resolvedPath) || !fs.existsSync(resolvedPath)) {
     return res.status(404).json({ error: 'Arquivo PDF não encontrado no disco local.' });
   }
 
@@ -124,92 +204,116 @@ app.delete('/api/estudo/highlights/:id', (req, res) => {
 });
 
 // ============================================================
-// INGESTÃO INTELIGENTE DE PDFS & CÉREBRO IA (ESTILO CONCURSA AI)
+// INGESTÃO INTELIGENTE DE PDFS & CÉREBRO IA (BACEN 2027 · FGV)
 // ============================================================
+function detectBacenSubject(text, suggestedSubject) {
+  if (suggestedSubject && suggestedSubject.trim().length > 0 && suggestedSubject !== 'Geral') {
+    return suggestedSubject;
+  }
+  const lower = (text || '').toLowerCase();
+  if (/bayes|p-valor|arima|econometr|did|psm|rdd|kaplan|sobreviv|pareto|gev|variância|regress/.test(lower)) {
+    return 'B4 · Probabilidade, Estatística & Econometria';
+  }
+  if (/sql|window function|dense_rank|star schema|snowflake|scd|lakehouse|data mesh|nosql|acid/.test(lower)) {
+    return 'B1 · Arquitetura, Modelagem & Bancos de Dados (SQL)';
+  }
+  if (/machine learning|xgboost|random forest|smote|rag|llm|embedding|shap|lime|drift|data leakage|overfitting/.test(lower)) {
+    return 'B6 · Machine Learning, Ciência de Dados & IA (LLMs/RAG)';
+  }
+  if (/spark|airflow|kafka|parquet|etl|elt|dag|pipeline|serverless/.test(lower)) {
+    return 'B3 · Engenharia, Integração & Processamento de Dados';
+  }
+  if (/dama|dmbok|lgpd|anonimiz|pseudonimiz|steward|data owner|fairness|zero trust/.test(lower)) {
+    return 'B7 · Governança (DAMA), Qualidade, LGPD & IA Responsável';
+  }
+  if (/pandas|numpy|scikit|docker|kubernetes|git\s|ci\/cd|tidyverse|dplyr/.test(lower)) {
+    return 'B2 · Programação & Eng. de Software (Python, Git, Docker)';
+  }
+  if (/power bi|dax|calculate|storytelling|kpi|dashboard/.test(lower)) {
+    return 'B5 · Análise, BI & Visualização (Power BI, DAX, KPIs)';
+  }
+  if (/eficácia|eficiência|efetividade|política pública|pesquisa operacional|multicritério/.test(lower)) {
+    return 'B8 · Inteligência de Decisão & Setor Público';
+  }
+  if (/8\.112|8\.429|12\.846|14\.230|improbidade|anticorrup|ética/.test(lower)) {
+    return 'Legislação & Ética (Leis 8.112, 8.429, 12.846)';
+  }
+  if (/conquanto|porquanto|reescrita|oração|concordância|regência|crase/.test(lower)) {
+    return 'Língua Portuguesa (FGV)';
+  }
+  return 'B4 · Probabilidade, Estatística & Econometria';
+}
 
 function generateOfflineKnowledgeFallback(text, fileName, suggestedSubject) {
-  let detectedSubject = suggestedSubject || 'Direito Tributário';
-  const lower = (text || '').toLowerCase();
-  if (lower.includes('tribut') || lower.includes('imposto') || lower.includes('ctn')) {
-    detectedSubject = 'Direito Tributário';
-  } else if (lower.includes('aduaneir') || lower.includes('importa') || lower.includes('despacho')) {
-    detectedSubject = 'Legislação Aduaneira';
-  } else if (lower.includes('previdenc') || lower.includes('inss') || lower.includes('benefício')) {
-    detectedSubject = 'Direito Previdenciário';
-  } else if (lower.includes('constitui') || lower.includes('fundamental') || lower.includes('stf')) {
-    detectedSubject = 'Direito Constitucional';
-  } else if (lower.includes('sql') || lower.includes('banco de dados') || lower.includes('python')) {
-    detectedSubject = 'Fluência em Dados / SQL';
-  }
-
-  const legalMatches = (text || '').match(/(Art\.\s*\d+[º\w\s-]*|Lei\s*n?º?\s*[\d.]+\/\d+|CF\/88|CTN|Súmula\s*Vinculante\s*\d+|Súmula\s*\d+\s*do\s*ST[FJ])/gi) || [];
-  const uniqueRefs = Array.from(new Set(legalMatches.map(m => m.trim()))).slice(0, 5);
+  const detectedSubject = detectBacenSubject(text, suggestedSubject);
+  const techMatches = (text || '').match(/(Lei\s*n?º?\s*[\d.]+\/\d+|LGPD|DAMA-DMBOK|SQL|XGBoost|SMOTE|SHAP|LIME|RAG|ARIMA|DiD|PSM|RDD|DAX|Spark|Kafka|Airflow|Parquet|Lakehouse|Data Mesh|SCD|Bayes|p-valor|VIF)/gi) || [];
+  const uniqueRefs = Array.from(new Set(techMatches.map(m => m.trim()))).slice(0, 6);
   const cleanName = (fileName || 'Documento').replace(/\.pdf$/i, '').replace(/_/g, ' ');
 
   return {
     subject: detectedSubject,
     title: cleanName,
-    summary: `Apostila abordando conceitos teóricos fundamentais de ${detectedSubject}, detalhando dispositivos legais, jurisprudência e critérios centrais de avaliação da banca examinadora.`,
+    summary: `Material focado em ${detectedSubject} para o BACEN 2027 (Perfil 3: Inteligência de Dados · FGV). Use o leitor óptico e o chat contextual para mapear conceitos-chave, armadilhas de prova e insumos para as 2 discursivas de 30 linhas.`,
     topics: [
-      { title: `Estrutura Normativa de ${detectedSubject}`, description: 'Fundamentação legal e regras gerais da matéria aplicadas à prova.' },
-      { title: 'Exceções e Casos Práticos', description: 'Hipóteses especiais e prazos cobrados recorrentemente.' },
-      { title: 'Jurisprudência Relevante & Súmulas', description: 'Entendimento pacificado dos Tribunais Superiores.' }
+      { title: `Núcleo Técnico de ${detectedSubject}`, description: 'Conceitos essenciais de maior recorrência nas provas FGV (2024–2026).' },
+      { title: 'Exceções, Premissas & Trade-offs', description: 'Comparativos arquiteturais, estatísticos ou normativos favoritos da FGV.' },
+      { title: 'Ganchos para a Discursiva (Itens a/b/c/d)', description: 'Termos técnicos e fundamentos para resposta objetiva em até 30 linhas.' }
     ],
     banca_traps: [
       {
-        topic: 'Interpretação Literal vs Teleológica',
-        trap_description: 'A banca costuma trocar termos restritivos como "exclusivamente" por "preferencialmente".',
-        tip: 'Foque nos prazos e nas ressalvas expressas no texto da lei.'
+        topic: 'Troca de Premissa ou Definição Próxima',
+        trap_description: 'A FGV costuma inverter conceitos parecidos (ex.: Data Drift vs Concept Drift, RANK vs DENSE_RANK, anonimização vs pseudonimização, eficácia vs efetividade).',
+        tip: 'Monte pares de contraste direto nos flashcards e revise no metrô.'
       },
       {
-        topic: 'Competências e Atribuições',
-        trap_description: 'Atribuir competência privativa a outro ente federativo ou órgão.',
-        tip: 'Memorize o rol taxativo de competências constitucionais.'
+        topic: 'Vazamento ou Contexto Incorreto',
+        trap_description: 'Aplicar scaler/SMOTE antes do split ou interpretar p-valor como P(H0 verdadeira).',
+        tip: 'Leia sempre a ordem temporal/metodológica descrita no caso hipotético.'
       }
     ],
-    legal_references: uniqueRefs.length > 0 ? uniqueRefs : ['Constituição Federal art. 150', 'Código Tributário Nacional art. 97'],
+    legal_references: uniqueRefs.length > 0 ? uniqueRefs : ['Edital nº 01/2026 BACEN', 'Padrão FGV 2024–2026'],
     flashcards: [
       {
-        front: `Qual é o princípio orientador basilar abordado em "${cleanName}"?`,
-        back: `O princípio da legalidade estrita e vinculação às normas regulamentares.`,
-        legal_ref: uniqueRefs[0] || 'CF/88'
+        front: `Qual é o principal conceito de "${cleanName}" (${detectedSubject})?`,
+        back: `Domínio das definições, trade-offs e aplicação prática cobrados pela FGV no Perfil 3 (Inteligência de Dados).`,
+        legal_ref: uniqueRefs[0] || 'BACEN 2027'
       },
       {
-        front: `Quais são as principais exceções destacadas na doutrina sobre este tema?`,
-        back: `As hipóteses expressas de urgência, relevância e mitigação por lei complementar.`,
-        legal_ref: uniqueRefs[1] || 'Legislação Aplicável'
+        front: `Como transformar o conteúdo de "${cleanName}" em ponto cheio na discursiva FGV?`,
+        back: `Responder por itens (a, b, c, d), citando termos técnicos exatos, justificativa objetiva e implicações de governança/LGPD quando aplicável.`,
+        legal_ref: uniqueRefs[1] || 'Discursiva 40 pts'
       },
       {
-        front: `Como a jurisprudência dominante se posiciona quanto à eficácia das normas deste módulo?`,
-        back: `Aplica-se a eficácia plena e imediata com observância do devido processo legal.`,
-        legal_ref: uniqueRefs[2] || 'Súmula Vinculante'
+        front: `Qual armadilha típica da FGV observar em ${detectedSubject}?`,
+        back: `Inversão de premissas, fórmulas ou conceitos vizinhos (ex.: métricas em desbalanceamento, pressupostos MQO/DiD ou papéis DAMA).`,
+        legal_ref: uniqueRefs[2] || 'FGV'
       }
     ],
     questions: [
       {
-        statement: `Considerando os conceitos e normas de ${detectedSubject} abordados no documento "${cleanName}", assinale a alternativa CORRETA:`,
+        statement: `Considerando os fundamentos de ${detectedSubject} abordados em "${cleanName}", qual abordagem está mais alinhada ao padrão FGV para o Auditor do Banco Central (Inteligência de Dados)?`,
         options: [
-          { id: 'A', text: 'A aplicação das regras exige estrita observância do princípio da legalidade e fundamentação legal expressa.' },
-          { id: 'B', text: 'É permitida a inovação discricionária do agente público sem respaldo na lei instituidora.' },
-          { id: 'C', text: 'Os prazos processuais aplicáveis são decadenciais sem qualquer hipótese de suspensão ou interrupção.' },
-          { id: 'D', text: 'A eficácia da norma depende exclusivamente de posterior homologação judicial irrestrita.' },
-          { id: 'E', text: 'Não há incidência de controle de legalidade sobre os atos normativos decorrentes.' }
+          'Avaliar premissas técnicas, trade-offs e métricas adequadas ao cenário antes de selecionar a solução.',
+          'Aplicar sempre a técnica mais complexa independentemente dos dados, custo ou interpretabilidade.',
+          'Desconsiderar requisitos de governança, qualidade de dados e LGPD em órgãos públicos.',
+          'Executar pré-processamento e reamostragem no conjunto inteiro antes da separação treino/teste.',
+          'Adotar a acurácia global como única métrica em detecção de eventos raros.'
         ],
         correct_answer: 'A',
-        explanation: 'A alternativa A está correta porque a atividade administrativa é plenamente vinculada ao princípio da legalidade estrita.',
+        explanation: 'A FGV cobra rigor metodológico: escolha orientada a premissas, métricas corretas, ausência de data leakage e conformidade com LGPD/DAMA.',
         difficulty: 'Média'
       },
       {
-        statement: `A respeito das pegadinhas clássicas da banca examinadora sobre o tema de "${cleanName}", assinale a orientação adequada:`,
+        statement: `Sobre a preparação para a prova discursiva do BACEN 2027 relacionada a "${cleanName}", assinale a conduta correta:`,
         options: [
-          { id: 'A', text: 'Deve-se atentar às exceções expressas que afastam a incidência da regra geral.' },
-          { id: 'B', text: 'As exceções doutrinárias sempre prevalecem sobre o texto literal da Constituição.' },
-          { id: 'C', text: 'Não existem hipóteses de imunidade ou isenção aplicáveis ao caso concreto.' },
-          { id: 'D', text: 'A interpretação analógica é admitida para criar obrigações restritivas de direitos.' },
-          { id: 'E', text: 'Apenas atos do Poder Executivo estão sujeitos à apreciação de constitucionalidade.' }
+          'Estruturar a resposta em itens objetivos (a, b, c, d) cobrindo cada comando do espelho técnico em até 30 linhas.',
+          'Escrever redação genérica estilo ENEM sem citar conceitos técnicos específicos.',
+          'Deixar a questão com menos de 10 pontos por focar apenas em Conhecimentos Gerais.',
+          'Omitir premissas e justificativas metodológicas ao comparar técnicas.',
+          'Tratar anonimização e pseudonimização como sinônimos jurídicos idênticos.'
         ],
         correct_answer: 'A',
-        explanation: 'Correta a alternativa A. A banca formula questões explorando exatamente as ressalvas e exceções à regra geral.',
+        explanation: 'Na discursiva FGV do Perfil 3, cada questão vale 20 pontos (mínimo 10 pts) e a correção funciona como checklist técnico direto.',
         difficulty: 'Média'
       }
     ]
@@ -220,59 +324,49 @@ async function extractAiKnowledgeFromPdfText(text, fileName, suggestedSubject) {
   const sampleText = (text || '').slice(0, 35000);
 
   if (aiClient && process.env.GEMINI_API_KEY && sampleText.trim().length > 100) {
-    const prompt = `Você é o Cérebro de IA do Gabarito.AI (estilo ConcursaAI / Gran IA).
-Você recebeu o texto extraído de uma apostila em PDF para concursos públicos.
+    const prompt = `Você é o Cérebro de IA do Gabarito.AI — especialista no concurso BACEN 2027 (Auditor do Banco Central · Perfil 3: Inteligência de Dados · Banca FGV).
+Você recebeu o texto extraído de um PDF de estudo (edital, prova FGV ou aula do Gran Concursos).
 Nome do arquivo: "${fileName}"
-Matéria sugerida: "${suggestedSubject || 'Geral'}"
+Disciplina sugerida: "${suggestedSubject || 'Geral'}"
 
 Texto extraído do PDF:
 """
 ${sampleText}
 """
 
-Sua missão é extrair conhecimento estruturado e produzir estritamente um JSON VÁLIDO com o seguinte formato:
+Produza estritamente um JSON VÁLIDO (sem markdown em volta) com este formato:
 {
-  "subject": "Nome da Disciplina Oficial (ex: Direito Tributário, Legislação Aduaneira, Fluência em Dados, etc.)",
-  "title": "Título conciso da aula/módulo",
+  "subject": "Uma das 12 disciplinas oficiais do BACEN 2027 (ex: B4 · Probabilidade, Estatística & Econometria)",
+  "title": "Título conciso da aula/prova",
   "summary": "Resumo executivo de alto impacto em 3 a 5 linhas",
   "topics": [
-    { "title": "Nome do Tópico 1", "description": "Breve explicação do que trata" },
-    { "title": "Nome do Tópico 2", "description": "Breve explicação do que trata" }
+    { "title": "Tópico 1", "description": "Explicação concisa" }
   ],
   "banca_traps": [
-    { "topic": "Tópico da armadilha", "trap_description": "Como a banca tenta enganar o candidato", "tip": "Dica de ouro para acertar" }
+    { "topic": "Armadilha FGV", "trap_description": "Como a FGV tenta induzir erro", "tip": "Dica prática" }
   ],
-  "legal_references": ["CF/88 art. 150", "CTN art. 97", "Súmula Vinculante 50"],
+  "legal_references": ["LGPD art. 23", "DAMA-DMBOK", "Fórmula/Conceito"],
   "flashcards": [
-    { "front": "Pergunta direta de fixação sobre o texto", "back": "Resposta objetiva e clara", "legal_ref": "Artigo ou súmula correspondente" }
+    { "front": "Pergunta direta de fixação (uso no metrô)", "back": "Resposta objetiva", "legal_ref": "Bloco/conceito" }
   ],
   "questions": [
     {
-      "statement": "Enunciado completo estilo FGV abordando uma situação hipotética baseada no PDF.",
-      "options": [
-        { "id": "A", "text": "Alternativa A" },
-        { "id": "B", "text": "Alternativa B" },
-        { "id": "C", "text": "Alternativa C" },
-        { "id": "D", "text": "Alternativa D" },
-        { "id": "E", "text": "Alternativa E" }
-      ],
+      "statement": "Enunciado completo estilo FGV (A-E) baseado no PDF.",
+      "options": ["Texto A", "Texto B", "Texto C", "Texto D", "Texto E"],
       "correct_answer": "A",
-      "explanation": "Comentário detalhado explicando por que a alternativa está certa e as outras erradas.",
+      "explanation": "Justificativa técnica objetiva.",
       "difficulty": "Média"
     }
   ]
 }
 
-Gere pelo menos 5 flashcards de alta qualidade e pelo menos 3 questões inéditas estilo FGV. Retorne APENAS o JSON puro sem markdown em volta.`;
+Gere pelo menos 5 flashcards de alta retenção e pelo menos 3 questões inéditas estilo FGV.`;
 
     const candidateModels = ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
     for (const modelName of candidateModels) {
       try {
         const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout Gemini')), 12000));
-        const apiCall = aiClient.models.generateContent({
-          model: modelName,
-          contents: prompt
-        });
+        const apiCall = aiClient.models.generateContent({ model: modelName, contents: prompt });
         const response = await Promise.race([apiCall, timeoutPromise]);
         if (response && response.text) {
           const raw = response.text.trim().replace(/^```json\s*/i, '').replace(/\s*```$/i, '');
@@ -297,8 +391,7 @@ app.post('/api/estudo/upload-pdf', upload.single('pdf'), async (req, res) => {
 
     const filePath = req.file.path;
     const fileBuffer = fs.readFileSync(filePath);
-    
-    // Extrai texto e contagem de páginas com pdf-parse
+
     let parsedPdf = { text: '', numpages: 1 };
     try {
       parsedPdf = await pdfParse(fileBuffer);
@@ -309,25 +402,19 @@ app.post('/api/estudo/upload-pdf', upload.single('pdf'), async (req, res) => {
     const rawText = parsedPdf.text || '';
     const totalPages = parsedPdf.numpages || 1;
 
-    // Quebra o texto em chunks lógicos de ~1500 caracteres para RAG
     const chunkSize = 1500;
     const chunks = [];
     if (rawText.length > 0) {
       for (let i = 0; i < rawText.length; i += chunkSize) {
         const chunkText = rawText.slice(i, i + chunkSize);
         const estPage = Math.min(totalPages, Math.floor((i / Math.max(1, rawText.length)) * totalPages) + 1);
-        chunks.push({
-          id: `chunk_${Math.floor(i / chunkSize)}`,
-          page: estPage,
-          text: chunkText
-        });
+        chunks.push({ id: `chunk_${Math.floor(i / chunkSize)}`, page: estPage, text: chunkText });
       }
     }
 
-    // Extrai Matriz de Conhecimento com IA
     const aiKnowledge = await extractAiKnowledgeFromPdfText(
-      rawText, 
-      req.file.originalname, 
+      rawText,
+      req.file.originalname,
       req.body.subject || req.body.suggestedSubject
     );
 
@@ -335,19 +422,23 @@ app.post('/api/estudo/upload-pdf', upload.single('pdf'), async (req, res) => {
       chunks.push({
         id: 'chunk_0',
         page: 1,
-        text: rawText || aiKnowledge.summary || `Apostila sobre ${aiKnowledge.subject || 'Edital'}`
+        text: rawText || aiKnowledge.summary || `Material BACEN 2027 sobre ${aiKnowledge.subject || 'Inteligência de Dados'}`
       });
     }
 
-    // Salva no banco e cadastra questões/flashcards gerados
+    const relativePath = filePath.startsWith(PROJECT_ROOT)
+      ? path.relative(PROJECT_ROOT, filePath).replace(/\\/g, '/')
+      : null;
+
     const material = db.addMaterialWithKnowledge(
       {
         title: aiKnowledge.title || req.file.originalname.replace(/\.pdf$/i, ''),
-        subject: aiKnowledge.subject || req.body.subject || 'Direito Tributário',
+        subject: aiKnowledge.subject || req.body.subject || 'B4 · Probabilidade, Estatística & Econometria',
         fileName: req.file.filename,
-        filePath: filePath,
-        totalPages: totalPages,
-        chunks: chunks
+        filePath,
+        relativePath,
+        totalPages,
+        chunks
       },
       aiKnowledge,
       aiKnowledge.questions || [],
@@ -356,7 +447,7 @@ app.post('/api/estudo/upload-pdf', upload.single('pdf'), async (req, res) => {
 
     res.status(201).json({
       success: true,
-      material: material,
+      material,
       ai_knowledge: aiKnowledge
     });
   } catch (error) {
@@ -374,7 +465,7 @@ app.get('/api/estudo/materials/:id/knowledge', (req, res) => {
   res.json(data);
 });
 
-// 3. Chat Contextual com o PDF (RAG Local ConcursaAI)
+// 3. Chat Contextual com o PDF (RAG Local)
 app.post('/api/estudo/materials/:id/chat', async (req, res) => {
   const materialId = parseInt(req.params.id, 10);
   const { message } = req.body;
@@ -383,32 +474,27 @@ app.post('/api/estudo/materials/:id/chat', async (req, res) => {
   const mat = db.getMaterialById(materialId);
   if (!mat) return res.status(404).json({ error: 'Material não encontrado.' });
 
-  // Busca os chunks mais relevantes do PDF
   const relevantChunks = db.searchMaterialChunks(materialId, message);
   const contextSnippet = relevantChunks.map(c => `[Página ${c.page}]: ${c.text.slice(0, 500)}`).join('\n\n');
 
   if (aiClient && process.env.GEMINI_API_KEY && contextSnippet) {
-    const prompt = `Você é o Tutor Inteligente do Gabarito.AI, conversando com o concurseiro sobre a apostila:
-Apostila: "${mat.title}" (${mat.subject})
+    const prompt = `Você é o Tutor Inteligente do Gabarito.AI focado no concurso BACEN 2027 (Auditor · Perfil 3: Inteligência de Dados · FGV).
+Material: "${mat.title}" (${mat.subject})
 
-Trechos relevantes extraídos diretamente das páginas do documento:
+Trechos relevantes extraídos diretamente do PDF:
 """
 ${contextSnippet}
 """
 
-Pergunta do Concurseiro: "${message}"
+Pergunta do Candidato: "${message}"
 
-Responda de forma pedagógica, direta, destacando:
-1. 📖 Resposta baseada estritamente no conteúdo da apostila com citação da página.
-2. ⚠️ Alerta de pegadinha da banca examinadora (FGV/Cebraspe).
-3. 💡 Mnemônico ou dica de memorização prática.`;
+Responda de forma objetiva e técnica destacando:
+1. 📖 Resposta baseada estritamente no PDF com citação da página.
+2. ⚠️ Pegadinha clássica da banca FGV neste tópico.
+3. 💡 Gancho prático para flashcard ou discursiva de 30 linhas.`;
 
     try {
-      const apiCall = aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
-        contents: prompt
-      });
-      const response = await apiCall;
+      const response = await aiClient.models.generateContent({ model: 'gemini-3.7-flash', contents: prompt });
       if (response && response.text) {
         return res.json({
           reply: response.text,
@@ -421,52 +507,56 @@ Responda de forma pedagógica, direta, destacando:
     }
   }
 
-  // Fallback de Chat Offline
   res.json({
-    reply: `💡 **Resposta do Tutor (Baseado no Documento)**:\n\nCom base no texto de "${mat.title}", este tema aborda os princípios e normas aplicáveis ao cargo. Revise com atenção os dispositivos e notas marginais.\n\n📌 **Citações Encontradas**: ${relevantChunks.length > 0 ? `Página(s) ${relevantChunks.map(c => c.page).join(', ')}` : 'Consulte a seção introdutória do PDF'}.`,
+    reply: `💡 **Resposta do Tutor BACEN 2027 (Modo Local)**\n\nCom base no material "${mat.title}" (${mat.subject}), concentre-se nas definições técnicas, premissas de validação e possíveis pegadinhas FGV da seção.\n\n📌 **Citações Encontradas**: ${relevantChunks.length > 0 ? `Página(s) ${relevantChunks.map(c => c.page).join(', ')}` : 'Consulte a seção introdutória do PDF'}.`,
     citations: relevantChunks.map(c => ({ page: c.page, text: c.text.slice(0, 100) + '...' })),
     online: false
   });
 });
 
-// 4. Baralho de Flashcards Ativos do Acervo
+// 4. Baralho de Flashcards Ativos & Revisão SM-2
 app.get('/api/revisao/flashcards', (req, res) => {
   const { subject } = req.query;
   res.json({ flashcards: db.getFlashcards(subject) });
 });
 
-// Mentor IA Contextual (Gemini 3.5 / 2.5 Flash Lite ou 3.7 Flash)
+app.post('/api/revisao/flashcards/:id/review', (req, res) => {
+  const { quality } = req.body || {};
+  const result = db.reviewFlashcard(req.params.id, quality === 'again' ? 'again' : 'good');
+  if (!result) {
+    return res.status(404).json({ error: 'Flashcard não encontrado.' });
+  }
+  res.json(result);
+});
+
+// Mentor IA Contextual
 app.post('/api/estudo/tutor', async (req, res) => {
   const { text, subject, userQuery, mode } = req.body;
   if (!text) return res.status(400).json({ error: 'Texto não fornecido.' });
 
   if (aiClient && process.env.GEMINI_API_KEY) {
-    // Model Selection: gemini-3.6-flash, gemini-3.7-flash, gemini-3.5-flash-lite
-    const candidateModels = mode === 'deep' 
+    const candidateModels = mode === 'deep'
       ? ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']
       : ['gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 
-    const prompt = `Você é o Mentor Chefe do Gabarito.AI, especialista em aprovação em concursos públicos de alto nível (FGV, Cebraspe, Receita Federal).
-Analise o trecho doutrinário/normativo:
+    const prompt = `Você é o Mentor Chefe do Gabarito.AI, especialista no concurso BACEN 2027 (Auditor · Perfil 3: Inteligência de Dados · Banca FGV).
+Analise o trecho técnico/normativo:
 "${text}"
-Disciplina: "${subject || 'Direito'}"
-Dúvida do Concurseiro: "${userQuery || 'Explique o ponto central, palavras-chave e pegadinhas de prova.'}"
+Disciplina: "${subject || 'Inteligência de Dados'}"
+Dúvida do Candidato: "${userQuery || 'Explique o ponto central, trade-offs e pegadinhas FGV.'}"
 
-Responda no formato limpo Notion Workspace:
+Responda no formato limpo:
 1. 💡 **Conceito Direto ao Ponto**
-2. ⚖️ **Fundamento Jurídico / Lei Seca**
-3. ⚠️ **Atenção: Pegadinha Clássica da Banca**
-4. 🧠 **Mnemônico ou Macete de Fixação**`;
+2. 📐 **Fórmula, SQL ou Fundamento Técnico/Legal**
+3. ⚠️ **Pegadinha Clássica da FGV**
+4. 🧠 **Macete / Flashcard Rápido**`;
 
     for (const modelName of candidateModels) {
       try {
-        const timeoutPromise = new Promise((_, reject) => 
+        const timeoutPromise = new Promise((_, reject) =>
           setTimeout(() => reject(new Error('Timeout de requisição Gemini')), 4000)
         );
-        const apiCall = aiClient.models.generateContent({
-          model: modelName,
-          contents: prompt
-        });
+        const apiCall = aiClient.models.generateContent({ model: modelName, contents: prompt });
         const response = await Promise.race([apiCall, timeoutPromise]);
         if (response && response.text) {
           return res.json({ explanation: response.text, online: true, model: modelName });
@@ -477,20 +567,18 @@ Responda no formato limpo Notion Workspace:
     }
   }
 
-  // Fallback Offline Local
   res.json({
-    explanation: `💡 **Resumo do Trecho (Modo Offline)**\n\n"${text.substring(0, 140)}..."\n\n📌 **Dica Local:** Este conceito é recorrente em provas. Revise o artigo de lei correspondente e anote as exceções na sua gaveta de notas. (Conecte à internet para análise aprofundada via Gemini IA).`,
+    explanation: `💡 **Resumo do Trecho (Modo Offline BACEN 2027)**\n\n"${text.substring(0, 140)}..."\n\n📌 **Dica Local:** Destaque premissas, fórmulas e exceções cobradas pela FGV em ${subject || 'Inteligência de Dados'}. (Defina GEMINI_API_KEY para análise aprofundada online).`,
     online: false,
     model: 'offline-local'
   });
 });
 
 // -------------------------------------------------------------
-// REDAÇÕES: CONSULTA DE TEMAS & BANCO PADRÃO OURO (NOTA 10/10)
+// DISCURSIVAS BACEN 2027 (2 questões × 20 pts = 40 pts · FGV)
 // -------------------------------------------------------------
-app.get('/api/user/redacao', (req, res) => {
-  const { careerId } = req.query;
-  res.json(db.getRedacaoInfo(careerId));
+app.get('/api/user/redacao', (_req, res) => {
+  res.json(db.getRedacaoInfo());
 });
 
 app.get('/api/user/redacao/gold-standards', (req, res) => {
@@ -503,73 +591,50 @@ app.post('/api/user/redacao/gold-standards', (req, res) => {
   res.status(201).json({ success: true, essay: newEssay });
 });
 
-// Avaliação de Redação com Benchmark de IA (Padrão Ouro)
 app.post('/api/estudo/avaliar-redacao', async (req, res) => {
-  const { themeTitle, themeArea, essayText, careerId, goldEssayId } = req.body;
-  if (!essayText) return res.status(400).json({ error: 'Texto da redação não fornecido.' });
+  const { themeTitle, themeArea, essayText, goldEssayId } = req.body;
+  if (!essayText) return res.status(400).json({ error: 'Texto da discursiva não fornecido.' });
 
-  const redacaoInfo = db.getRedacaoInfo(careerId);
-  const banca = redacaoInfo.banca || 'FGV';
-  
-  // Recupera a Redação Padrão Ouro correspondente para servir de Benchmark Supremo
-  const goldModel = goldEssayId 
+  const goldModel = goldEssayId
     ? db.getGoldStandardEssayById(goldEssayId)
-    : db.getGoldStandardByThemeOrTitle(themeTitle, careerId);
+    : db.getGoldStandardByThemeOrTitle(themeTitle);
 
   if (aiClient && process.env.GEMINI_API_KEY) {
-    const prompt = `Você é a Banca Examinadora Suprema e Corretor Oficial do Gabarito.AI, avaliando uma discursiva com o rigor máximo da banca ${banca}.
+    const prompt = `Você é a Banca Examinadora FGV avaliando uma questão discursiva do BACEN 2027 (Auditor · Perfil 3: Inteligência de Dados).
+Lembrete: cada questão vale 20 pontos (equivalente a escala 0–100), mínimo eliminatório de 10/20 (50%), até 30 linhas, correção por CHECKLIST TÉCNICO objetivo nos itens (a, b, c, d).
 
-TEMA DA REDAÇÃO / ESTUDO DE CASO:
-"${themeTitle}" (${themeArea || 'Área Técnica'})
+TEMA DO ESTUDO DE CASO:
+"${themeTitle}" (${themeArea || 'Conhecimentos Específicos'})
 
-============================================================
-REDAÇÃO MODELO PADRÃO OURO (NOTA MÁXIMA 100/100 DE REFERÊNCIA):
+ESPERADO PADRÃO OURO (20/20 · 100/100):
 ${goldModel ? `Título: "${goldModel.title}"
-Autor/Origem: ${goldModel.author_type}
-Texto Nota 100%:
+Referência: ${goldModel.author_type}
+Texto Modelo:
 """
 ${goldModel.essay_text}
 """
-Fundamentação Legal e Súmulas Esperadas:
-${goldModel.legal_citations?.join(', ')}` : 'Utilize o padrão técnico oficial da FGV para notas 100/100.'}
-============================================================
+Checklist Técnico Obrigatório: ${goldModel.legal_citations?.join(', ')}` : 'Use checklist técnico rigoroso FGV de Ciência/Engenharia de Dados, Estatística e Governança.'}
 
-TEXTO ESCRITO PELO CANDIDATO AVALIADO:
+RESPOSTA DO CANDIDATO:
 """
 ${essayText}
 """
 
-INSTRUÇÕES DE CORREÇÃO & BENCHMARK:
-Compare de forma analítica e rigorosa o texto do candidato com a REDAÇÃO PADRÃO OURO acima.
-Forneça a avaliação estruturada nos seguintes tópicos:
-
-1. 📊 **Nota Estimada (0 a 100)** e **Distância para o Padrão Ouro**
-   - Atribua uma nota objetiva (ex: 82/100).
-   - Indique a distância para a nota máxima (ex: "-18 pontos para o Padrão Ouro").
-
-2. 🎯 **Confronto com o Padrão Ouro: O que Faltou no Conteúdo Técnico?**
-   - Aponte explicitamente quais artigos de lei (CTN, CF, Decretos), súmulas ou teses doutrinárias presentes na Redação Padrão Ouro o candidato OMITIU ou abordou de forma incompleta.
-
-3. 📝 **Estrutura Dissertativa, Progressão Temática & Conectivos**
-   - Avalie a divisão dos parágrafos, a coerência da tese e o uso de conectivos formais em relação ao modelo nota 10/10.
-
-4. 💡 **Pontos Fortes do Candidato**
-   - O que o candidato acertou ou formulou com boa técnica.
-
-5. 💎 **Trecho de Reescrita Sugerida no Padrão Ouro**
-   - Reescreva o parágrafo mais fraco do candidato demonstrando como ficaria no nível supremo da banca ${banca}.`;
+Retorne avaliação estruturada com:
+1. 📊 **Nota Estimada (0 a 20 pts FGV e equivalente 0–100)** + Distância para o Padrão Ouro
+2. 🎯 **Checklist Técnico (O que acertou vs o que faltou nos itens a/b/c/d)**
+3. 📝 **Objetividade, Estrutura em até 30 Linhas & Uso de Termos Exatos**
+4. ✅ **Pontos Fortes**
+5. 💎 **Reescrita Sugerida no Padrão 20/20 da FGV**`;
 
     try {
       const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 7000));
-      const apiCall = aiClient.models.generateContent({
-        model: 'gemini-3.7-flash',
-        contents: prompt
-      });
+      const apiCall = aiClient.models.generateContent({ model: 'gemini-3.7-flash', contents: prompt });
       const response = await Promise.race([apiCall, timeoutPromise]);
       if (response && response.text) {
-        return res.json({ 
-          feedback: response.text, 
-          online: true, 
+        return res.json({
+          feedback: response.text,
+          online: true,
           model: 'gemini-3.7-flash',
           gold_standard: goldModel ? {
             id: goldModel.id,
@@ -581,30 +646,49 @@ Forneça a avaliação estruturada nos seguintes tópicos:
         });
       }
     } catch (err) {
-      console.warn('[V2 AI Redação] Fallback acionado...', err.message);
+      console.warn('[V2 AI Discursiva] Fallback acionado...', err.message);
     }
   }
 
-  // Fallback Offline Local com Análise Comparativa do Padrão Ouro
-  const linesEst = Math.max(1, Math.round(essayText.split(' ').length / 10));
-  const hasLawMention = /art|ctn|cf|lei|súmula|decreto/i.test(essayText);
-  const estimatedScore = hasLawMention ? (linesEst >= 20 ? 85 : 75) : 60;
-  const gap = 100 - estimatedScore;
+  // Fallback Offline Local avaliando vocabulário técnico real de Dados / BACEN
+  const words = essayText.trim().split(/\s+/).filter(Boolean).length;
+  const linesEst = Math.max(1, Math.round(words / 10));
+  const lower = essayText.toLowerCase();
+  const technicalTerms = [
+    'sql', 'cte', 'window', 'partition', 'scd', 'star schema', 'lakehouse', 'data mesh',
+    'spark', 'kafka', 'airflow', 'parquet', 'idempot', 'lazy evaluation',
+    'smote', 'undersampling', 'class weights', 'data leakage', 'pr-auc', 'roc-auc', 'recall', 'precision', 'f1',
+    'shap', 'lime', 'drift', 'rag', 'chunk', 'overlap', 'reranking', 'grounding', 'prompt injection',
+    'dama', 'owner', 'steward', 'lgpd', 'anonimiz', 'pseudonimiz', 'fairness',
+    'did', 'tendências paralelas', 'psm', 'rdd', 'cutoff', 'bayes', 'p-valor', 'vif', 'efetividade'
+  ];
+  const matchedTerms = technicalTerms.filter(t => lower.includes(t));
+  const hasItemLabels = /\(a\)|\(b\)|\(c\)|\ba\)|\bb\)/i.test(essayText);
 
-  const missingPts = goldModel?.legal_citations?.filter(cit => !essayText.toLowerCase().includes(cit.toLowerCase().slice(0, 5))) || ['Fundamentação legal expressa'];
+  let score100 = 45 + Math.min(35, matchedTerms.length * 7);
+  if (hasItemLabels) score100 += 8;
+  if (linesEst >= 18 && linesEst <= 32) score100 += 7;
+  score100 = Math.min(98, score100);
+  const score20 = (score100 / 5).toFixed(1).replace('.', ',');
+  const gap = 100 - score100;
+
+  const missingPts = (goldModel?.legal_citations || []).filter(cit => {
+    const token = cit.toLowerCase().split(/[\s/(,]/).find(p => p.length >= 3) || '';
+    return token ? !lower.includes(token) : false;
+  });
 
   res.json({
-    feedback: `📊 **Avaliação de Discursiva com Benchmark Padrão Ouro (Modo Local)**
+    feedback: `📊 **Avaliação Discursiva FGV · BACEN Perfil 3 (Modo Local)**
 
-1. 📊 **Nota Estimada:** **${estimatedScore}/100** • Distância para a Nota Máxima: **-${gap} pontos**
-2. 🎯 **Confronto com o Padrão Ouro (${goldModel?.title || 'Tema Oficial'}):**
-   - **Extensão:** ${essayText.length} caracteres (~${linesEst} linhas estimadas).
-   - ⚠️ **Pontos da Redação Padrão Ouro a incorporar:** ${missingPts.join(', ')}.
-3. 📝 **Estrutura Dissertativa:** Texto apresenta boa linguagem formal, mas requer maior densidade de fundamentação e tópicos conclusivos.
-4. ✅ **Pontos Fortes:** Vocabulário técnico adequado ao cargo.
-5. 💎 **Dica de Ouro da Banca ${banca}:** Estruture em 4 parágrafos: Conceito/Tese ➔ Citação da Lei ➔ Aplicação ao Caso ➔ Remédio Jurídico (CPD-EN / Solução).
+1. 📊 **Nota Estimada:** **${score20}/20 pts** (**${score100}/100**) • Distância para o Padrão Ouro: **-${gap} pts** ${score100 >= 50 ? '✅ Acima do corte mínimo (10/20)' : '⚠️ Abaixo do corte mínimo (10/20)'}
+2. 🎯 **Checklist Técnico:**
+   - **Extensão:** ${words} palavras (~${linesEst}/30 linhas estimadas).
+   - **Termos técnicos detectados (${matchedTerms.length}):** ${matchedTerms.length > 0 ? matchedTerms.join(', ') : 'nenhum termo-chave detectado ainda'}.
+   - **⚠️ Pontos do Padrão Ouro a incorporar:** ${missingPts.length > 0 ? missingPts.join(', ') : 'Cobertura inicial sólida — aprofunde justificativas!'}.
+3. 📝 **Estrutura FGV:** ${hasItemLabels ? 'Ótimo! Rótulos explícitos de itens detectados.' : 'Separe a resposta explicitamente em (a), (b), (c), (d) para facilitar o checklist do corretor.'}
+4. ✅ **Dica de Ouro (30 linhas):** Vá direto à resposta técnica na 1ª linha de cada item; evite introdução genérica.
 
-*(Para espelho comparativo ao vivo com Gemini 3.7 Flash, certifique-se da conectividade online).*`,
+*(Defina GEMINI_API_KEY para correção analítica linha a linha com Gemini 3.7 Flash).*`,
     online: false,
     model: 'offline-local',
     gold_standard: goldModel ? {
@@ -626,21 +710,33 @@ app.get('/api/treino/questions', (req, res) => {
 });
 
 app.post('/api/treino/answer', (req, res) => {
-  const result = db.recordAnswer(req.body);
-  res.json(result);
+  res.json(db.recordAnswer(req.body));
 });
 
 // ============================================================
-// PILAR 3: REVISÃO ATIVA
+// PILAR 3: REVISÃO ATIVA & CADERNO DE ERROS
 // ============================================================
-app.get('/api/revisao/erros', (req, res) => {
+app.get('/api/revisao/erros', (_req, res) => {
   res.json({ errors: db.getErrorNotebook() });
+});
+
+app.post('/api/revisao/erros', (req, res) => {
+  const errorItem = db.addManualError(req.body || {});
+  res.status(201).json(errorItem);
+});
+
+app.post('/api/revisao/erros/:id/master', (req, res) => {
+  const result = db.markErrorMastered(req.params.id);
+  if (!result) {
+    return res.status(404).json({ error: 'Erro não encontrado no caderno.' });
+  }
+  res.json(result);
 });
 
 // ============================================================
 // PILAR 4: ESTRATÉGIA & OS 5 MODELOS DE CICLOS
 // ============================================================
-app.get('/api/estrategia/modelos', (req, res) => {
+app.get('/api/estrategia/modelos', (_req, res) => {
   res.json(db.getCycleModels());
 });
 
@@ -669,7 +765,7 @@ app.post('/api/estrategia/ciclo/definir-bloco-ativo', (req, res) => {
   res.json(db.setActiveCycleBlock(blockIndex));
 });
 
-app.post('/api/estrategia/ciclo/advance', (req, res) => {
+app.post('/api/estrategia/ciclo/advance', (_req, res) => {
   res.json(db.advanceActiveCycleBlock());
 });
 
@@ -682,11 +778,11 @@ app.post('/api/estrategia/sessao-4-etapas/completar-etapa', (req, res) => {
 const distDir = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
-  app.get('*', (req, res) => {
+  app.get('*', (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[Gabarito.AI V2] Servidor ativo na porta ${PORT} (Local: http://127.0.0.1:${PORT} | Tailscale: http://100.104.248.48:${PORT})`);
+  console.log(`[Gabarito.AI — BACEN 2027] Servidor ativo na porta ${PORT} (http://127.0.0.1:${PORT})`);
 });
